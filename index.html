@@ -120,6 +120,33 @@ footer{background:#09090a;border-color:#ffffff12}
   "email": "miya.contactt@gmail.com"
 }
 </script>
+<style>
+
+/* Header alignment: brand, navigation and language control */
+header .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:28px}
+header .nav>a.wordmark{justify-self:start;white-space:nowrap;letter-spacing:.22em}
+header .nav>div{display:contents}
+header .links{grid-column:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,28px);white-space:nowrap}
+#langToggle{grid-column:3;justify-self:end;align-self:center;min-width:42px;height:34px;padding:0 10px!important;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#menuToggle{display:none}
+@media(max-width:760px){
+ header{height:70px;min-height:70px}
+ header .nav{height:70px;min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+ header .nav>a.wordmark{font-size:20px;letter-spacing:.2em;line-height:1;flex:0 0 auto}
+ header .nav>div{display:flex;align-items:center;justify-content:flex-end;gap:9px!important;margin-left:auto}
+ header .links{display:none;position:absolute;top:70px;left:0;right:0;grid-template-columns:1fr 1fr;gap:0 12px;padding:10px 14px;background:#121214;border:1px solid #ffffff18;border-top:0;white-space:normal}
+ header .links.open{display:grid}
+ header .links a{display:flex;align-items:center;min-height:44px;padding:10px 8px;font-size:10px;letter-spacing:.08em;border-bottom:1px solid #ffffff12}
+ #menuToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 11px;background:transparent;border:1px solid #e58a4560;color:#eec18f;border-radius:4px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+ #langToggle{height:34px;min-width:40px;font-size:10px!important}
+}
+@media(max-width:360px){
+ header .nav>a.wordmark{font-size:18px}
+ header .nav>div{gap:7px!important}
+ #menuToggle{padding:0 8px;font-size:9px}
+}
+
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="wordmark" href="#home" aria-label="MIYA home">MI<span>Y</span>A</a><div style="display:flex;align-items:center;gap:16px"><nav class="links" id="mainNav"><a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="roadmap.html"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="early-access.html"><span data-en="EARLY ACCESS" data-tr="ERKEN KATILIM">EARLY ACCESS</span></a><a href="#community"><span data-en="CONNECT" data-tr="BAĞLANTI">CONNECT</span></a></nav><button id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></button><button id="langToggle" type="button" style="background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:4px;padding:7px 10px;font-weight:800;font-size:11px;cursor:pointer">TR</button></div></div></header>
