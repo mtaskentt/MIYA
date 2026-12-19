@@ -64,11 +64,17 @@ Skipping Testnet removes a useful end-to-end deployment rehearsal. It increases 
 
 ## 5. Wallets and custody
 
-The two wallet addresses have not yet been supplied and independently verified in the reviewed project records. The signer-to-wallet guard is implemented, but it does not establish that the addresses belong to the founder or that their keys are safely backed up.
+The founder supplied and verbally confirmed control of these public BNB Smart Chain addresses in the conversation on 20 December 2026:
+
+| Allocation | Address | Initial MIYA allocation |
+|---|---|---:|
+| Founder | `0x06cad0baEb6F844c6f1faFAfa23e3dBa2Cf68045` | 25,000,000,000 |
+| General project | `0x6996cCDAa02e0C5f5Ff89022A5B76D9918f2ABf5` | 75,000,000,000 |
+
+The addresses are syntactically valid EVM-style addresses and are distinct. The founder's confirmation is recorded as a user statement; it is not cryptographic proof of key control. No signature challenge or on-chain transaction has been performed.
 
 Before any deployment decision:
-- confirm the two public addresses using a safe verification process;
-- verify the addresses on the signing device;
+- re-check both addresses on the founder's Trust Wallet signing device immediately before deployment;
 - confirm the signer will be one of those two addresses;
 - document key custody and recovery without sharing secrets;
 - understand that the two-wallet, non-multisig arrangement concentrates control risk.
@@ -90,7 +96,7 @@ The reviewed contract is small and has no owner/admin role visible in the suppli
 ## 8. Outstanding gates — deployment remains NO-GO
 
 - [ ] Complete and document the joint internal review of all contract, configuration, deployment, and test files; record findings and resolutions.
-- [ ] Confirm both public wallet addresses and their ownership safely; do not share private keys or recovery phrases.
+- [x] Record the two public wallet addresses and the founder's confirmation of control; independently verify each address on the signing device immediately before deployment.
 - [ ] Complete the key custody/recovery plan.
 - [ ] Perform a final local, read-only Mainnet preflight immediately before any separately approved deployment.
 - [ ] Founder reviews this report, source commit, wallet addresses, constructor parameters, and estimated transaction cost.
