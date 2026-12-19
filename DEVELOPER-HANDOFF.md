@@ -8,7 +8,7 @@
 
 ## 1. What exists today
 
-The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft compiled successfully in GitHub Actions. A ten-case local test suite covers token identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid constructor addresses, and absence of a mint function. All ten tests passed in GitHub Actions run 50543696787; independent audit and deployment approval remain outstanding.
+The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft compiled successfully in GitHub Actions. A twelve-case local test suite covers token identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, constructor address validation, infinite-allowance behavior, and absence of a mint function. The earlier ten-case suite passed in GitHub Actions run 50543696787; the expanded suite is awaiting CI verification. Independent audit and deployment approval remain outstanding.
 
 There is currently:
 - no deployed MIYA contract;
