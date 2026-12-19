@@ -149,9 +149,10 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 ### Gate B — Development and testing
 - [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
-- [x] Add ten local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, and absence of a mint function.
-- [x] Ten local automated tests passed in GitHub Actions run 50543696787.
-- [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all ten tests in GitHub Actions run 50544211697 (PR #4 is open; merge to `main` remains pending).
+- [x] Add ten initial local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, and absence of a mint function.
+- [x] Initial ten-test suite passed in GitHub Actions run 50543696787.
+- [x] Generate npm v3 `package-lock.json`; verify `npm ci` and compilation in GitHub Actions run 50544211697 (PR #4 is open; merge to `main` remains pending).
+- [ ] Verify the expanded twelve-case test suite in GitHub Actions (new zero project-wallet and infinite-allowance edge cases).
 - [ ] Complete testnet deployment and test transactions.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete independent security review and resolve findings.
