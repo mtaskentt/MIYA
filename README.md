@@ -19,7 +19,7 @@ There is currently:
 
 Do not send funds to anyone claiming to sell MIYA. Official updates are shared through the links above and this website.
 
-## Planned token outline — not yet implemented
+## Planned token outline — contract draft only
 
 | Item | Current plan |
 |---|---|
@@ -27,24 +27,26 @@ Do not send funds to anyone claiming to sell MIYA. Official updates are shared t
 | Standard | BEP-20 |
 | Name / symbol | MIYA / MIYA |
 | Total supply | 100,000,000,000 MIYA |
-| Decimals | 8 (founder-approved; code draft added, pending compile/review) |
+| Decimals | 8 (implemented in draft source; compile check passed) |
 | Supply model | Fixed supply; no further minting intended |
 | Founder allocation | 25,000,000,000 MIYA |
 | General project allocation | 75,000,000,000 MIYA |
+
+A preliminary Solidity contract draft is present at `contracts/MIYA.sol`. GitHub Actions successfully completed a compile-only check using the configured Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5 versions. This confirms compilation only; no automated contract tests, independent security audit or deployment has been completed.
 
 The general project allocation is currently planned as:
 - 10B MIYA for rewards, promotion and campaigns;
 - 15B MIYA for a possible early sale;
 - 50B MIYA for a possible public sale / market allocation, to be considered gradually according to demand.
 
-These are planning figures only. They have not been assigned to wallets or implemented in a contract. The planned two-wallet structure is one founder wallet (25B) and one general project wallet (75B). Wallet addresses and final sale terms have not been published.
+These are planning figures only. They have not been assigned to wallets or implemented as separate on-chain allocations. The planned two-wallet structure is one founder wallet (25B) and one general project wallet (75B). Wallet addresses and final sale terms have not been published.
 
 ## Launch and approval rules
 
 Website, documentation and community preparation may continue without deploying a token or collecting funds.
 
 Before any mainnet deployment, token distribution, sale, payment collection, liquidity or trading:
-1. Complete the technical design, testing and independent security review.
+1. Complete contract testing, technical review and independent security review.
 2. Finalize and publish the relevant terms, risks and user-protection information.
 3. Prepare a written technical and launch report for founder review.
 4. Obtain separate, explicit written approval for the specific on-chain or financial action.
