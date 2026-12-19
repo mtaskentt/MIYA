@@ -1,6 +1,6 @@
 # MIYA — Final Mainnet Preparation Checklist
 
-This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e30b34bb22f19554149d75844`. Passing CI does not authorize deployment or sale.
+This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f19554149d75844` plus the documented Trust Wallet WalletConnect procedure. Passing CI does not authorize deployment or sale.
 
 ## A. Specification
 - [x] MIYA name and symbol are present in the contract source.
@@ -19,11 +19,14 @@ This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e
 - [x] Deployment signer must equal either the founder or project allocation wallet.
 - [x] Deployment script includes gas estimation and post-deployment supply/allocation checks.
 - [x] GitHub Actions run 50553121206 passed dependency installation, script/chain checks, approval-gate refusal test, read-only Mainnet RPC, compilation and local test step.
+- [x] Documentation-only CI run 50554214599 passed after the report/checklist updates.
 - [x] Testnet deployment intentionally skipped by founder decision; this removes an end-to-end rehearsal and increases residual risk.
 - [ ] Complete documented joint internal review of all source/configuration/deployment files and resolve findings. This is not an independent third-party audit.
 - [x] Record founder-supplied public wallet addresses and verbal confirmation; final on-device comparison remains required.
 - [ ] Document key custody/recovery without exposing secrets.
-- [ ] Establish and review a safe wallet-native signing/deployment process. Current Hardhat script expects a local private-key environment variable and is not a Trust Wallet mobile signing flow; never export or share the Trust Wallet key.
+- [x] Documented a wallet-native route using official Remix WalletConnect and Trust Wallet; see TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md.
+- [ ] Test connection-only pairing on the founder's actual phone without signing/broadcasting. If a QR code requires another screen, stop and arrange a trusted second display.
+- [ ] Final review of the actual Remix compilation settings and bytecode/source correspondence before any deployment decision.
 - [ ] Run final local read-only Mainnet preflight immediately before any separately approved deployment.
 
 ## C. Sale and operations — not ready
