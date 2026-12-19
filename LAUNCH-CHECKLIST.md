@@ -24,7 +24,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
-- [x] İlk 10 yerel otomatik test GitHub Actions run 50543696787 üzerinde başarılı.
+- [x] Toplam 12 yerel otomatik test (kurucu/proje cüzdan adres kontrolleri ve sonsuz allowance dahil) GitHub Actions run 50544621340 üzerinde başarılı.
 - [ ] Sonradan eklenen 2 kenar durum testiyle toplam 12 testin CI doğrulaması bekleniyor.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
