@@ -1,6 +1,6 @@
 // Local compile/test plus separate BSC Testnet and Mainnet RPC definitions.
 // Testnet signing key is read only from BSC_TESTNET_PRIVATE_KEY in the local environment.
-// No Mainnet signer, private key, deployment script, or deploy command is configured.
+// Mainnet signer is environment-only; the deployment script requires a separate explicit approval flag.
 require("@nomicfoundation/hardhat-ethers");
 
 const testnetRpcUrl =
