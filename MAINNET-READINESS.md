@@ -71,7 +71,8 @@ The 50B public allocation should not be opened automatically by this token contr
 GitHub Actions run 50549870247 successfully completed a clean locked install, compilation, and all 16 local Hardhat tests against OpenZeppelin 5.6.1. This is useful regression evidence only; it is not an independent audit, formal verification, fuzzing, or proof of production safety.
 
 Before any Mainnet deployment:
-1. Reassess OpenZeppelin against the current maintained release and lockfile; migrate the build and deployment workflow to supported Hardhat 3 before production.
+1. Upgrade OpenZeppelin Contracts to the latest stable audited release (currently 5.7.0), regenerate the lockfile and rerun the full suite.
+2. Migrate the build and deployment workflow to supported Hardhat 3, then rerun compilation, tests and deployment-script checks.
 2. Run a clean locked install, compile, all unit tests, and additional edge-case/property tests.
 3. Complete the documented joint internal code review with the founder. Record scope, commit hash, findings, remediation and retest status. This is not independent third-party assurance.
 4. Confirm the exact source commit, compiler version, optimizer settings, bytecode, and constructor arguments.
