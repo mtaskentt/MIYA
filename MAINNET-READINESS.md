@@ -21,7 +21,7 @@ Official references:
 - https://docs.bnbchain.org/bnb-smart-chain/developers/wallet-configuration/
 - https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/
 
-The Hardhat configuration includes a Mainnet RPC connection and an explicit chain ID of 56. It contains no signer account, private key, deployment script, or deploy command. Any future transaction tool must independently read the live chain ID and refuse to proceed unless it equals 56. A network name alone is not sufficient.
+The Hardhat configuration includes separate BSC Testnet (chain ID 97) and Mainnet (chain ID 56) RPC definitions. The testnet-only deployment script checks both the selected Hardhat network name and the live RPC chain ID and refuses any chain other than 97. It reads its testnet signer key only from the local BSC_TESTNET_PRIVATE_KEY environment variable; that secret must never be committed or sent in chat. The Mainnet network has no signer account, private key, or deployment script/command. Any future Mainnet transaction tooling must independently check live chain ID 56 and require separate written approval.
 
 The public RPC is suitable for basic connection checks, not a guaranteed production service. Before any eventual deployment, confirm the RPC's live chain ID and compare it with a second trusted endpoint. Never silently switch networks.
 
