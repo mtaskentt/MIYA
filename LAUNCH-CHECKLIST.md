@@ -1,40 +1,50 @@
 # MIYA — Dağıtım Öncesi Kontrol Listesi
 
-Bu kontrol listesi hazırlık içindir. Hiçbir madde, token dağıtımına veya satışın açılmasına otomatik izin vermez.
+Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlanıp kanıtı kontrol edilene kadar işaretlenmemelidir. Hiçbir madde token dağıtımına veya satışın açılmasına otomatik izin vermez.
 
-## A. Proje bilgileri
-- [ ] Token adı, sembolü ve toplam arz son kez onaylandı.
-- [ ] Ağın BNB Smart Chain olduğu doğrulandı.
-- [ ] Ondalık basamak sayısı kesinleştirildi.
-- [ ] İki cüzdanlı yapı ve dağılım yazılı olarak onaylandı.
-- [ ] Kurucu ve genel proje cüzdanlarının sahipliği güvenli biçimde doğrulandı.
+## A. Proje bilgileri ve token parametreleri
+- [ ] Token adı MIYA ve sembolü MIYA son kez doğrulandı.
+- [ ] BNB Smart Chain ağı ve kullanılacak ağ/chain ID bilgisi doğrulandı.
+- [ ] Ondalık basamak sayısı kesinleştirildi. (18 şu an öneridir, kesinleşmiş değildir.)
+- [ ] 100.000.000.000 MIYA toplam arzı ve mint bulunmaması şartı teknik tasarıma işlendi.
+- [ ] İki cüzdanlı plan (25B kurucu + 75B genel proje) yazılı olarak doğrulandı.
+- [ ] Genel proje cüzdanındaki 10B / 15B / 50B alt tahsislerin tek bir 75B proje tahsisinin parçaları olduğu teyit edildi.
+- [ ] Cüzdan adresleri güvenli biçimde oluşturuldu ve sahiplikleri bağımsız şekilde doğrulandı.
+- [ ] Özel anahtarların paylaşılmadığı ve güvenli saklama/kurtarma yöntemi belgelendi.
 
-## B. Akıllı sözleşme
-- [ ] Kaynak kod sade ve anlaşılır.
-- [ ] Yeni token basma fonksiyonu bulunmadığı test edildi.
-- [ ] Gizli vergi, kara liste veya beklenmeyen yönetici fonksiyonu bulunmadığı incelendi.
-- [ ] Standart transfer ve bakiye testleri başarılı.
-- [ ] Test ağı denemeleri tamamlandı.
-- [ ] Bağımsız güvenlik incelemesi tamamlandı.
+## B. Akıllı sözleşme — geliştirme ve test
+- [ ] Sözleşme kaynak kodu tamamlandı ve incelenebilir durumda.
+- [ ] Toplam arzın tam 100B olduğu test edildi.
+- [ ] Sonradan token basma (mint) fonksiyonu bulunmadığı kod ve testlerle doğrulandı.
+- [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
+- [ ] Standart transfer, bakiye ve onay (allowance) testleri başarılı.
+- [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
+- [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 
-## C. Erken satış
+## C. Olası erken satış — yalnızca satış kararı alınırsa
+- [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
 - [ ] Satış sözleşmesi ve ödeme akışı teknik olarak incelendi.
-- [ ] Alıcı başına planlanan 1 milyar MIYA sınırı test edildi.
-- [ ] Satış fiyatı, süre, hedef ve iptal/iade koşulları yazılı olarak kesinleştirildi.
-- [ ] Kullanıcıya sunulacak risk açıklamaları hazırlandı.
-- [ ] Satış cüzdanı ve fonların kullanım planı açıklandı.
+- [ ] Alıcı başına üst sınır kesinleştirildiyse, bu sınır sözleşme ve testlerde doğru uygulandı. (1B MIYA şu an yalnızca öneridir.)
+- [ ] Satış fiyatı, başlangıç/bitiş tarihi, hedef ve ödeme yöntemi yazılı olarak kesinleştirildi.
+- [ ] İptal, iade ve başarısız satış koşulları yazılı olarak belirlendi.
+- [ ] Kullanıcı risk açıklamaları ve katılım şartları hazırlandı.
+- [ ] Satış fonlarının saklanması, kullanımı ve raporlanması için plan yayımlandı.
+- [ ] Gerekli hukuki, vergi, tüketici ve veri koruma incelemeleri tamamlandı.
 
-## D. Kullanıcı bilgilendirmesi
-- [ ] Resmî sözleşme adresi ve ağ bilgisi birlikte yayımlandı.
-- [ ] Sahte hesap ve sahte sözleşme uyarısı yayımlandı.
-- [ ] Trust Wallet ve diğer cüzdanlarda token ekleme yönergesi hazırlandı.
+## D. Kullanıcı bilgilendirmesi ve güven
+- [ ] Resmî sözleşme adresi ve ağ bilgisi birlikte yayımlandı (yalnızca dağıtımdan sonra).
+- [ ] Sahte hesap, sahte sözleşme ve sahte ödeme talebi uyarısı yayımlandı.
+- [ ] Trust Wallet ve diğer uyumlu cüzdanlarda token görüntüleme yönergesi hazırlandı.
 - [ ] Web sitesindeki tüm bilgiler gerçek durumla eşleşiyor.
+- [ ] Hiçbir fiyat, kazanç veya değer artışı garantisi verilmedi.
 
-## E. Son onay kapısı
-- [ ] Teknik rapor kurucu tarafından incelendi.
-- [ ] Tüm adresler ve işlem tutarları tekrar kontrol edildi.
-- [ ] Dağıtım için ayrıca açık onay verildi.
-- [ ] Satışın açılması için ayrıca açık onay verildi.
+## E. Ayrı onay kapıları
+- [ ] Teknik rapor ve güvenlik incelemesi kurucu tarafından incelendi.
+- [ ] Tüm adresler, ağ bilgileri ve işlem tutarları bağımsız olarak tekrar kontrol edildi.
+- [ ] Ana ağ sözleşme dağıtımı için ayrıca açık yazılı onay verildi.
+- [ ] Token dağıtımı/transferi için ayrıca açık yazılı onay verildi.
+- [ ] Satışın açılması ve ödeme kabulü için ayrıca açık yazılı onay verildi.
+- [ ] Likidite oluşturma veya swap işlemlerine geçmek için ayrıca açık yazılı onay verildi.
 
-**Önemli:** Teknik rapor incelenip açık onay verilmeden ana ağ dağıtımı yapılmamalıdır. Satış, takas ve likidite işlemleri ayrıca onaylanmalıdır.
+**Önemli:** Bu liste bir hazırlık aracıdır. Teknik raporun incelenmesi, güvenlik incelemesinin tamamlanması ve ilgili işlem için ayrı açık yazılı onay alınması olmadan ana ağ dağıtımı yapılmamalıdır. Satış, token transferi, ödeme kabulü, likidite ve takas işlemleri birbirinden ayrı onay gerektirir.
