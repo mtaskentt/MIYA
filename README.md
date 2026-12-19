@@ -32,7 +32,7 @@ Do not send funds to anyone claiming to sell MIYA. Official updates are shared t
 | Founder allocation | 25,000,000,000 MIYA |
 | General project allocation | 75,000,000,000 MIYA |
 
-A preliminary Solidity contract draft is present at `contracts/MIYA.sol`. GitHub Actions successfully completed a compile-only check using the configured Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5 versions. This confirms compilation only; no automated contract tests, independent security audit or deployment has been completed.
+A preliminary Solidity contract draft is present at `contracts/MIYA.sol`. The reviewed preparation branch pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. GitHub Actions passed compilation and the repository's 16 local contract tests. These checks are not an independent security audit and do not prove production readiness or on-chain behavior.
 
 The general project allocation is currently planned as:
 - 10B MIYA for rewards, promotion and campaigns;
@@ -61,6 +61,7 @@ No price, profit or return is promised. A roadmap item is not a guarantee that t
 - [Draft token contract](contracts/MIYA.sol)
 - [Contract build configuration](package.json)
 - [Technical & launch readiness report](TECHNICAL-LAUNCH-REPORT.md)
+- [Trust Wallet Mainnet signing procedure — preparation only](TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md)
 - [Security threat model & test plan](SECURITY-THREAT-MODEL.md)
 - [Developer handoff & scope of work](DEVELOPER-HANDOFF.md)
 - [Pre-launch checklist](LAUNCH-CHECKLIST.md)
