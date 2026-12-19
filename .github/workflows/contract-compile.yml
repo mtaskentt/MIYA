@@ -1,0 +1,39 @@
+name: MIYA contract compile check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "contracts/**"
+      - "package.json"
+      - "hardhat.config.js"
+      - ".github/workflows/contract-compile.yml"
+  pull_request:
+    paths:
+      - "contracts/**"
+      - "package.json"
+      - "hardhat.config.js"
+      - ".github/workflows/contract-compile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Compile MIYA contract
+        run: npm run compile
