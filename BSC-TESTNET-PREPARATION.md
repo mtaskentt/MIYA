@@ -26,7 +26,7 @@ The public RPC may be rate-limited or temporarily unavailable. If it fails, sele
 
 ## 2. Scope of this preparation
 
-The existing repository is configured for local Hardhat compile/test only. A future testnet-only configuration may be added after reviewing the pinned toolchain and migration plan. Any testnet configuration must:
+The existing repository is configured for local Hardhat compile/test only. A BSC Testnet-only network entry and guarded deployment script have now been added on the review branch. They have not yet been executed. The existing Hardhat 2 toolchain remains in place while a separate Hardhat 3 migration is evaluated. Any testnet configuration must:
 - hard-code the expected testnet chain ID as 97 and verify the connected chain before sending a transaction;
 - use a testnet RPC URL supplied through an environment variable, not a secret embedded in source;
 - obtain a deployer key only from a local environment variable or a secure wallet signer;
@@ -35,7 +35,7 @@ The existing repository is configured for local Hardhat compile/test only. A fut
 - contain no mainnet deployment target, mainnet RPC, mainnet chain ID or mainnet deploy command;
 - avoid automatic deployment in CI.
 
-A public RPC URL is not a wallet secret. A private key is. The founder should never send private key material to ChatGPT, a developer, GitHub, a website or a support account.
+A public RPC URL is not a wallet secret. A private key is. The founder should never send private key material to ChatGPT, a developer, GitHub, a website or a support account. The deployment script reads the key only from the local `DEPLOYER_PRIVATE_KEY` environment variable; it does not print or store it.
 
 ## 3. Test plan after configuration
 
@@ -62,7 +62,7 @@ Mainnet remains outside this workstream. A successful testnet deployment would n
 
 ## 5. Current baseline
 
-- Token source: `contracts/MIYA.sol`
+- Token source: `contracts/MIYA.sol`\n- Testnet configuration: `hardhat.config.js` (network name `bscTestnet`, chain ID 97 only).\n- Guarded deployment script: `scripts/deploy-testnet.js` (checks network name, live chain ID and public allocation addresses).\n- Testnet deployment command: `npm run deploy:testnet` (do not run until separate explicit testnet approval).
 - Planned token: MIYA / MIYA, 100,000,000,000 total supply, 8 decimals.
 - Planned initial split: 25B founder wallet and 75B general project wallet.
 - Local automated test suite: 12 tests passed in GitHub Actions run 50544621340.
