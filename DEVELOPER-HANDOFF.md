@@ -166,6 +166,6 @@ Do not promise price performance, exchange listings, wallet logo visibility or g
 
 ## 10. Current instruction
 
-At this stage, continue source review and preparation only. The npm v3 package-lock.json has been generated on the isolated review branch, and GitHub Actions run 50544211697 successfully used npm ci, compiled the contract and passed all ten local tests. PR #4 contains the lockfile and the CI update, but it has not yet been merged into main. Once merged, the committed lockfile will pin the transitive dependency tree for npm ci installs. Independent security review remains pending. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
+At this stage, continue source review and preparation only. The npm v3 package-lock.json has been generated on the isolated review branch, and GitHub Actions run 50544211697 successfully used npm ci and compiled the contract with the earlier ten-case suite. The expanded twelve-case suite is awaiting CI verification. PR #4 contains the lockfile and the CI update, but it has not yet been merged into main. Once merged, the committed lockfile will pin the transitive dependency tree for npm ci installs. Independent security review remains pending. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
 
 **This brief is not a contract, audit, legal opinion, sale offer or authorization to launch.**
