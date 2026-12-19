@@ -152,9 +152,55 @@ header .links{grid-column:2;display:flex;align-items:center;justify-content:cent
 }
 
 </style>
+
+<style>
+/* Cohesive premium layout inspired by the former MIYA page */
+:root{--bg:#101722;--panel:#1a2635;--line:rgba(221,231,239,.12);--text:#f4f5f3;--muted:#aab5c1;--orange:#e5ad70;--gold:#f1c995}
+html{scroll-padding-top:90px}
+body{background:#101722;color:#f4f5f3;-webkit-font-smoothing:antialiased}
+.topline{height:3px;background:linear-gradient(90deg,#7897b1,#e5ad70,#f6dfbf)}
+header{height:76px;position:sticky;top:0;z-index:40;background:rgba(16,23,34,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:3px;font-size:19px;white-space:nowrap}
+.brand-mark{width:35px;height:35px;border:1px solid #e5ad7080;border-radius:10px;display:grid;place-items:center;color:#f1c995;font-size:17px;letter-spacing:0;background:linear-gradient(145deg,#24364a,#172331)}
+.brand-name span{color:#f1c995}
+header .navright{display:flex;align-items:center;gap:12px}
+header .links{display:flex;align-items:center;gap:clamp(13px,2vw,26px);font-size:10px;letter-spacing:1.2px;color:#bdc7d1}
+header .links a:hover{color:#f1c995}
+#menuCheck{display:none}
+#menuToggle{display:none}
+.hero{background:radial-gradient(ellipse at 78% 38%,rgba(94,130,159,.16),transparent 34%),linear-gradient(115deg,#101722 5%,#152333 70%,#101722);padding-top:112px;padding-bottom:105px}
+.hero:before{border-color:rgba(229,173,112,.15);box-shadow:0 0 0 42px rgba(229,173,112,.025),0 0 0 90px rgba(229,173,112,.02)}
+.hero h1 span{color:#f1c995}
+.eyebrow,.section-label{color:#f1c995}
+.btn{border-radius:6px;letter-spacing:1px}
+.btn{background:#e5ad70;color:#17202a}
+.band,.token,.community{background:#131d29;border-color:var(--line)}
+.stat strong,.card small,.amount{color:#f1c995}
+.card,.social-card{background:linear-gradient(145deg,#1b2938,#172331);border:1px solid var(--line);border-radius:9px}
+.card:hover,.social-card:hover{border-color:#e5ad7080}
+.status{border-color:#e5ad7060;color:#f1c995;border-radius:4px}
+.notice{background:rgba(229,173,112,.06);border-left-color:#e5ad70}
+section.content{scroll-margin-top:84px}
+@media(max-width:760px){
+ header{height:70px;min-height:70px}
+ header .nav{height:70px;min-height:70px;display:flex;justify-content:space-between;gap:8px}
+ .brand{font-size:17px;letter-spacing:2.4px;gap:8px}
+ .brand-mark{width:31px;height:31px}
+ header .navright{gap:8px!important;margin-left:auto}
+ header .links{display:none;position:absolute;top:70px;left:0;right:0;z-index:50;padding:10px 18px 15px;background:#121c29;border:1px solid var(--line);border-top:0;grid-template-columns:1fr 1fr;gap:0 12px}
+ #menuCheck:checked ~ #mainNav{display:grid!important}
+ header .links a{display:flex;align-items:center;min-height:44px;padding:11px 7px;border-bottom:1px solid #ffffff12;font-size:10px}
+ #menuToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;background:transparent;border:1px solid #e5ad7060;color:#f1c995;border-radius:5px;font-size:10px;font-weight:850;white-space:nowrap}
+ #langToggle{height:34px;min-width:40px}
+ .hero{padding:78px 0 74px}
+ .hero h1{font-size:clamp(52px,13vw,76px)}
+}
+@media(max-width:380px){.brand{font-size:15px;letter-spacing:1.8px}.brand-mark{width:29px;height:29px}#menuToggle{padding:0 8px;font-size:9px}}
+</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="wordmark" href="#home" aria-label="MIYA home">MI<span>Y</span>A</a><div style="display:flex;align-items:center;gap:16px"><input type="checkbox" id="menuCheck" aria-label="Toggle navigation"><nav class="links" id="mainNav"><a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="roadmap.html"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="early-access.html"><span data-en="EARLY ACCESS" data-tr="ERKEN KATILIM">EARLY ACCESS</span></a><a href="#community"><span data-en="CONNECT" data-tr="BAĞLANTI">CONNECT</span></a></nav><label id="menuToggle" for="menuCheck">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></label><button id="langToggle" type="button" style="background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:4px;padding:7px 10px;font-weight:800;font-size:11px;cursor:pointer">TR</button></div></div></header>
+<div class="topline"></div><header><div class="wrap nav"><a class="brand" href="#home" aria-label="MIYA home"><span class="brand-mark">M</span><span class="brand-name">MI<span>Y</span>A</span></a><div class="navright"><input type="checkbox" id="menuCheck" aria-label="Toggle navigation"><nav class="links" id="mainNav"><a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="roadmap.html"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="early-access.html"><span data-en="EARLY ACCESS" data-tr="ERKEN KATILIM">EARLY ACCESS</span></a><a href="#community"><span data-en="CONNECT" data-tr="BAĞLANTI">CONNECT</span></a></nav><label id="menuToggle" for="menuCheck">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></label><button id="langToggle" type="button" style="background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:4px;padding:7px 10px;font-weight:800;font-size:11px;cursor:pointer">TR</button></div></div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-grid">
 <div><div class="eyebrow"><span data-en="MEET MIYA" data-tr="MIYA İLE TANIŞIN">MEET MIYA</span></div><h1><span data-en="A little friend.<br><span>A big story.</span>" data-tr="Küçük bir dost.<br><span>Büyük bir hikâye.</span>">A little friend.<br><span>A big story.</span></span></h1><p class="lead"><span data-en="A small friend with a big heart. MIYA is setting out to build a welcoming community and a digital project shaped by togetherness." data-tr="Büyük bir kalbe sahip küçük bir dost. MIYA, birliktelik ruhuyla sıcak bir topluluk ve dijital bir proje oluşturmak için yola çıkıyor.">A small friend with a big heart. MIYA is setting out to build a welcoming community and a digital project shaped by togetherness.</span></p><div class="tagline"><span data-en="Together, further. 🧡" data-tr="Birlikte daha ileri. 🧡">Together, further. 🧡</span></div><a class="btn" href="#story"><span data-en="DISCOVER MIYA" data-tr="MIYA'YI KEŞFET">DISCOVER MIYA</span></a></div>
