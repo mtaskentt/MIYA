@@ -67,6 +67,31 @@ jobs:
             echo "Expected refusal: Mainnet deployment blocked without explicit approval."
           fi
 
+      - name: Read-only live BNB Chain RPC checks (Testnet 97 / Mainnet 56)
+        run: |
+          node --input-type=module <<'NODE'
+          const networks = [
+            { name: "BSC Testnet", url: "https://data-seed-prebsc-1-s1.binance.org:8545", chainId: "0x61" },
+            { name: "BSC Mainnet", url: "https://bsc-dataseed.binance.org", chainId: "0x38" }
+          ];
+          for (const network of networks) {
+            for (const [method, params] of [["eth_chainId", []], ["eth_blockNumber", []], ["eth_gasPrice", []]]) {
+              const response = await fetch(network.url, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+              });
+              if (!response.ok) throw new Error(`${network.name} ${method}: HTTP ${response.status}`);
+              const payload = await response.json();
+              if (payload.error || !payload.result) throw new Error(`${network.name} ${method}: RPC error ${JSON.stringify(payload.error)}`);
+              if (method === "eth_chainId" && payload.result.toLowerCase() !== network.chainId) {
+                throw new Error(`${network.name}: expected ${network.chainId}, got ${payload.result}`);
+              }
+              console.log(`${network.name} ${method}: ${payload.result}`);
+            }
+          }
+          NODE
+
       - name: Compile MIYA contract
         run: npm run compile
 
