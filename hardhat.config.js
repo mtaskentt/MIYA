@@ -1,4 +1,5 @@
-// MIYA contract compile configuration. No deployment settings are defined here.
+// MIYA local compile/test configuration only. No network or deployment settings are defined here.
+require("@nomicfoundation/hardhat-ethers");
 module.exports = {
   solidity: {
     version: "0.8.24",
