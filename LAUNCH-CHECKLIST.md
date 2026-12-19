@@ -21,12 +21,14 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] Standart transfer davranışı için yerel otomatik test CI'da başarılı oldu.
 - [x] Bakiye, allowance ve transferFrom dahil genişletilmiş standart uyumluluk testleri CI'da başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
-- [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
+- [ ] Kurucu ve ChatGPT tarafından yürütülen belgeli iç teknik inceleme tamamlandı; bulgular giderildi veya açıkça belgelendi. Bu çalışma bağımsız üçüncü taraf denetimi değildir; bağımsız denetim mevcut hazırlık planında zorunlu bir ön koşul olarak belirlenmemiştir.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
 - [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
-- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); çalıştırma sonucu henüz doğrulanmadı.
-- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar. Yeni betiklerin CI doğrulaması bekleniyor.
+- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); canlı RPC üzerinde henüz çalıştırılmadı.
+- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar.
+- [x] GitHub Actions run 50550751295 üzerinde Mainnet/Testnet betik ve ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı.
+- [ ] Canlı Testnet ve Mainnet salt-okunur RPC kontrolleri ile Testnet üzerinde gerçek dağıtım/kontrat doğrulaması tamamlanmadı.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
