@@ -1,4 +1,4 @@
-name: MIYA contract compile check
+name: MIYA contract compile and local test check
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "contracts/**"
+      - "test/**"
+      - "test/**"
       - "package.json"
       - "hardhat.config.js"
       - ".github/workflows/contract-compile.yml"
@@ -37,3 +39,6 @@ jobs:
 
       - name: Compile MIYA contract
         run: npm run compile
+
+      - name: Run local contract tests
+        run: npm test
