@@ -46,7 +46,7 @@ Planned token specification:
 
 Current source: `contracts/MIYA.sol`.
 
-The review branch pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.6.1, Hardhat 2.22.5 and ethers 6.13.4. The package manifest and npm lockfile both specify OpenZeppelin 5.6.1. GitHub Actions run 50549870247 completed successfully: clean locked dependency installation, contract compilation, and all 16 local tests passed against this dependency set. The testnet-only network configuration and deployment scripts have now been added; their CI validation is pending. This is automated regression evidence, not an independent audit, formal verification, fuzzing, or proof of production safety. Hardhat 2 is scheduled to reach end of life no later than 1 June 2027; migration to Hardhat 3 is a production-readiness gate.
+The review branch currently pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.6.1, Hardhat 2.22.5 and ethers 6.13.4. GitHub Actions run 50550208821 completed successfully: clean locked dependency installation, testnet-script syntax checks, contract compilation and all 16 local tests passed. OpenZeppelin Contracts 5.7.0 is now the latest stable release; this branch has not yet been upgraded from 5.6.1, so dependency upgrade and full retest are required before Mainnet. Hardhat 3 is stable and production-ready; Hardhat 2 will reach end of life no later than 1 June 2027. Migration to Hardhat 3 is also a production-readiness gate. These are maintenance gates, not evidence of a known vulnerability in MIYA's source.
 
 ## 4. Sale allocation and buyer cap — design assessment
 
