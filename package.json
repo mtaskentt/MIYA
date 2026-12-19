@@ -1,0 +1,15 @@
+{
+  "name": "miya-token",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIYA BEP-20 token contract build configuration",
+  "scripts": {
+    "compile": "hardhat compile"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2"
+  },
+  "devDependencies": {
+    "hardhat": "2.22.5"
+  }
+}
