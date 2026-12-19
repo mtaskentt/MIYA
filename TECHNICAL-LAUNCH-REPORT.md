@@ -155,7 +155,8 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [x] Add sixteen local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
 - [x] Pin OpenZeppelin 5.6.1 and verify clean `npm ci`, compilation and all sixteen tests in GitHub Actions run 50549870247 on PR #5's review branch.
-- [ ] Complete testnet deployment and test transactions.
+- [x] Add BSC Testnet network configuration (chain ID 97), read-only network check, and testnet-only deployment script guarded by both network name and live chain ID.
+- [ ] Run the testnet RPC check, deploy using a separately funded test-only wallet, and verify on-chain balances and metadata.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete the documented joint internal review and resolve all findings; this is not independent third-party assurance.
 
