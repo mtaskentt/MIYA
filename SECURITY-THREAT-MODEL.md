@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed. The preliminary source draft compiled and the earlier ten-case local automated test suite passed in GitHub Actions run 50543696787. Two additional edge-case tests have since been added; their CI verification is pending. Independent audit remains pending.
+- No independent smart-contract audit has been completed. The preliminary source draft compiled and the expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340. Independent audit remains pending.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
