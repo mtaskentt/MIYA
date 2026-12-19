@@ -5,8 +5,7 @@
   "description": "MIYA BEP-20 token contract build and local test configuration",
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test",
-    "deploy:testnet": "hardhat run scripts/deploy-testnet.js --network bscTestnet"
+    "test": "hardhat test"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
