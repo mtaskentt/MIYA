@@ -5,7 +5,7 @@
 **Branch:** `mainnet-only-prep/no-testnet`  
 **Reviewed code commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
 **Code CI:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206) — passed  
-**Latest documentation CI:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed  
+**Additional CI run:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed on the earlier documentation revision; later changes were documentation-only.  
 **Status:** WalletConnect procedure documented; live wallet pairing and final internal review remain outstanding. Deployment remains NO-GO.
 
 > This report supersedes earlier status statements that said the final two-wallet deployer guard was still waiting for CI. It is a preparation report, not an independent audit, legal opinion, sale offer, or authorization to deploy.
