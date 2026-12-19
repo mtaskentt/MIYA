@@ -77,7 +77,7 @@ No code has been audited by this report. The requirements above are acceptance c
 
 ### Dependency maintenance note
 
-The review branch now pins OpenZeppelin Contracts 5.6.1; Solidity 0.8.24, Hardhat 2.22.5 and ethers 6.13.4 remain pinned. The npm lockfile and package manifest agree on OpenZeppelin 5.6.1, and the clean locked install, compile and sixteen tests passed in GitHub Actions run 50549870247. Hardhat 2 support ends no later than 1 June 2027. Hardhat 3 is now stable and production-ready; the project should migrate and rerun the full test suite before any mainnet deployment. This is a toolchain lifecycle requirement, not evidence of a confirmed vulnerability in MIYA's current source.
+The review branch currently pins OpenZeppelin Contracts 5.6.1. OpenZeppelin 5.7.0 is the latest stable audited release; upgrade, lockfile regeneration and a full regression run remain required before Mainnet. Hardhat 2.22.5 is also still pinned. Hardhat 3 is stable and production-ready, while Hardhat 2 support ends no later than 1 June 2027; migrate and rerun the full suite before Mainnet. These are dependency/toolchain maintenance gates, not evidence of a confirmed vulnerability in MIYA's source.
 
 ## 5. Early-sale readiness
 
