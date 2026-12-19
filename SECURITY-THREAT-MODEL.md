@@ -130,7 +130,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. An npm v3 `package-lock.json` has been generated on the isolated review branch. GitHub Actions run 50544211697 successfully used `npm ci` and compiled the contract with the earlier ten-case suite. Two additional edge-case tests have since been added; their CI verification is pending. PR #4 contains the lockfile and CI update but is not yet merged into `main`; after merge, the committed lockfile will pin the transitive dependency tree for `npm ci` installs. This is not an independent audit. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. An npm v3 `package-lock.json` has been generated on the isolated review branch. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. PR #4 contains the lockfile and CI update but is not yet merged into `main`; after merge, the committed lockfile will pin the transitive dependency tree for `npm ci` installs. This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
