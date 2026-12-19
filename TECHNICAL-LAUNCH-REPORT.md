@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded twelve-case automated test suite passed in GitHub Actions run 50544621340. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded sixteen-case automated test suite is being run in GitHub Actions run 50544621340. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -16,7 +16,7 @@ At the time of this report:
 - no presale or public sale is open;
 - no payment collection or wallet connection is active;
 - no liquidity pool or swap trading is active;
-- no independent smart-contract audit has been completed or claimed.
+- no independent third-party audit has been completed or claimed; the planned review is internal and collaborative.
 
 Website and documentation work can continue without any blockchain transaction. No on-chain or financial action is authorized by this report.
 
@@ -67,10 +67,10 @@ Before development is accepted, the proposed contract should be reviewed against
 3. There must be no hidden transfer tax, blacklist, trading restriction, arbitrary confiscation or undisclosed privileged balance.
 4. Any owner or administrator permissions must be minimal, explicit and documented.
 5. Token transfers and balance accounting must follow the expected BEP-20 behavior.
-6. The deployment and initial allocation process must be reproducible and independently checked.
+6. The deployment and initial allocation process must be reproducible and checked by the founder together with the documented internal review.
 7. Source code must be verified on the relevant BNB Smart Chain explorer after deployment.
 8. Automated tests and testnet trials must pass before any mainnet decision.
-9. An independent security review must be completed before deployment or sale.
+9. The founder and ChatGPT must complete and document the internal code review, expanded tests and testnet checks before any deployment decision. This is not equivalent to an independent audit and leaves residual risk.
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
 No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
