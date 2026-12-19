@@ -28,7 +28,8 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); canlı RPC üzerinde henüz çalıştırılmadı.
 - [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar.
 - [x] GitHub Actions run 50550751295 üzerinde Mainnet/Testnet betik ve ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı.
-- [ ] Canlı Testnet ve Mainnet salt-okunur RPC kontrolleri ile Testnet üzerinde gerçek dağıtım/kontrat doğrulaması tamamlanmadı.
+- [x] GitHub Actions'a BSC Testnet (97) ve Mainnet (56) için salt-okunur canlı RPC kontrolleri eklendi (chain ID, blok numarası, gas fiyatı); yeni workflow çalışmasının sonucu bekleniyor.
+- [ ] Testnet üzerinde gerçek dağıtım/kontrat doğrulaması tamamlanmadı.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
