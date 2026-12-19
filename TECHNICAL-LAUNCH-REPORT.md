@@ -1,0 +1,196 @@
+# MIYA — Technical & Launch Readiness Report
+
+**Document status:** Working report for founder review  
+**Prepared:** 19 December 2026  
+**Project stage:** Preparation only  
+**Network under consideration:** BNB Smart Chain  
+**Important:** This report is not an audit, legal opinion, launch announcement, sale offer or authorization to deploy.
+
+## 1. Executive status
+
+MIYA is currently a project and community in preparation. The planned BEP-20 token has not been deployed. No verified contract address exists.
+
+At the time of this report:
+- no mainnet token contract has been deployed;
+- no token has been distributed to wallets;
+- no presale or public sale is open;
+- no payment collection or wallet connection is active;
+- no liquidity pool or swap trading is active;
+- no independent smart-contract audit has been completed or claimed.
+
+Website and documentation work can continue without any blockchain transaction. No on-chain or financial action is authorized by this report.
+
+## 2. Planned token parameters
+
+| Parameter | Current plan | Status |
+|---|---|---|
+| Token name | MIYA | Planned |
+| Symbol | MIYA | Planned |
+| Network | BNB Smart Chain | Planned |
+| Standard | BEP-20 | Planned |
+| Total supply | 100,000,000,000 MIYA | Planned |
+| Additional minting | None intended after initial creation | Design requirement; not implemented |
+| Decimals | 18 proposed | Not finalized |
+| Contract address | None | Not deployed |
+
+The 18-decimal value is a conventional proposal, not a final approved parameter. It must be explicitly confirmed before contract development and deployment.
+
+## 3. Planned allocation
+
+The current planning model uses two wallets:
+
+| Planned wallet | Amount | Share of total supply |
+|---|---:|---:|
+| Founder wallet | 25,000,000,000 MIYA | 25% |
+| General project wallet | 75,000,000,000 MIYA | 75% |
+| **Total** | **100,000,000,000 MIYA** | **100%** |
+
+Planned uses within the general project allocation:
+
+| Use | Amount | Share of total supply |
+|---|---:|---:|
+| Rewards, promotion and campaigns | 10,000,000,000 MIYA | 10% |
+| Possible early sale | 15,000,000,000 MIYA | 15% |
+| Possible public sale / market allocation | 50,000,000,000 MIYA | 50% |
+| **Total project allocation** | **75,000,000,000 MIYA** | **75%** |
+
+These are planning figures only. They have not been assigned to actual wallet addresses or encoded in a contract. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet, not three additional wallets.
+
+The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
+
+## 4. Contract design requirements — not yet implemented
+
+Before development is accepted, the proposed contract should be reviewed against these requirements:
+
+1. The initial supply must equal exactly 100,000,000,000 MIYA, using the final approved decimals.
+2. There must be no function that can create additional tokens after initial issuance.
+3. There must be no hidden transfer tax, blacklist, trading restriction, arbitrary confiscation or undisclosed privileged balance.
+4. Any owner or administrator permissions must be minimal, explicit and documented.
+5. Token transfers and balance accounting must follow the expected BEP-20 behavior.
+6. The deployment and initial allocation process must be reproducible and independently checked.
+7. Source code must be verified on the relevant BNB Smart Chain explorer after deployment.
+8. Automated tests and testnet trials must pass before any mainnet decision.
+9. An independent security review must be completed before deployment or sale.
+10. The final contract address, network and token metadata must be cross-checked before public communication.
+
+No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
+
+## 5. Early-sale readiness
+
+A possible early sale has been discussed, but it is not open and its terms are not final.
+
+| Item | Current position |
+|---|---|
+| Planned allocation | 15B MIYA |
+| Per-buyer maximum | 1B MIYA was discussed; not finalized |
+| Price | Not finalized |
+| Start/end dates | Not finalized |
+| Payment asset and route | Not finalized |
+| Sale contract / payment flow | Not designed or audited |
+| Eligibility and geographic restrictions | Not finalized |
+| Cancellation and refund terms | Not finalized |
+| Proceeds custody and spending policy | Must be documented |
+
+A previously discussed indicative price must not be advertised as a confirmed sale price. No payment address should be published and no funds should be accepted until the full sale process, legal review, user disclosures and founder approval are complete.
+
+The public allocation of 50B MIYA is intended to be considered gradually according to demand and available project funding, after the early-sale phase if that phase is approved. This is not a promise that a public sale, liquidity pool or exchange trading will occur.
+
+## 6. Liquidity, trading and proceeds controls
+
+No liquidity pool or swap market currently exists. Any future liquidity plan requires a separate written plan showing:
+- source and amount of funds;
+- token and paired-asset quantities;
+- wallet ownership and signing process;
+- transaction costs and slippage assumptions;
+- liquidity-provider position custody and risks;
+- public disclosure of material transactions.
+
+The project does not require a liquidity lock as a stated condition of its current plan. Any future liquidity arrangement must nevertheless be described transparently, including who controls the position and what risks that creates.
+
+Gross sale proceeds must not be described as personal income. Before any sale, the project should publish how funds may be divided among development, liquidity, operations, marketing, taxes/legal costs, refunds and any founder compensation. No profit or price appreciation may be promised.
+
+## 7. Wallet compatibility and token information
+
+BNB Smart Chain compatibility is the target. Trust Wallet and other compatible wallets may support custom token import, but automatic logo/name display or listing is not guaranteed.
+
+After deployment, the team must:
+- verify the contract address and chain ID;
+- publish the official contract address only from the official website and official social accounts;
+- prepare accurate token name, symbol, decimals and logo metadata;
+- follow each wallet or token-list provider's submission process;
+- explain safe manual token import where appropriate;
+- warn users that a token name or logo alone does not prove contract authenticity.
+
+The original selected MIYA mascot artwork should be used consistently when its source file is available. Do not substitute an unrelated or newly invented mascot.
+
+## 8. Legal, operational and user-protection review
+
+Before any sale or public distribution, obtain appropriate professional review for the jurisdictions in which the project and prospective buyers operate. The review should address, as applicable:
+- token and offering classification;
+- advertising and consumer-protection rules;
+- sanctions and restricted-jurisdiction screening;
+- tax, accounting and recordkeeping;
+- privacy and personal-data handling;
+- payment processing and refund obligations;
+- terms of participation and risk disclosures.
+
+This document does not determine whether a sale is lawful in any jurisdiction. If these matters cannot be resolved, the sale must not proceed.
+
+## 9. Required launch gates
+
+The following gates are sequential. Passing a checklist does not itself authorize the next step.
+
+### Gate A — Specification
+- [ ] Confirm decimals and all token parameters.
+- [ ] Confirm allocation figures and the two wallet addresses through a safe, independent verification process.
+- [ ] Document key custody and recovery procedures without exposing secrets.
+- [ ] Finalize the contract permission model.
+
+### Gate B — Development and testing
+- [ ] Implement the reviewed contract.
+- [ ] Run unit, integration and edge-case tests.
+- [ ] Complete testnet deployment and test transactions.
+- [ ] Verify no minting or unexpected privileged functions remain.
+- [ ] Complete independent security review and resolve findings.
+
+### Gate C — Sale and legal readiness
+- [ ] Complete sale mechanism and payment-flow review.
+- [ ] Finalize price, dates, eligibility, buyer cap and payment method.
+- [ ] Publish cancellation/refund terms and risk disclosures.
+- [ ] Complete legal, tax, privacy and operational review.
+- [ ] Document treasury custody and proceeds-use policy.
+
+### Gate D — Founder review
+- [ ] Deliver the complete final technical and launch report.
+- [ ] Founder reviews the report and all addresses/amounts.
+- [ ] Receive separate explicit written approval for mainnet deployment.
+- [ ] Receive separate explicit written approval for any token distribution.
+- [ ] Receive separate explicit written approval before opening any sale or collecting payment.
+- [ ] Receive separate explicit written approval for liquidity or swap trading.
+
+## 10. Current authorization boundary
+
+This report authorizes preparation and documentation only.
+
+It does **not** authorize:
+- deploying a contract to BNB Smart Chain mainnet;
+- creating or transferring tokens;
+- connecting a wallet to a sale contract;
+- accepting or forwarding payments;
+- opening a presale or public sale;
+- creating liquidity or enabling swap trading.
+
+Each such action requires its own explicit written approval after the relevant technical, security and operational information is presented.
+
+## 11. Official public information
+
+- Website: https://mtaskentt.github.io/MIYA/
+- X: https://x.com/MIYAOfficialll
+- Telegram community: https://t.me/MIYACommunity
+- YouTube: https://youtube.com/@MIYAOfficialll
+
+Treat messages, contract addresses and payment instructions from unofficial accounts as untrusted. The official website is the canonical place for public project links and status updates.
+
+---
+
+**Bottom line:** MIYA is not launched. The supply and wallet split described here are plans, not on-chain facts. The next safe milestone is completing the specification and independent technical review, then presenting the final report for founder review. No blockchain or financial action should occur before separate written approval.
