@@ -52,7 +52,7 @@ The deployment script contains the following fail-closed checks:
 6. Checks that the deployer has BNB for gas and estimates deployment cost.
 7. After deployment, checks total supply and both initial allocation balances.
 
-The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been verified.
+The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been cryptographically verified. The current script loads `BSC_MAINNET_PRIVATE_KEY` from a local environment variable; it is not a Trust Wallet mobile/WalletConnect signing flow. The founder must never export or share a Trust Wallet private key to make this script work. A safe wallet-native signing/deployment method must be designed and reviewed before deployment.
 
 **Never share a seed phrase, private key, password, or one-time code.** A private key, if ever used, must remain only in the founder's own local signing environment and must never be committed to GitHub or pasted into chat.
 
@@ -97,7 +97,8 @@ The reviewed contract is small and has no owner/admin role visible in the suppli
 
 - [ ] Complete and document the joint internal review of all contract, configuration, deployment, and test files; record findings and resolutions.
 - [x] Record the two public wallet addresses and the founder's confirmation of control; independently verify each address on the signing device immediately before deployment.
-- [ ] Complete the key custody/recovery plan.
+- [ ] Complete the key custody/recovery plan without exporting or sharing wallet secrets.
+- [ ] Replace or separately validate the current private-key environment-variable deployment path with a wallet-native signing process compatible with the founder's actual device; do not ask the founder to extract a Trust Wallet key.
 - [ ] Perform a final local, read-only Mainnet preflight immediately before any separately approved deployment.
 - [ ] Founder reviews this report, source commit, wallet addresses, constructor parameters, and estimated transaction cost.
 - [ ] Receive a separate, explicit written approval for Mainnet deployment.
