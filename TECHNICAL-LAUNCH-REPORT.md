@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository; they have not yet been compiled or independently reviewed. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository. The draft compiled successfully in GitHub Actions (run 50542614277); functional tests and independent review remain pending. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -30,7 +30,7 @@ Website and documentation work can continue without any blockchain transaction. 
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
 | Additional minting | None intended after initial creation | Design requirement; not implemented |
-| Decimals | 8 | Founder-approved; not yet implemented |
+| Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
 | Contract address | None | Not deployed |
 
 The founder confirmed 8 decimals on 20 December 2026. This is a final specification decision, but it has not yet been implemented in contract code or deployed on-chain.
@@ -58,7 +58,7 @@ These are planning figures only. They have not been assigned to actual wallet ad
 
 The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
 
-## 4. Contract design requirements — not yet implemented
+## 4. Contract design requirements — draft implementation pending review
 
 Before development is accepted, the proposed contract should be reviewed against these requirements:
 
@@ -147,7 +147,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [ ] Finalize the contract permission model.
 
 ### Gate B — Development and testing
-- [ ] Implement the reviewed contract.
+- [x] Add preliminary fixed-supply contract draft (compiled successfully; review and testing pending).
 - [ ] Run unit, integration and edge-case tests.
 - [ ] Complete testnet deployment and test transactions.
 - [ ] Verify no minting or unexpected privileged functions remain.
