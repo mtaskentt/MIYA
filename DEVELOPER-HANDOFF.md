@@ -8,7 +8,7 @@
 
 ## 1. What exists today
 
-The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft compiled successfully in GitHub Actions. A five-case local test suite has been added for token identity/decimals, exact supply and allocations, transfers, invalid constructor addresses, and absence of a mint function. Its first CI run is pending; independent audit and deployment approval remain outstanding.
+The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft compiled successfully in GitHub Actions. A five-case local test suite has been added for token identity/decimals, exact supply and allocations, transfers, invalid constructor addresses, and absence of a mint function. The five tests passed in GitHub Actions run 50543250950; independent audit and deployment approval remain outstanding.
 
 There is currently:
 - no deployed MIYA contract;
@@ -166,6 +166,6 @@ Do not promise price performance, exchange listings, wallet logo visibility or g
 
 ## 10. Current instruction
 
-At this stage, continue source review and preparation only. Compile-only GitHub Actions checks have passed. The local automated test suite has been added and its first CI run is pending; independent review remains pending. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
+At this stage, continue source review and preparation only. Compile-only GitHub Actions checks have passed. The local automated test suite passed in GitHub Actions run 50543250950; independent review remains pending. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
 
 **This brief is not a contract, audit, legal opinion, sale offer or authorization to launch.**
