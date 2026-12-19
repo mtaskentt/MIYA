@@ -1,3 +1,4 @@
+// MIYA contract compile configuration. No deployment settings are defined here.
 module.exports = {
   solidity: {
     version: "0.8.24",
