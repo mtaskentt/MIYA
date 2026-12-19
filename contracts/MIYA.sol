@@ -3,7 +3,7 @@ pragma solidity 0.8.24;
 
 // MIYA token contract — draft for review only.
 // Intended dependency: OpenZeppelin Contracts v5.0.2 (ERC20).
-// This file has not been compiled, tested, audited, or deployed.
+// Compilation passed in GitHub Actions; tests, independent audit and deployment remain pending.
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
