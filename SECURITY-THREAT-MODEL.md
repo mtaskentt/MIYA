@@ -109,8 +109,8 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
 **Current maintenance note (20 December 2026):**
-- The review branch now pins OpenZeppelin Contracts 5.6.1 in both package.json and package-lock.json. The clean locked install, compile and sixteen tests passed in GitHub Actions run 50549870247. Recheck OpenZeppelin advisories before any production decision and keep the dependency pinned; any future update must rerun the full suite and review the build.
-- The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan a reviewed migration to Hardhat 3 or confirm the supported Hardhat 2 path before production use.
+- The review branch pins OpenZeppelin Contracts 5.6.1 in package.json and package-lock.json. npm currently labels 5.6.1 as the latest audited `latest` release; 5.7.0 is tagged `dev` and is not the audited latest release. Keep 5.6.1 pinned for this candidate, recheck official advisories before production, and run the full regression suite for any dependency change.
+- The project currently pins Hardhat 2.22.5. Hardhat 2 support is scheduled to end no later than 1 June 2027. A Hardhat 3 migration is planned maintenance, not an untested last-minute release gate; migrate separately and require a full passing regression run before adopting it.
 
 **Required controls:**
 - Pin dependency versions and compiler version.
