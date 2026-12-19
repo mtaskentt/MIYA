@@ -3,9 +3,10 @@
 **Prepared:** 20 December 2026  
 **Repository:** https://github.com/mtaskentt/MIYA  
 **Branch:** `mainnet-only-prep/no-testnet`  
-**Reviewed commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
-**CI run:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206)  
-**Status:** Preparation checks passed; deployment remains NO-GO pending founder review and separate approval.
+**Reviewed code commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
+**Code CI:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206) — passed  
+**Latest documentation CI:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed  
+**Status:** WalletConnect procedure documented; live wallet pairing and final internal review remain outstanding. Deployment remains NO-GO.
 
 > This report supersedes earlier status statements that said the final two-wallet deployer guard was still waiting for CI. It is a preparation report, not an independent audit, legal opinion, sale offer, or authorization to deploy.
 
@@ -98,7 +99,8 @@ The reviewed contract is small and has no owner/admin role visible in the suppli
 - [ ] Complete and document the joint internal review of all contract, configuration, deployment, and test files; record findings and resolutions.
 - [x] Record the two public wallet addresses and the founder's confirmation of control; independently verify each address on the signing device immediately before deployment.
 - [ ] Complete the key custody/recovery plan without exporting or sharing wallet secrets.
-- [ ] Replace or separately validate the current private-key environment-variable deployment path with a wallet-native signing process compatible with the founder's actual device; do not ask the founder to extract a Trust Wallet key.
+- [x] Document the wallet-native Remix WalletConnect signing procedure; do not use the Hardhat private-key environment-variable script with Trust Wallet.
+- [ ] Test a connection-only WalletConnect pairing with the founder's actual phone, without signing or broadcasting a transaction; if a QR code requires a second screen, stop and arrange a safe second display.
 - [ ] Perform a final local, read-only Mainnet preflight immediately before any separately approved deployment.
 - [ ] Founder reviews this report, source commit, wallet addresses, constructor parameters, and estimated transaction cost.
 - [ ] Receive a separate, explicit written approval for Mainnet deployment.
