@@ -2,14 +2,18 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token contract build configuration",
+  "description": "MIYA BEP-20 token contract build and local test configuration",
   "scripts": {
-    "compile": "hardhat compile"
+    "compile": "hardhat compile",
+    "test": "hardhat test"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
   },
   "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "chai": "4.5.0",
+    "ethers": "6.13.4",
     "hardhat": "2.22.5"
   }
 }
