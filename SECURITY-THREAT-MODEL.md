@@ -209,6 +209,6 @@ Before any launch:
 
 ## 10. Current conclusion
 
-MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The current token tests pass, but testnet trials, address verification and final founder approval remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
+MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The latest review-branch CI run 50550751295 passes the compile, sixteen local tests, network/script validation and fail-closed approval checks. Live Testnet/Mainnet RPC checks, a Testnet deployment trial, address verification and final founder approval remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
 
 **This document is a threat model and test plan, not a completed audit, legal opinion, guarantee of security or launch authorization.**
