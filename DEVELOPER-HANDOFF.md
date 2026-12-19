@@ -8,7 +8,7 @@
 
 ## 1. What exists today
 
-The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft has not yet been compiled, tested, audited or approved for deployment.
+The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft compiled successfully in GitHub Actions. It has not yet been functionally tested, independently audited or approved for deployment.
 
 There is currently:
 - no deployed MIYA contract;
@@ -27,7 +27,7 @@ A developer must not describe the token as launched, audited, verified or availa
 | Network | BNB Smart Chain (planned) |
 | Standard | BEP-20 compatible |
 | Total supply | 100,000,000,000 MIYA (planned) |
-| Decimals | 8; founder-approved, not yet implemented |
+| Decimals | 8; founder-approved and implemented in the draft source |
 | Further minting | None intended after initial creation |
 | Wallet model | Two wallets planned; addresses not yet supplied |
 
@@ -166,6 +166,6 @@ Do not promise price performance, exchange listings, wallet logo visibility or g
 
 ## 10. Current instruction
 
-At this stage, continue source preparation and compile verification only. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
+At this stage, continue source review and preparation only. A compile-only GitHub Actions check has passed; functional tests and independent review remain pending. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
 
 **This brief is not a contract, audit, legal opinion, sale offer or authorization to launch.**
