@@ -273,14 +273,10 @@ footer{background:#080d14;padding:30px 0;border-color:var(--line)}
 </style>
 
 <style>
-/* Keep the MIYA wordmark as one compact word in every language and viewport */
-header .brand{letter-spacing:0!important;gap:9px;white-space:nowrap;flex-wrap:nowrap}
-header .brand-name{display:inline-block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;letter-spacing:.045em!important;flex:0 0 auto;line-height:1}
-header .brand-name span{display:inline;color:#f1c995}
-header .brand-mark{flex:0 0 34px;width:34px;height:34px}
-.hero-mascot img{width:min(100%,400px);height:auto;object-fit:contain;image-rendering:auto}
-@media(max-width:760px){header .brand{gap:8px}header .brand-mark{width:31px;height:31px;flex-basis:31px}.hero-mascot img{width:min(78%,340px)}}
-@media(max-width:380px){header .brand{gap:7px}header .brand-name{font-size:15px!important;letter-spacing:.02em!important}}
+/* Compact, unbroken brand wordmark */
+header .brand{white-space:nowrap;flex-wrap:nowrap;letter-spacing:0;gap:9px}
+header .brand-name{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:0 0 auto;line-height:1;letter-spacing:.02em}
+@media(max-width:380px){header .brand-name{font-size:15px;letter-spacing:0}}
 </style>
 </head>
 <body>
