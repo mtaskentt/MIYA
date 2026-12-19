@@ -46,7 +46,7 @@ Planned token specification:
 
 Current source: `contracts/MIYA.sol`.
 
-The source currently pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.0.2, Hardhat 2.22.5 and ethers 6.13.4. These are the currently pinned build inputs, not a claim that every dependency is the newest available release. As checked on 20 December 2026, OpenZeppelin's Security Center identifies 5.6.1 as the latest release, while npm labels 5.6.1 as the audited “latest” tag; 5.7.0 is the unaudited “dev” tag and 5.8.0-rc.0 is a prerelease. The current 5.0.2 pin therefore is not the latest audited release. Before production, move to the latest audited compatible release (currently 5.6.1), regenerate package-lock.json reproducibly, then prove a clean install, compile and full test run. This upgrade has NOT yet been applied in this branch. Hardhat 2 lifecycle/support must also be reviewed before production. Do not update a package version without updating the lockfile and proving a clean install, compile, and test run.
+The review branch now pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.6.1, Hardhat 2.22.5 and ethers 6.13.4. The package manifest and npm lockfile both specify OpenZeppelin 5.6.1; the lockfile refresh workflow completed successfully. The new dependency set has NOT yet been confirmed by a clean npm ci, compile, and full test run: the GitHub Actions compile/test run is currently marked action_required and has not executed its job. The earlier 12-test success (run 50544621340) applies to the previous dependency baseline and must not be treated as validation of 5.6.1. Hardhat 2 lifecycle/support must also be reviewed before production. Do not merge or treat this dependency upgrade as production-validated until the new clean install, compile, and full test run succeed.
 
 ## 4. Sale allocation and buyer cap — design assessment
 
@@ -68,7 +68,7 @@ The 50B public allocation should not be opened automatically by this token contr
 
 ## 5. Security and verification gates
 
-The existing automated suite previously passed 12 local Hardhat tests in GitHub Actions run 50544621340. This is useful regression evidence only; it is not an independent audit, formal verification, fuzzing, or proof of production safety.
+The existing automated suite passed 12 local Hardhat tests in GitHub Actions run 50544621340 against the previous dependency baseline. Validation against OpenZeppelin 5.6.1 is pending because the current compile/test workflow run is action_required and its job has not started. Any future successful run is useful regression evidence only; it is not an independent audit, formal verification, fuzzing, or proof of production safety.
 
 Before any Mainnet deployment:
 1. Review and update the pinned OpenZeppelin dependency and lockfile; assess the Hardhat toolchain lifecycle.
