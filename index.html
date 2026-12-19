@@ -302,6 +302,54 @@ header .brand-name{display:inline-block;white-space:nowrap;word-break:normal;ove
  .hero .hero-mascot img{width:min(82vw,245px)!important}
 }
 </style>
+
+<style id="miya-mascot-art-direction">
+/* MIYA portrait: soft organic silhouette, angled frame and warm halo */
+.hero-mascot{
+  position:relative;
+  isolation:isolate;
+  padding:22px;
+  border-radius:44% 56% 48% 52% / 47% 43% 57% 53%;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(232,173,112,.19),transparent 66%),
+    linear-gradient(145deg,rgba(232,173,112,.13),rgba(92,122,150,.08) 55%,rgba(232,173,112,.05));
+}
+.hero-mascot:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  z-index:-1;
+  border:1px solid rgba(243,208,165,.55);
+  border-radius:48% 52% 43% 57% / 42% 52% 48% 58%;
+  transform:rotate(-7deg);
+  box-shadow:0 0 35px rgba(232,173,112,.13),inset 0 0 28px rgba(232,173,112,.06);
+}
+.hero-mascot:after{
+  content:"";
+  position:absolute;
+  width:72%;
+  height:72%;
+  z-index:-2;
+  border-radius:50%;
+  background:rgba(218,151,91,.13);
+  filter:blur(34px);
+}
+.hero-mascot img{
+  width:min(100%,360px);
+  border-radius:43% 57% 49% 51% / 48% 43% 57% 52%;
+  transform:rotate(3deg);
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.38));
+}
+@media(max-width:760px){
+  .hero-mascot{width:min(88%,360px);margin:2px auto 0;padding:17px}
+  .hero-mascot img{width:100%;max-height:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-mascot img{transition:transform .35s ease,filter .35s ease}
+  .hero-mascot:hover img{transform:rotate(0deg) translateY(-3px);filter:drop-shadow(0 22px 32px rgba(0,0,0,.42))}
+}
+</style>
+
 </head>
 <body>
 <div class="topline"></div><header><div class="wrap nav"><a class="brand" href="#home" aria-label="MIYA home"><img class="brand-mascot" src="/MIYA/a_close_up_studio_style_highly_detailed_realist.png" alt="MIYA puppy"><span class="brand-name notranslate" translate="no">MIYA</span></a><div class="navright"><input type="checkbox" id="menuCheck" aria-label="Toggle navigation"><nav class="links" id="mainNav"><a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#vision"><span data-en="VISION" data-tr="VİZYON">VISION</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="roadmap.html"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="early-access.html"><span data-en="EARLY ACCESS" data-tr="ERKEN KATILIM">EARLY ACCESS</span></a><a href="#community"><span data-en="CONNECT" data-tr="BAĞLANTI">CONNECT</span></a></nav><label id="menuToggle" for="menuCheck">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></label><button id="langToggle" type="button" style="background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:4px;padding:7px 10px;font-weight:800;font-size:11px;cursor:pointer">TR</button></div></div></header>
