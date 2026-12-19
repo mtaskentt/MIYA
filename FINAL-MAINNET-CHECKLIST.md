@@ -9,7 +9,7 @@ This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e
 - [x] Fixed initial supply of 100B MIYA in the contract source.
 - [x] Constructor allocations: 25B founder / 75B project.
 - [x] Project sub-allocations documented as 10B rewards/campaigns, 15B possible early sale, 50B possible public allocation.
-- [ ] Two public wallet addresses confirmed and safely verified.
+- [x] Two public wallet addresses recorded after founder confirmed they belong to them; final on-device address confirmation remains required before deployment.
 
 ## B. Source, CI and deployment safeguards
 - [x] OpenZeppelin ERC20 dependency pinned in the project.
