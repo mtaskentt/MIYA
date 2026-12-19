@@ -15,6 +15,12 @@ const testnetAccounts = process.env.BSC_TESTNET_PRIVATE_KEY
   ? [process.env.BSC_TESTNET_PRIVATE_KEY]
   : [];
 
+// Mainnet credentials are read only from the local environment. They must never
+// be committed. The deployment script additionally requires a separate approval flag.
+const mainnetAccounts = process.env.BSC_MAINNET_PRIVATE_KEY
+  ? [process.env.BSC_MAINNET_PRIVATE_KEY]
+  : [];
+
 module.exports = {
   solidity: {
     version: "0.8.24",
@@ -33,7 +39,8 @@ module.exports = {
     },
     bscMainnet: {
       url: mainnetRpcUrl,
-      chainId: 56
+      chainId: 56,
+      accounts: mainnetAccounts
     }
   },
   paths: {
