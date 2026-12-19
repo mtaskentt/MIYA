@@ -41,8 +41,20 @@ jobs:
       - name: Install exact locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Validate testnet scripts syntax
-        run: node --check scripts/check-testnet.js && node --check scripts/deploy-testnet.js
+      - name: Validate testnet scripts and network IDs
+        run: |
+          node --check scripts/check-testnet.js
+          node --check scripts/deploy-testnet.js
+          node -e "const c=require('./hardhat.config'); if(c.networks.bscTestnet.chainId!==97 || c.networks.bscMainnet.chainId!==56) process.exit(1)"
+
+      - name: Confirm testnet deploy script refuses Mainnet
+        run: |
+          if npx hardhat run scripts/deploy-testnet.js --network bscMainnet; then
+            echo "ERROR: testnet deployment script unexpectedly accepted Mainnet."
+            exit 1
+          else
+            echo "Expected refusal: testnet deployment script rejected Mainnet."
+          fi
 
       - name: Compile MIYA contract
         run: npm run compile
