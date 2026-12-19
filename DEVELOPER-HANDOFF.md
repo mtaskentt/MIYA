@@ -8,7 +8,7 @@
 
 ## 1. What exists today
 
-The repository currently contains project pages and planning documents. It does **not** contain a token smart-contract implementation.
+The repository contains project pages, planning documents and a preliminary token source draft at `contracts/MIYA.sol`. The draft has not yet been compiled, tested, audited or approved for deployment.
 
 There is currently:
 - no deployed MIYA contract;
@@ -166,6 +166,6 @@ Do not promise price performance, exchange listings, wallet logo visibility or g
 
 ## 10. Current instruction
 
-At this stage, the requested output is a technical proposal and estimate only. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
+At this stage, continue source preparation and compile verification only. Do not deploy, request funds, request wallet credentials, publish a contract address, open a sale or initiate any blockchain transaction.
 
 **This brief is not a contract, audit, legal opinion, sale offer or authorization to launch.**
