@@ -13,7 +13,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Özel anahtarların paylaşılmadığı ve güvenli saklama/kurtarma yöntemi belgelendi.
 
 ## B. Akıllı sözleşme — geliştirme ve test
-- [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
+- [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler kurucu ile birlikte yürütülen belgeli iç teknik incelemede ele alındı; bu çalışma bağımsız üçüncü taraf denetimi değildir.
 - [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi ve derlendi; nihai kaynak kod incelemesi bekleniyor.
 - [x] Toplam arz ve 25B/75B ilk tahsisleri için yerel otomatik test yazıldı ve CI'da başarılı oldu.
 - [x] ABI kontrolü, sonradan token basma (mint) fonksiyonunun dışa açık bir fonksiyon olmadığını doğruladı; bağımsız kaynak incelemesi hâlâ gerekli.
@@ -24,7 +24,9 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
-- [x] Toplam 12 yerel otomatik test (kurucu/proje cüzdan adres kontrolleri ve sonsuz allowance dahil) GitHub Actions run 50544621340 üzerinde başarılı.
+- [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
+- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); çalıştırma sonucu henüz doğrulanmadı.
+- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar. Yeni betiklerin CI doğrulaması bekleniyor.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
