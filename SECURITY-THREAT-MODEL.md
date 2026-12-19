@@ -4,7 +4,7 @@
 **Network target:** BNB Smart Chain  
 **Token standard target:** BEP-20  
 **Scope:** Planned MIYA token contract and the operational process around it  
-**Not an audit:** No deployed contract or source code has been assessed by this document.
+**Review status:** Internal review document only. The founder and ChatGPT are reviewing source and tests together; this is not an independent third-party audit.
 
 ## 1. Purpose and current boundary
 
@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed. The preliminary source draft compiled and the expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340. Independent audit remains pending.
+- The founder and ChatGPT are conducting a joint internal review. The earlier twelve-test suite passed in GitHub Actions run 50544621340; additional regression tests have now been added and their CI run is pending. This internal process is not an independent third-party audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -51,7 +51,7 @@ A website, social account, repository collaborator or community moderator must n
 **Required controls:**
 - No post-deployment mint function.
 - Initial supply created exactly once.
-- Independent source-code review and tests proving the absence of minting paths.
+- Joint internal source-code review and tests checking the absence of minting paths; this is not independent assurance.
 - Verify total supply and allocation immediately after deployment, if ever authorized.
 
 ### T2 — Hidden privileged transfer or balance manipulation
@@ -61,7 +61,7 @@ A website, social account, repository collaborator or community moderator must n
 - Avoid blacklist, confiscation, hidden tax and arbitrary balance modification functions.
 - Document every privileged function and state variable.
 - Test that ordinary holders can transfer tokens under expected standard behavior.
-- Independent reviewer checks bytecode against verified source.
+- The founder checks the verified source and build settings; post-deployment bytecode verification remains required if deployment is approved.
 
 ### T3 — Compromised founder or project wallet
 **Risk:** A lost, phished or stolen key exposes the relevant allocation.
@@ -181,7 +181,7 @@ Before mainnet consideration, request a written review that identifies:
 - unresolved risks and explicit limitations;
 - deployed-source verification method, if deployment is later approved.
 
-A checklist or automated test run is not a substitute for an independent security review.
+A checklist or automated test run is not a substitute for an joint internal security review.
 
 ## 8. Go / no-go gates
 
