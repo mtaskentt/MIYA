@@ -9,7 +9,7 @@
 **Ondalık basamak:** 8 (kurucu tarafından onaylandı)  
 **Arz modeli:** İlk oluşturma sonrasında yeni token üretme (mint) fonksiyonu bulunmaması hedeflenir.
 
-> Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. Buradaki parametreler on-chain olarak uygulanmış değildir.
+ > Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. 8 ondalık basamak ve 25B/75B ilk tahsis modeli mevcut Solidity taslağında uygulanmıştır ve derleme kontrolünden geçmiştir; blockchain üzerinde henüz uygulanmış değildir.
 
 ## 1. Planlanan cüzdan yapısı
 
@@ -30,14 +30,15 @@ Genel proje cüzdanı için planlanan kullanım:
 Önemli açıklama:
 - Yukarıdaki üç kullanım, 75B MIYA genel proje cüzdanının alt tahsisleridir; kurucu cüzdanına ek üç ayrı cüzdan anlamına gelmez.
 - Planlanan cüzdan sayısı ikidir: kurucu için 25B ve genel proje için 75B.
-- Alt tahsisler şu anda yalnızca plan niteliğindedir. Blockchain üzerinde ayrılmamış, cüzdan adreslerine aktarılmamış ve sözleşmeye kodlanmamıştır.
+- 25B/75B ilk tahsisleri mevcut sözleşme taslağında kurucu ve proje cüzdanı constructor adreslerine mint edilecek şekilde kodlanmıştır. Gerçek cüzdan adresleri henüz belirlenmemiş/doğrulanmamış ve sözleşme dağıtılmamıştır.
+- 10B / 15B / 50B alt tahsisleri yalnızca 75B proje cüzdanının kullanım planıdır; sözleşmede ayrı cüzdanlar veya otomatik kilitli alt bakiyeler olarak kodlanmamıştır.
 - Erken satış fiyatı, tarihleri, ödeme yöntemi ve katılım şartları kesinleştirilmemiştir. Daha önce konuşulan rakamlar kesin satış teklifi değildir.
 - Alıcı başına 1B MIYA sınırı değerlendirilmiş bir öneridir; kesin satış kuralı değildir.
 
 ## 2. Sözleşme davranışı için hedefler
 
 - İlk dağıtımda toplam arz tam olarak 100.000.000.000 MIYA olmalıdır.
-- Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirilmiştir; bu değer henüz sözleşmeye uygulanmamıştır.
+- Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirilmiştir ve mevcut Solidity taslağında uygulanmıştır; henüz blockchain üzerinde dağıtılmamıştır.
 - İlk arz oluşturulduktan sonra yeni token basmaya yarayan mint fonksiyonu bulunmamalıdır.
 - Alım-satım vergisi, kara liste, gizli yönetici bakiyesi veya sınırsız harcama yetkisi gibi beklenmedik mekanizmalar eklenmemelidir.
 - Token transferleri standart BEP-20 davranışını izlemelidir.
@@ -46,8 +47,8 @@ Genel proje cüzdanı için planlanan kullanım:
 
 ## 3. Dağıtım öncesi karara bağlanacak noktalar
 
-- 8 ondalık basamağın sözleşme kaynak koduna doğru uygulanması.
-- İlk arzın iki cüzdana hangi işlem sırasıyla aktarılacağı.
+- 8 ondalık basamağın mevcut kaynak kodundaki uygulamasının test ve bağımsız incelemeyle doğrulanması.
+- Dağıtım sırasında constructor'a verilecek iki cüzdan adresinin güvenli biçimde doğrulanması.
 - Kurucu ve proje cüzdanlarının adresleri ve sahipliğinin güvenli doğrulanması.
 - İki cüzdan için anahtar güvenliği, yedekleme ve kurtarma planı.
 - Sahiplik/yönetici yetkilerinin gerekip gerekmediği.
