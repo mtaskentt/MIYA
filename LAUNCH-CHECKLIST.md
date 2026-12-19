@@ -5,7 +5,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 ## A. Proje bilgileri ve token parametreleri
 - [ ] Token adı MIYA ve sembolü MIYA son kez doğrulandı.
 - [ ] BNB Smart Chain ağı ve kullanılacak ağ/chain ID bilgisi doğrulandı.
-- [x] Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirildi (20 Aralık 2026); sözleşmeye uygulanması ve doğrulanması bekleniyor.
+- [x] Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirildi ve taslak sözleşmeye uygulandı; derleme kontrolü başarılı.
 - [ ] 100.000.000.000 MIYA toplam arzı ve mint bulunmaması şartı teknik tasarıma işlendi.
 - [ ] İki cüzdanlı plan (25B kurucu + 75B genel proje) yazılı olarak doğrulandı.
 - [ ] Genel proje cüzdanındaki 10B / 15B / 50B alt tahsislerin tek bir 75B proje tahsisinin parçaları olduğu teyit edildi.
@@ -14,7 +14,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 
 ## B. Akıllı sözleşme — geliştirme ve test
 - [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
-- [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi; nihai kaynak kodun tamamlanması ve incelenmesi bekleniyor.
+- [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi ve derlendi; nihai kaynak kod incelemesi bekleniyor.
 - [ ] Toplam arzın tam 100B olduğu test edildi.
 - [ ] Sonradan token basma (mint) fonksiyonu bulunmadığı kod ve testlerle doğrulandı.
 - [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
@@ -22,7 +22,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
-- [ ] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi.
+- [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi (GitHub Actions run 50542614277).
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
