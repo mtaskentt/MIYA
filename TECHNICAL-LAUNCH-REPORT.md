@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded ten-case automated test suite passed in GitHub Actions run 50543696787. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the earlier ten-case automated test suite passed in GitHub Actions run 50543696787. Two additional edge-case tests have since been added and are awaiting CI verification. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
