@@ -7,13 +7,13 @@ on:
     paths:
       - "contracts/**"
       - "test/**"
-      - "test/**"
       - "package.json"
       - "hardhat.config.js"
       - ".github/workflows/contract-compile.yml"
   pull_request:
     paths:
       - "contracts/**"
+      - "test/**"
       - "package.json"
       - "hardhat.config.js"
       - ".github/workflows/contract-compile.yml"
@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  compile-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
