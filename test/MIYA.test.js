@@ -3,11 +3,11 @@ const { ethers, artifacts } = require("hardhat");
 
 describe("MIYA token draft", function () {
   async function deployToken() {
-    const [founder, project, recipient] = await ethers.getSigners();
+    const [founder, project, recipient, spender] = await ethers.getSigners();
     const factory = await ethers.getContractFactory("MIYA");
     const token = await factory.deploy(founder.address, project.address);
     await token.waitForDeployment();
-    return { token, founder, project, recipient };
+    return { token, founder, project, recipient, spender };
   }
 
   it("sets the expected token identity and 8 decimals", async function () {
@@ -37,6 +37,62 @@ describe("MIYA token draft", function () {
     const amount = 123_456_789n;
     await (await token.connect(founder).transfer(recipient.address, amount)).wait();
     assert.equal(await token.balanceOf(recipient.address), amount);
+  });
+
+  it("supports approve and transferFrom and reduces the allowance", async function () {
+    const { token, founder, recipient, spender } = await deployToken();
+    const amount = 5_000_000n;
+
+    await (await token.connect(founder).approve(spender.address, amount)).wait();
+    assert.equal(await token.allowance(founder.address, spender.address), amount);
+
+    await (await token.connect(spender).transferFrom(founder.address, recipient.address, amount)).wait();
+    assert.equal(await token.balanceOf(recipient.address), amount);
+    assert.equal(await token.allowance(founder.address, spender.address), 0n);
+  });
+
+  it("rejects transfers above the sender's available balance", async function () {
+    const { token, founder, recipient } = await deployToken();
+    const balance = await token.balanceOf(founder.address);
+    await assert.rejects(
+      token.connect(founder).transfer(recipient.address, balance + 1n)
+    );
+  });
+
+  it("rejects transferFrom when the approved allowance is insufficient", async function () {
+    const { token, founder, recipient, spender } = await deployToken();
+    await (await token.connect(founder).approve(spender.address, 10n)).wait();
+    await assert.rejects(
+      token.connect(spender).transferFrom(founder.address, recipient.address, 11n)
+    );
+  });
+
+  it("preserves total supply after transfers", async function () {
+    const { token, founder, project, recipient } = await deployToken();
+    const initialSupply = await token.totalSupply();
+
+    await (await token.connect(founder).transfer(recipient.address, 1_000n)).wait();
+    await (await token.connect(project).transfer(recipient.address, 2_000n)).wait();
+
+    assert.equal(await token.totalSupply(), initialSupply);
+    assert.equal(
+      (await token.balanceOf(founder.address)) +
+      (await token.balanceOf(project.address)) +
+      (await token.balanceOf(recipient.address)),
+      initialSupply
+    );
+  });
+
+  it("allows a zero-value transfer without changing balances or supply", async function () {
+    const { token, founder, recipient } = await deployToken();
+    const supplyBefore = await token.totalSupply();
+    const founderBefore = await token.balanceOf(founder.address);
+
+    await (await token.connect(founder).transfer(recipient.address, 0n)).wait();
+
+    assert.equal(await token.balanceOf(founder.address), founderBefore);
+    assert.equal(await token.balanceOf(recipient.address), 0n);
+    assert.equal(await token.totalSupply(), supplyBefore);
   });
 
   it("rejects zero and identical initial wallet addresses", async function () {
