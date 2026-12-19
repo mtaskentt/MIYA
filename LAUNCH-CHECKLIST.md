@@ -20,16 +20,18 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
 - [x] Standart transfer davranışı için yerel otomatik test CI'da başarılı oldu.
 - [x] Bakiye, allowance ve transferFrom dahil genişletilmiş standart uyumluluk testleri CI'da başarılı.
-- [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
+- [x] Kurucu kararı: Testnet dağıtımı ve Testnet doğrulaması kapsam dışı bırakıldı; doğrudan Mainnet hazırlığı izlenecek. Bu tercih ek doğrulama katmanını kaldırır ve kalan riski artırır.
 - [ ] Kurucu ve ChatGPT tarafından yürütülen belgeli iç teknik inceleme tamamlandı; bulgular giderildi veya açıkça belgelendi. Bu çalışma bağımsız üçüncü taraf denetimi değildir; bağımsız denetim mevcut hazırlık planında zorunlu bir ön koşul olarak belirlenmemiştir.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
 - [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
-- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); canlı RPC üzerinde henüz çalıştırılmadı.
+- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); GitHub Actions run 50551652643 üzerinde canlı Mainnet RPC (chain ID, blok numarası, gas fiyatı) yanıtları doğrulandı.
 - [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar.
 - [x] GitHub Actions run 50550751295 üzerinde Mainnet/Testnet betik ve ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı.
-- [x] GitHub Actions run 50551652643 üzerinde BSC Testnet (97) ve Mainnet (56) salt-okunur canlı RPC kontrolleri başarılı: uç nokta erişimi, chain ID, blok numarası ve gas fiyatı yanıtları doğrulandı.
-- [ ] Testnet üzerinde gerçek dağıtım/kontrat doğrulaması tamamlanmadı.
+- [x] GitHub Actions run 50551652643 üzerinde BNB Smart Chain Mainnet (56) salt-okunur canlı RPC kontrolü başarılı: uç nokta erişimi, chain ID, blok numarası ve gas fiyatı yanıtları doğrulandı.
+- [ ] Son kaynak kodu ve Mainnet dağıtım parametreleri kurucu ile birlikte satır satır incelendi.
+- [ ] Kurucu cüzdan adresleri güvenli kanaldan teyit edildi; özel anahtar veya kurtarma kelimeleri paylaşılmadı.
+- [ ] Son yerel Mainnet salt-okunur ön kontrolü tamamlandı; henüz dağıtım yapılmadı.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
