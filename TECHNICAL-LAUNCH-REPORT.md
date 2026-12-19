@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The latest recorded GitHub Actions run for this review branch, 50551733017, completed successfully. The earlier run 50551652643 also completed locked dependency installation, Solidity compilation, all sixteen local automated tests, Mainnet fail-closed deployment guard checks and live read-only RPC checks. The founder has chosen to skip Testnet deployment and validation; the preparation path is Mainnet-focused, with additional local/CI checks and live read-only Mainnet preflight. No Testnet transaction will be made. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The latest completed GitHub Actions run before the final two-wallet deployer guard change, 50552131809, completed successfully. The earlier run 50551652643 also completed locked dependency installation, Solidity compilation, all sixteen local automated tests, Mainnet fail-closed deployment guard checks and live read-only RPC checks. The founder has chosen to skip Testnet deployment and validation; the preparation path is Mainnet-focused, with additional local/CI checks and live read-only Mainnet preflight. No Testnet transaction will be made. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -54,7 +54,7 @@ Planned uses within the general project allocation:
 | Possible public sale / market allocation | 50,000,000,000 MIYA | 50% |
 | **Total project allocation** | **75,000,000,000 MIYA** | **75%** |
 
-The source draft currently mints 25B MIYA to the `founderWallet` constructor address and 75B MIYA to the `projectWallet` constructor address at deployment. No real wallet addresses have been supplied or verified, and no deployment has occurred. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet; they are not separately encoded or minted as three additional wallets.
+The source draft currently mints 25B MIYA to the `founderWallet` constructor address and 75B MIYA to the `projectWallet` constructor address at deployment. The Mainnet deployment script additionally requires the deployer/signing address to be one of these two allocation wallets, so the deployment process does not introduce an undisclosed third wallet. No real wallet addresses have been supplied or verified, and no deployment has occurred. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet; they are not separately encoded or minted as three additional wallets.
 
 The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
 
@@ -148,6 +148,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [x] Confirm decimals: 8 approved by the founder. Other token parameters remain subject to the checks below.
 - [ ] Confirm allocation figures and the two wallet addresses through a safe, independent verification process.
 - [ ] Document key custody and recovery procedures without exposing secrets.
+- [x] Mainnet deployment script enforces the two-wallet model by requiring the deployer to be either the founder or project allocation wallet; this latest source change is awaiting a fresh CI run.
 - [ ] Finalize the contract permission model.
 
 ### Gate B — Development and testing
@@ -202,4 +203,4 @@ Treat messages, contract addresses and payment instructions from unofficial acco
 
 ---
 
-**Bottom line (20 December 2026):** The review branch's CI is green, including compilation, all sixteen local tests, Mainnet deployment guard checks and live read-only Mainnet RPC connectivity. The founder has chosen to skip Testnet deployment; this is a deliberate reduction in validation, not proof of on-chain deployment behavior. MIYA is not launched; no contract address exists. Final source/permission review, verified wallet addresses, a final local Mainnet preflight and founder review remain outstanding. Therefore the project is **not yet approved for Mainnet deployment**. No blockchain or financial action should occur before separate written approval.
+**Bottom line (20 December 2026):** The review branch's CI is green, including compilation, all sixteen local tests, Mainnet deployment guard checks and live read-only Mainnet RPC connectivity. The founder has chosen to skip Testnet deployment; this is a deliberate reduction in validation, not proof of on-chain deployment behavior. MIYA is not launched; no contract address exists. Final source/permission review, verified wallet addresses, a final local Mainnet preflight and founder review remain outstanding. The latest two-wallet deployer guard change has not yet been covered by a completed CI run. Therefore the project is **not yet approved for Mainnet deployment**. No blockchain or financial action should occur before separate written approval.
