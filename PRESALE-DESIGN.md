@@ -20,7 +20,7 @@ These are arithmetic examples, not revenue forecasts or promises.
 
 ## 2. Intended contract behavior
 
-Subject to final parameter approval and independent review, a separate sale contract may be designed to:
+Subject to final parameter approval and the documented joint internal review, a separate sale contract may be designed to:
 
 1. Hold no more than 15B MIYA for the early sale.
 2. Enforce a hard total sold-token cap of 15B MIYA.
@@ -60,7 +60,7 @@ The early sale is intended to precede any public swap/liquidity launch. Sale pro
 - Confirm the final token contract address and verified token source after the owner-approved deployment; none exists yet.
 - Review the sale contract design, arithmetic, access control, reentrancy protections, token custody, failure cases, and refund/withdrawal paths.
 - Test hard-cap boundaries, cumulative wallet cap across multiple purchases, rounding, zero values, sale timing, payment failures, refunds, emergency stop, and unsold-token handling.
-- Obtain an independent security review of the final sale-contract source.
+- Complete and document the joint internal review of the final sale-contract source. This is not independent third-party assurance.
 - Publish complete sale terms and obtain any required legal/compliance clearance before accepting funds.
 - Test the exact deployed bytecode and constructor parameters before any live use.
 
