@@ -26,8 +26,8 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
 - [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
 - [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); GitHub Actions run 50551652643 üzerinde canlı Mainnet RPC (chain ID, blok numarası, gas fiyatı) yanıtları doğrulandı.
-- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar.
-- [x] GitHub Actions run 50550751295 üzerinde Mainnet/Testnet betik ve ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı.
+- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; imzalayıcı iki tahsis cüzdanından biri olmalıdır; dağıtım sonrası arz/tahsis kontrolü yapar.
+- [x] Önceki GitHub Actions run 50550751295 üzerinde Mainnet betik/ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı. Son iki-cüzdan imzalayıcı kontrolü için yeni CI sonucu bekleniyor.
 - [x] GitHub Actions run 50551652643 üzerinde BNB Smart Chain Mainnet (56) salt-okunur canlı RPC kontrolü başarılı: uç nokta erişimi, chain ID, blok numarası ve gas fiyatı yanıtları doğrulandı.
 - [ ] Son kaynak kodu ve Mainnet dağıtım parametreleri kurucu ile birlikte satır satır incelendi.
 - [ ] Kurucu cüzdan adresleri güvenli kanaldan teyit edildi; özel anahtar veya kurtarma kelimeleri paylaşılmadı.
