@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository. The draft compiled successfully in GitHub Actions in runs 50542614277 and 50542813079; both were compile-only checks. Functional tests and independent review remain pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository. Compile-only checks succeeded in runs 50542614277 and 50542813079. A five-case local automated test suite has now been added and the CI workflow updated to run it; the first test run is pending. Independent review remains pending. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -29,7 +29,7 @@ Website and documentation work can continue without any blockchain transaction. 
 | Network | BNB Smart Chain | Planned |
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
-| Additional minting | No post-deployment mint function in the current draft | Source inspection and functional tests still pending |
+| Additional minting | No post-deployment mint function in the current draft | Source inspection and automated test run pending |
 | Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
 | Contract address | None | Not deployed |
 
@@ -149,7 +149,8 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 ### Gate B — Development and testing
 - [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
-- [ ] Run unit, integration and edge-case tests.
+- [x] Add five local automated tests covering identity/decimals, exact supply and allocations, transfers, invalid initial wallet addresses, and absence of a mint function.
+- [ ] Run the new automated test suite successfully in GitHub Actions.
 - [ ] Complete testnet deployment and test transactions.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete independent security review and resolve findings.
