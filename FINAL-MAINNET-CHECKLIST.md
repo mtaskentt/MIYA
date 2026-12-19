@@ -1,0 +1,42 @@
+# MIYA — Final Mainnet Preparation Checklist
+
+This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e30b34bb22f19554149d75844`. Passing CI does not authorize deployment or sale.
+
+## A. Specification
+- [x] MIYA name and symbol are present in the contract source.
+- [x] BNB Smart Chain Mainnet target is configured with chain ID 56.
+- [x] Decimals set to 8 in the contract source.
+- [x] Fixed initial supply of 100B MIYA in the contract source.
+- [x] Constructor allocations: 25B founder / 75B project.
+- [x] Project sub-allocations documented as 10B rewards/campaigns, 15B possible early sale, 50B possible public allocation.
+- [ ] Two public wallet addresses confirmed and safely verified.
+
+## B. Source, CI and deployment safeguards
+- [x] OpenZeppelin ERC20 dependency pinned in the project.
+- [x] Mainnet deployment script requires the exact local founder approval flag.
+- [x] Deployment script requires BNB Chain Mainnet chain ID 56.
+- [x] Deployment script rejects zero or identical allocation addresses.
+- [x] Deployment signer must equal either the founder or project allocation wallet.
+- [x] Deployment script includes gas estimation and post-deployment supply/allocation checks.
+- [x] GitHub Actions run 50553121206 passed dependency installation, script/chain checks, approval-gate refusal test, read-only Mainnet RPC, compilation and local test step.
+- [x] Testnet deployment intentionally skipped by founder decision; this removes an end-to-end rehearsal and increases residual risk.
+- [ ] Complete documented joint internal review of all source/configuration/deployment files and resolve findings. This is not an independent third-party audit.
+- [ ] Verify wallet ownership and document key custody/recovery.
+- [ ] Run final local read-only Mainnet preflight immediately before any separately approved deployment.
+
+## C. Sale and operations — not ready
+- [ ] Design and review sale/payment mechanism.
+- [ ] Finalize price, dates, accepted asset/network, eligibility and buyer cap.
+- [ ] Finalize cancellation/refund terms and user disclosures.
+- [ ] Complete relevant legal, tax, privacy and consumer-protection review.
+- [ ] Document treasury custody and proceeds-use policy.
+- [ ] Separately review and approve any liquidity or swap plan.
+
+## D. Separate founder approvals
+- [ ] Founder reviews the final technical report and source commit.
+- [ ] Separate explicit written approval for Mainnet deployment.
+- [ ] Separate explicit written approval for token transfers/distribution.
+- [ ] Separate explicit written approval for presale/public sale and payment collection.
+- [ ] Separate explicit written approval for liquidity creation or swap trading.
+
+**Current result: NO-GO for deployment.** CI passed, but wallet verification, complete documented internal review, final local preflight and founder approval remain outstanding. No private key or recovery phrase should be requested or shared.
