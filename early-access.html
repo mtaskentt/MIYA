@@ -27,6 +27,12 @@ a:hover{color:#fff0dc}
 footer{background:#080d14;border-color:var(--line)}
 button{border-radius:7px;transition:background .2s}
 @media(max-width:650px){.hero{padding-top:64px}.panel{padding:21px}.steps{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metric{gap:12px}.navright{gap:12px}}
+
+/* Final mobile typography and brand alignment */
+.brand{display:inline-flex;align-items:center;white-space:nowrap;letter-spacing:.045em!important;word-spacing:0;line-height:1;flex-shrink:0}
+.brand span{display:inline;color:var(--accent);letter-spacing:inherit}
+.nav,.navright{flex-wrap:nowrap}
+@media(max-width:420px){.brand{font-size:19px;letter-spacing:.025em!important}.nav,.navright{gap:9px}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html">MI<span>Y</span>A</a><nav class="navright"><a href="index.html" data-en="Home" data-tr="Ana sayfa">Home</a><a href="roadmap.html" data-en="Roadmap" data-tr="Yol haritası">Roadmap</a><button id="langToggle" type="button">TR</button></nav></div></header>
