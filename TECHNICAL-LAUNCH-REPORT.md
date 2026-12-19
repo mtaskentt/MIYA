@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository. The draft compiled successfully in GitHub Actions (run 50542614277); functional tests and independent review remain pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository. The draft compiled successfully in GitHub Actions in runs 50542614277 and 50542813079; both were compile-only checks. Functional tests and independent review remain pending. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -29,11 +29,11 @@ Website and documentation work can continue without any blockchain transaction. 
 | Network | BNB Smart Chain | Planned |
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
-| Additional minting | None intended after initial creation | Design requirement; not implemented |
+| Additional minting | No post-deployment mint function in the current draft | Source inspection and functional tests still pending |
 | Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
 | Contract address | None | Not deployed |
 
-The founder confirmed 8 decimals on 20 December 2026. This is a final specification decision, but it has not yet been implemented in contract code or deployed on-chain.
+The founder confirmed 8 decimals on 20 December 2026. The current source draft implements `decimals() = 8`; this has passed compilation but is not yet deployed on-chain.
 
 ## 3. Planned allocation
 
@@ -54,7 +54,7 @@ Planned uses within the general project allocation:
 | Possible public sale / market allocation | 50,000,000,000 MIYA | 50% |
 | **Total project allocation** | **75,000,000,000 MIYA** | **75%** |
 
-These are planning figures only. They have not been assigned to actual wallet addresses or encoded in a contract. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet, not three additional wallets.
+The source draft currently mints 25B MIYA to the `founderWallet` constructor address and 75B MIYA to the `projectWallet` constructor address at deployment. No real wallet addresses have been supplied or verified, and no deployment has occurred. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet; they are not separately encoded or minted as three additional wallets.
 
 The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
 
@@ -147,7 +147,8 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [ ] Finalize the contract permission model.
 
 ### Gate B — Development and testing
-- [x] Add preliminary fixed-supply contract draft (compiled successfully; review and testing pending).
+- [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
+- [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [ ] Run unit, integration and edge-case tests.
 - [ ] Complete testnet deployment and test transactions.
 - [ ] Verify no minting or unexpected privileged functions remain.
