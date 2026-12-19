@@ -28,6 +28,7 @@ describe("MIYA token draft", function () {
     assert.equal(await token.totalSupply(), total);
     assert.equal(await token.FOUNDER_ALLOCATION(), founderAmount);
     assert.equal(await token.PROJECT_ALLOCATION(), projectAmount);
+    assert.equal(founderAmount + projectAmount, total);
     assert.equal(await token.balanceOf(founder.address), founderAmount);
     assert.equal(await token.balanceOf(project.address), projectAmount);
   });
@@ -126,4 +127,61 @@ describe("MIYA token draft", function () {
     );
     assert.equal(hasMint, false);
   });
+
+  it("emits exactly two initial mint Transfer events with the planned amounts", async function () {
+    const [founder, project] = await ethers.getSigners();
+    const factory = await ethers.getContractFactory("MIYA");
+    const token = await factory.deploy(founder.address, project.address);
+    const receipt = await token.deploymentTransaction().wait();
+    const transfers = receipt.logs
+      .map((log) => {
+        try { return token.interface.parseLog(log); } catch { return null; }
+      })
+      .filter((event) => event && event.name === "Transfer");
+
+    assert.equal(transfers.length, 2);
+    assert.equal(transfers[0].args.from, ethers.ZeroAddress);
+    assert.equal(transfers[0].args.to, founder.address);
+    assert.equal(transfers[0].args.value, await token.FOUNDER_ALLOCATION());
+    assert.equal(transfers[1].args.from, ethers.ZeroAddress);
+    assert.equal(transfers[1].args.to, project.address);
+    assert.equal(transfers[1].args.value, await token.PROJECT_ALLOCATION());
+  });
+
+  it("rejects transfers to the zero address", async function () {
+    const { token, founder } = await deployToken();
+    await assert.rejects(token.connect(founder).transfer(ethers.ZeroAddress, 1n));
+  });
+
+  it("emits the standard Transfer and Approval events", async function () {
+    const { token, founder, recipient, spender } = await deployToken();
+    await expectEvent(token.connect(founder).transfer(recipient.address, 7n), "Transfer");
+    await expectEvent(token.connect(founder).approve(spender.address, 9n), "Approval");
+  });
+
+  it("exposes no owner, pause, blacklist, fee, or arbitrary balance-control functions", async function () {
+    const artifact = await artifacts.readArtifact("MIYA");
+    const functionNames = artifact.abi
+      .filter((item) => item.type === "function")
+      .map((item) => item.name);
+    const forbidden = [
+      "owner", "transferOwnership", "renounceOwnership", "pause", "unpause",
+      "blacklist", "setBlacklist", "setFee", "setTax", "mint",
+      "burn", "burnFrom", "recoverToken", "rescueTokens"
+    ];
+    for (const name of forbidden) {
+      assert.equal(functionNames.includes(name), false, `unexpected function: ${name}`);
+    }
+  });
 });
+
+async function expectEvent(transactionPromise, eventName) {
+  const tx = await transactionPromise;
+  const receipt = await tx.wait();
+  const parsed = receipt.logs
+    .map((log) => {
+      try { return tx.interface.parseLog(log); } catch { return null; }
+    })
+    .filter((event) => event && event.name === eventName);
+  assert.equal(parsed.length, 1, `expected one ${eventName} event`);
+}
