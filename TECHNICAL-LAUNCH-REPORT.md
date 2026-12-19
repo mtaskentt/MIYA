@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. The planned BEP-20 token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft and compile workflow configuration have been added to the repository; they have not yet been compiled or independently reviewed. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
