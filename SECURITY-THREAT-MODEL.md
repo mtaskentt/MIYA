@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed. A preliminary source draft exists and its compile-only GitHub Actions check passed; functional tests and independent audit remain pending.
+- No independent smart-contract audit has been completed. The preliminary source draft compiled and a ten-case local automated test suite passed in GitHub Actions run 50543696787; independent audit remains pending.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -126,7 +126,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. The GitHub Actions compile workflow completed successfully (run 50542614277); this was a compile-only check, not a functional test or audit. The exact implementation and test framework must still be reviewed. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. Compilation and ten local automated tests passed in GitHub Actions run 50543696787. This is not an independent audit. A committed `package-lock.json` is still outstanding, so the transitive dependency tree is not yet fully locked. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
