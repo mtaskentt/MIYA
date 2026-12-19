@@ -27,7 +27,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
 - [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); GitHub Actions run 50551652643 üzerinde canlı Mainnet RPC (chain ID, blok numarası, gas fiyatı) yanıtları doğrulandı.
 - [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; imzalayıcı iki tahsis cüzdanından biri olmalıdır; dağıtım sonrası arz/tahsis kontrolü yapar.
-- [x] Önceki GitHub Actions run 50550751295 üzerinde Mainnet betik/ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı. Son iki-cüzdan imzalayıcı kontrolü için yeni CI sonucu bekleniyor.
+- [x] Önceki GitHub Actions run 50550751295 üzerinde Mainnet betik/ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı. Son iki-cüzdan imzalayıcı kontrolü GitHub Actions run 50553121206 üzerinde başarılı oldu.
 - [x] GitHub Actions run 50551652643 üzerinde BNB Smart Chain Mainnet (56) salt-okunur canlı RPC kontrolü başarılı: uç nokta erişimi, chain ID, blok numarası ve gas fiyatı yanıtları doğrulandı.
 - [ ] Son kaynak kodu ve Mainnet dağıtım parametreleri kurucu ile birlikte satır satır incelendi.
 - [ ] Kurucu cüzdan adresleri güvenli kanaldan teyit edildi; özel anahtar veya kurtarma kelimeleri paylaşılmadı.
@@ -58,4 +58,4 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Satışın açılması ve ödeme kabulü için ayrıca açık yazılı onay verildi.
 - [ ] Likidite oluşturma veya swap işlemlerine geçmek için ayrıca açık yazılı onay verildi.
 
-**Önemli:** Bu liste bir hazırlık aracıdır. Teknik raporun incelenmesi, güvenlik incelemesinin tamamlanması ve ilgili işlem için ayrı açık yazılı onay alınması olmadan ana ağ dağıtımı yapılmamalıdır. Satış, token transferi, ödeme kabulü, likidite ve takas işlemleri birbirinden ayrı onay gerektirir.
+**CI güncellemesi (20 Aralık 2026):** GitHub Actions run 50553121206, son iki-cüzdan imzalayıcı kuralı dahil Mainnet script/ağ kontrolleri, onaysız dağıtımın reddedilmesi, salt-okunur Mainnet RPC, derleme ve yerel test adımlarını başarıyla tamamladı. Bu CI sonucu gerçek cüzdan imzası veya zincir üstü dağıtım testi değildir.\n\n**Önemli:** Bu liste bir hazırlık aracıdır. Teknik raporun incelenmesi, güvenlik incelemesinin tamamlanması ve ilgili işlem için ayrı açık yazılı onay alınması olmadan ana ağ dağıtımı yapılmamalıdır. Satış, token transferi, ödeme kabulü, likidite ve takas işlemleri birbirinden ayrı onay gerektirir.
