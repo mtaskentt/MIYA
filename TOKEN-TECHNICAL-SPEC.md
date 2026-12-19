@@ -6,7 +6,7 @@
 **Token adı:** MIYA  
 **Sembol:** MIYA  
 **Planlanan toplam arz:** 100.000.000.000 MIYA  
-**Ondalık basamak:** 18 önerilen değer; henüz kesinleştirilmedi  
+**Ondalık basamak:** 8 (kurucu tarafından onaylandı)  
 **Arz modeli:** İlk oluşturma sonrasında yeni token üretme (mint) fonksiyonu bulunmaması hedeflenir.
 
 > Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. Buradaki parametreler on-chain olarak uygulanmış değildir.
@@ -37,7 +37,7 @@ Genel proje cüzdanı için planlanan kullanım:
 ## 2. Sözleşme davranışı için hedefler
 
 - İlk dağıtımda toplam arz tam olarak 100.000.000.000 MIYA olmalıdır.
-- Ondalık basamak sayısı dağıtım öncesinde kesinleştirilmelidir; 18 şu an yalnızca öneridir.
+- Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirilmiştir; bu değer henüz sözleşmeye uygulanmamıştır.
 - İlk arz oluşturulduktan sonra yeni token basmaya yarayan mint fonksiyonu bulunmamalıdır.
 - Alım-satım vergisi, kara liste, gizli yönetici bakiyesi veya sınırsız harcama yetkisi gibi beklenmedik mekanizmalar eklenmemelidir.
 - Token transferleri standart BEP-20 davranışını izlemelidir.
@@ -46,7 +46,7 @@ Genel proje cüzdanı için planlanan kullanım:
 
 ## 3. Dağıtım öncesi karara bağlanacak noktalar
 
-- Kesin ondalık basamak sayısı.
+- 8 ondalık basamağın sözleşme kaynak koduna doğru uygulanması.
 - İlk arzın iki cüzdana hangi işlem sırasıyla aktarılacağı.
 - Kurucu ve proje cüzdanlarının adresleri ve sahipliğinin güvenli doğrulanması.
 - İki cüzdan için anahtar güvenliği, yedekleme ve kurtarma planı.
