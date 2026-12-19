@@ -1,12 +1,10 @@
-// Local compile/test plus an explicitly testnet-only deployment target.
-// No mainnet network or deployment task is defined in this project configuration.
+// Local compile/test plus a read-only BSC Mainnet network connection.
+// No private key, signer account, deployment task, or transaction automation is configured.
 require("@nomicfoundation/hardhat-ethers");
 
-const testnetRpcUrl =
-  process.env.BSC_TESTNET_RPC_URL ||
-  "https://data-seed-prebsc-1-s1.bnbchain.org:8545";
-
-const deployerKey = process.env.DEPLOYER_PRIVATE_KEY;
+const mainnetRpcUrl =
+  process.env.BSC_MAINNET_RPC_URL ||
+  "https://bsc-dataseed.bnbchain.org";
 
 module.exports = {
   solidity: {
@@ -19,10 +17,9 @@ module.exports = {
     }
   },
   networks: {
-    bscTestnet: {
-      url: testnetRpcUrl,
-      chainId: 97,
-      accounts: deployerKey ? [deployerKey] : []
+    bscMainnet: {
+      url: mainnetRpcUrl,
+      chainId: 56
     }
   },
   paths: {
