@@ -155,8 +155,8 @@ describe("MIYA token draft", function () {
 
   it("emits the standard Transfer and Approval events", async function () {
     const { token, founder, recipient, spender } = await deployToken();
-    await expectEvent(token.connect(founder).transfer(recipient.address, 7n), "Transfer");
-    await expectEvent(token.connect(founder).approve(spender.address, 9n), "Approval");
+    await expectEvent(token, token.connect(founder).transfer(recipient.address, 7n), "Transfer");
+    await expectEvent(token, token.connect(founder).approve(spender.address, 9n), "Approval");
   });
 
   it("exposes no owner, pause, blacklist, fee, or arbitrary balance-control functions", async function () {
@@ -175,12 +175,12 @@ describe("MIYA token draft", function () {
   });
 });
 
-async function expectEvent(transactionPromise, eventName) {
+async function expectEvent(token, transactionPromise, eventName) {
   const tx = await transactionPromise;
   const receipt = await tx.wait();
   const parsed = receipt.logs
     .map((log) => {
-      try { return tx.interface.parseLog(log); } catch { return null; }
+      try { return token.interface.parseLog(log); } catch { return null; }
     })
     .filter((event) => event && event.name === eventName);
   assert.equal(parsed.length, 1, `expected one ${eventName} event`);
