@@ -73,7 +73,7 @@ A website, social account, repository collaborator or community moderator must n
 - Verify destination addresses on the signing device and through an independent channel.
 - Document incident response and recovery limitations before funds are held.
 
-The current plan uses two wallets and does not specify multisig. This concentrates control risk; the implications must be explicitly understood before any funds or tokens are placed in them.
+The current plan uses two wallets and does not specify multisig. This concentrates control risk; the implications must be explicitly understood before any funds or tokens are placed in them. The Mainnet deployment script now requires the deployer/signing address to match one of these two allocation wallets, preventing an undisclosed third deployment wallet. This final safeguard still needs a fresh CI run.
 
 ### T4 — Fake contract, website or social impersonation
 **Risk:** Users are directed to a counterfeit token address, fake sale page or fraudulent support account.
