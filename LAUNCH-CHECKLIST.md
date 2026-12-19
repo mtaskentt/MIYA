@@ -5,7 +5,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 ## A. Proje bilgileri ve token parametreleri
 - [ ] Token adı MIYA ve sembolü MIYA son kez doğrulandı.
 - [ ] BNB Smart Chain ağı ve kullanılacak ağ/chain ID bilgisi doğrulandı.
-- [ ] Ondalık basamak sayısı kesinleştirildi. (18 şu an öneridir, kesinleşmiş değildir.)
+- [x] Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirildi (20 Aralık 2026); sözleşmeye uygulanması ve doğrulanması bekleniyor.
 - [ ] 100.000.000.000 MIYA toplam arzı ve mint bulunmaması şartı teknik tasarıma işlendi.
 - [ ] İki cüzdanlı plan (25B kurucu + 75B genel proje) yazılı olarak doğrulandı.
 - [ ] Genel proje cüzdanındaki 10B / 15B / 50B alt tahsislerin tek bir 75B proje tahsisinin parçaları olduğu teyit edildi.
