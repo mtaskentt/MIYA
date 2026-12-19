@@ -181,7 +181,7 @@ Before any mainnet consideration, the founder and ChatGPT will document a joint 
 - unresolved risks and explicit limitations, including that this review is not independent third-party assurance;
 - deployed-source verification method, if deployment is later approved.
 
-A checklist or automated test run is not a substitute for an joint internal security review.
+A checklist or automated test run is not a substitute for a documented joint internal security review.
 
 ## 8. Go / no-go gates
 
