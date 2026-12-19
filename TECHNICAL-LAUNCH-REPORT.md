@@ -1,7 +1,7 @@
 # MIYA — Technical & Launch Readiness Report
 
 **Document status:** Working report for founder review  
-**Prepared:** 19 December 2026  
+**Prepared:** 20 December 2026  
 **Project stage:** Preparation only  
 **Network under consideration:** BNB Smart Chain  
 **Important:** This report is not an audit, legal opinion, launch announcement, sale offer or authorization to deploy.
@@ -30,10 +30,10 @@ Website and documentation work can continue without any blockchain transaction. 
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
 | Additional minting | None intended after initial creation | Design requirement; not implemented |
-| Decimals | 18 proposed | Not finalized |
+| Decimals | 8 | Founder-approved; not yet implemented |
 | Contract address | None | Not deployed |
 
-The 18-decimal value is a conventional proposal, not a final approved parameter. It must be explicitly confirmed before contract development and deployment.
+The founder confirmed 8 decimals on 20 December 2026. This is a final specification decision, but it has not yet been implemented in contract code or deployed on-chain.
 
 ## 3. Planned allocation
 
@@ -62,7 +62,7 @@ The project currently intends to use two wallets, not a multisig arrangement. Th
 
 Before development is accepted, the proposed contract should be reviewed against these requirements:
 
-1. The initial supply must equal exactly 100,000,000,000 MIYA, using the final approved decimals.
+1. The initial supply must equal exactly 100,000,000,000 MIYA, using the approved 8 decimals (10^8 base units per MIYA).
 2. There must be no function that can create additional tokens after initial issuance.
 3. There must be no hidden transfer tax, blacklist, trading restriction, arbitrary confiscation or undisclosed privileged balance.
 4. Any owner or administrator permissions must be minimal, explicit and documented.
@@ -141,7 +141,7 @@ This document does not determine whether a sale is lawful in any jurisdiction. I
 The following gates are sequential. Passing a checklist does not itself authorize the next step.
 
 ### Gate A — Specification
-- [ ] Confirm decimals and all token parameters.
+- [x] Confirm decimals: 8 approved by the founder. Other token parameters remain subject to the checks below.
 - [ ] Confirm allocation figures and the two wallet addresses through a safe, independent verification process.
 - [ ] Document key custody and recovery procedures without exposing secrets.
 - [ ] Finalize the contract permission model.
