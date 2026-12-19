@@ -1,6 +1,6 @@
 # MIYA — Smart Contract Threat Model & Test Plan
 
-**Status:** Pre-development planning document  
+**Status:** Draft source exists; security planning and review still pending  
 **Network target:** BNB Smart Chain  
 **Token standard target:** BEP-20  
 **Scope:** Planned MIYA token contract and the operational process around it  
@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed.
+- No independent smart-contract audit has been completed. A preliminary source draft exists but has not yet been compiled, tested or audited.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -126,7 +126,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-The exact implementation and test framework will be selected by the developer. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. The GitHub Actions compile workflow is configured but its successful execution has not yet been confirmed. The exact implementation and test framework must still be reviewed. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
