@@ -21,7 +21,9 @@ This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e
 - [x] GitHub Actions run 50553121206 passed dependency installation, script/chain checks, approval-gate refusal test, read-only Mainnet RPC, compilation and local test step.
 - [x] Testnet deployment intentionally skipped by founder decision; this removes an end-to-end rehearsal and increases residual risk.
 - [ ] Complete documented joint internal review of all source/configuration/deployment files and resolve findings. This is not an independent third-party audit.
-- [ ] Verify wallet ownership and document key custody/recovery.
+- [x] Record founder-supplied public wallet addresses and verbal confirmation; final on-device comparison remains required.
+- [ ] Document key custody/recovery without exposing secrets.
+- [ ] Establish and review a safe wallet-native signing/deployment process. Current Hardhat script expects a local private-key environment variable and is not a Trust Wallet mobile signing flow; never export or share the Trust Wallet key.
 - [ ] Run final local read-only Mainnet preflight immediately before any separately approved deployment.
 
 ## C. Sale and operations — not ready
@@ -39,4 +41,4 @@ This checklist reflects the reviewed branch state after commit `8a89704ea389ee6e
 - [ ] Separate explicit written approval for presale/public sale and payment collection.
 - [ ] Separate explicit written approval for liquidity creation or swap trading.
 
-**Current result: NO-GO for deployment.** CI passed, but wallet verification, complete documented internal review, final local preflight and founder approval remain outstanding. No private key or recovery phrase should be requested or shared.
+**Current result: NO-GO for deployment.** CI passed, but final on-device address confirmation, wallet-native signing method, complete documented internal review, final local preflight and separate explicit deployment approval remain outstanding. No private key or recovery phrase should be requested or shared.
