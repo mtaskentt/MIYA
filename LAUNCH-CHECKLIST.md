@@ -14,14 +14,14 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 
 ## B. Akıllı sözleşme — geliştirme ve test
 - [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
-- [ ] Sözleşme kaynak kodu tamamlandı ve incelenebilir durumda.
+- [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi; nihai kaynak kodun tamamlanması ve incelenmesi bekleniyor.
 - [ ] Toplam arzın tam 100B olduğu test edildi.
 - [ ] Sonradan token basma (mint) fonksiyonu bulunmadığı kod ve testlerle doğrulandı.
 - [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
 - [ ] Standart transfer, bakiye ve onay (allowance) testleri başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
-- [ ] Kaynak kod doğrulama adımları hazırlandı.
+- [ ] Kaynak kod doğrulama adımları hazırlandı.\n- [ ] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
