@@ -7,7 +7,9 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "testnet:check": "hardhat run scripts/check-testnet.js --network bscTestnet",
-    "testnet:deploy": "hardhat run scripts/deploy-testnet.js --network bscTestnet"
+    "testnet:deploy": "hardhat run scripts/deploy-testnet.js --network bscTestnet",
+    "mainnet:check": "hardhat run scripts/check-mainnet.js --network bscMainnet",
+    "mainnet:deploy": "hardhat run scripts/deploy-mainnet.js --network bscMainnet"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.6.1"
