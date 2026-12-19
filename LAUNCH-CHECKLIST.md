@@ -15,14 +15,16 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 ## B. Akıllı sözleşme — geliştirme ve test
 - [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
 - [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi ve derlendi; nihai kaynak kod incelemesi bekleniyor.
-- [ ] Toplam arzın tam 100B olduğu test edildi.
+- [x] Toplam arz ve 25B/75B ilk tahsisleri için yerel otomatik test yazıldı; CI sonucu bekleniyor.
 - [ ] Sonradan token basma (mint) fonksiyonu bulunmadığı kod ve testlerle doğrulandı.
 - [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
-- [ ] Standart transfer, bakiye ve onay (allowance) testleri başarılı.
+- [x] Standart transfer davranışı için yerel otomatik test yazıldı; CI sonucu bekleniyor.
+- [ ] Bakiye, allowance ve transferFrom dahil daha geniş standart uyumluluk testleri başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
-- [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi (GitHub Actions run 50542614277).
+- [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
+- [x] Yerel otomatik test dosyası ve CI adımı eklendi; ilk test sonucu henüz bekleniyor.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
