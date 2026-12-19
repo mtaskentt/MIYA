@@ -27,7 +27,7 @@ A developer must not describe the token as launched, audited, verified or availa
 | Network | BNB Smart Chain (planned) |
 | Standard | BEP-20 compatible |
 | Total supply | 100,000,000,000 MIYA (planned) |
-| Decimals | 18 proposed; not finalized |
+| Decimals | 8; founder-approved, not yet implemented |
 | Further minting | None intended after initial creation |
 | Wallet model | Two wallets planned; addresses not yet supplied |
 
@@ -37,7 +37,7 @@ Planned initial allocation:
 
 The 75B general project allocation has proposed internal uses: 10B rewards/promotion/campaigns, 15B possible early sale, and 50B possible public sale/market allocation. These are sub-allocations within the single 75B project wallet, not extra wallets or additional supply.
 
-Decimals, wallet addresses and sale terms remain unresolved. A developer must not silently choose final values.
+The 8-decimal setting has been confirmed by the founder. Wallet addresses and sale terms remain unresolved. A developer must not silently choose any other parameter.
 
 ## 3. Requested development scope — token contract only
 
@@ -106,7 +106,7 @@ A developer's own statement that the code is secure is not an independent audit.
 ## 6. Minimum acceptance criteria
 
 ### Supply and allocation
-- Exact total supply equals 100,000,000,000 MIYA after final decimals are approved.
+- Exact total supply equals 100,000,000,000 MIYA with 8 decimals (10^8 base units per MIYA).
 - Initial balances match exactly 25B and 75B at the two approved addresses.
 - The internal 10B + 15B + 50B breakdown is documented within the 75B wallet and is not double-counted.
 - No further minting path exists in code or deployed behavior.
