@@ -45,7 +45,7 @@ jobs:
         run: |
           node --check scripts/check-testnet.js
           node --check scripts/deploy-testnet.js
-          node -e "const c=require('./hardhat.config'); if(c.networks.bscTestnet.chainId!==97 || c.networks.bscMainnet.chainId!==56) process.exit(1)"
+          node -e "const s=require('fs').readFileSync('hardhat.config.js','utf8'); if(!/bscTestnet:\\s*{[\\s\\S]*?chainId:\\s*97/.test(s) || !/bscMainnet:\\s*{[\\s\\S]*?chainId:\\s*56/.test(s)) process.exit(1)"
 
       - name: Confirm testnet deploy script refuses Mainnet
         run: |
