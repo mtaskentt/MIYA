@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- The founder and ChatGPT are conducting a joint internal review. The expanded sixteen-test suite, clean locked install and compilation passed in GitHub Actions run 50549870247 on the PR review branch. This internal process is not an independent third-party audit.
+- The founder and ChatGPT are conducting a joint internal review. The expanded local test suite (16 tests), clean locked install and compilation passed in GitHub Actions pull-request run 50553121206 on the Mainnet-only preparation branch. This internal process is not an independent third-party audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -73,7 +73,7 @@ A website, social account, repository collaborator or community moderator must n
 - Verify destination addresses on the signing device and through an independent channel.
 - Document incident response and recovery limitations before funds are held.
 
-The current plan uses two wallets and does not specify multisig. This concentrates control risk; the implications must be explicitly understood before any funds or tokens are placed in them. The Mainnet deployment script now requires the deployer/signing address to match one of these two allocation wallets, preventing an undisclosed third deployment wallet. This final safeguard still needs a fresh CI run.
+The current plan uses two wallets and does not specify multisig. This concentrates control risk; the implications must be explicitly understood before any funds or tokens are placed in them. The Mainnet deployment script requires the deployer/signing address to match one of these two allocation wallets, preventing an undisclosed third deployment wallet. This safeguard passed GitHub Actions pull-request run 50553121206.
 
 ### T4 — Fake contract, website or social impersonation
 **Risk:** Users are directed to a counterfeit token address, fake sale page or fraudulent support account.
@@ -109,7 +109,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
 **Current maintenance note (20 December 2026):**
-- The review branch pins OpenZeppelin Contracts 5.6.1 in package.json and package-lock.json. npm currently labels 5.6.1 as the latest audited `latest` release; 5.7.0 is tagged `dev` and is not the audited latest release. Keep 5.6.1 pinned for this candidate, recheck official advisories before production, and run the full regression suite for any dependency change.
+- The review branch pins OpenZeppelin Contracts 5.6.1 in package.json and package-lock.json. At the time of this report, OpenZeppelin's release documentation distinguishes audited `latest` releases from the unaudited `dev` channel; confirm the exact pinned version's status against the official changelog and security center immediately before any production build. Keep 5.6.1 pinned for this candidate, recheck official advisories before production, and run the full regression suite for any dependency change.
 - The project currently pins Hardhat 2.22.5. Hardhat 2 support is scheduled to end no later than 1 June 2027. A Hardhat 3 migration is planned maintenance, not an untested last-minute release gate; migrate separately and require a full passing regression run before adopting it.
 
 **Required controls:**
@@ -130,7 +130,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions run 50549870247 successfully used `npm ci`, compiled the contract and passed all sixteen local automated tests. This is not an independent audit. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions run 50553121206 successfully used `npm ci`, compiled the contract and passed the local automated test step (16 tests in the repository suite). This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
@@ -209,6 +209,6 @@ Before any launch:
 
 ## 10. Current conclusion
 
-MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The latest review-branch CI run 50550751295 passes the compile, sixteen local tests, network/script validation and fail-closed approval checks. Live read-only RPC checks for Testnet (97) and Mainnet (56) passed in CI run 50551652643. A Testnet deployment trial, on-chain verification, address verification and final founder approval remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
+MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The latest applicable pull-request CI run 50553121206 passed the Mainnet script/chain checks, refusal without approval, read-only Mainnet RPC, compilation and local test steps. No Testnet deployment was performed or is planned. On-chain deployment, wallet address verification and final local preflight remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
 
 **This document is a threat model and test plan, not a completed audit, legal opinion, guarantee of security or launch authorization.**
