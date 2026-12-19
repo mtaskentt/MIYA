@@ -27,7 +27,7 @@ Do not send funds to anyone claiming to sell MIYA. Official updates are shared t
 | Standard | BEP-20 |
 | Name / symbol | MIYA / MIYA |
 | Total supply | 100,000,000,000 MIYA |
-| Supply model | Fixed supply; no further minting intended |
+| Decimals | 8 (founder-approved; code draft added, pending compile/review) |\n| Supply model | Fixed supply; no further minting intended |
 | Founder allocation | 25,000,000,000 MIYA |
 | General project allocation | 75,000,000,000 MIYA |
 
@@ -54,7 +54,7 @@ No price, profit or return is promised. A roadmap item is not a guarantee that t
 
 - [Project roadmap](roadmap.html)
 - [Early-access status](early-access.html)
-- [Token technical draft](TOKEN-TECHNICAL-SPEC.md)
+- [Token technical draft](TOKEN-TECHNICAL-SPEC.md)\n- [Draft token contract](contracts/MIYA.sol)\n- [Contract build configuration](package.json)
 - [Technical & launch readiness report](TECHNICAL-LAUNCH-REPORT.md)
 - [Security threat model & test plan](SECURITY-THREAT-MODEL.md)
 - [Developer handoff & scope of work](DEVELOPER-HANDOFF.md)
