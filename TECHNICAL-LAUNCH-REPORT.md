@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded ten-case automated test suite passed in GitHub Actions run 50543696787. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded twelve-case automated test suite passed in GitHub Actions run 50544621340. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -74,6 +74,10 @@ Before development is accepted, the proposed contract should be reviewed against
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
 No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
+
+### Dependency maintenance note
+
+The current draft pins OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. OpenZeppelin's security center lists 5.6.1 as the latest release as of its 28 September 2026 update; its policy says general security updates are issued for the latest minor. Hardhat's lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. These are maintenance concerns, not evidence of a confirmed vulnerability in MIYA's present source. Before testnet or production use, review and test a move to a currently maintained OpenZeppelin 5.x release and a supported Hardhat toolchain. Do not upgrade without checking Solidity compatibility, rerunning all tests and reviewing the resulting build.
 
 ## 5. Early-sale readiness
 
@@ -149,8 +153,8 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 ### Gate B — Development and testing
 - [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
-- [x] Add ten local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, and absence of a mint function.
-- [x] Ten local automated tests passed in GitHub Actions run 50543696787.
+- [x] Add twelve local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
+- [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all twelve tests in GitHub Actions run 50544621340 (PR #4 is open; merge to `main` remains pending).
 - [ ] Complete testnet deployment and test transactions.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete independent security review and resolve findings.

@@ -102,6 +102,23 @@ describe("MIYA token draft", function () {
     await assert.rejects(factory.deploy(founder.address, founder.address));
   });
 
+  it("rejects a zero project wallet", async function () {
+    const [founder] = await ethers.getSigners();
+    const factory = await ethers.getContractFactory("MIYA");
+    await assert.rejects(factory.deploy(founder.address, ethers.ZeroAddress));
+  });
+
+  it("preserves an infinite allowance after transferFrom", async function () {
+    const { token, founder, recipient, spender } = await deployToken();
+    const maxAllowance = ethers.MaxUint256;
+
+    await (await token.connect(founder).approve(spender.address, maxAllowance)).wait();
+    await (await token.connect(spender).transferFrom(founder.address, recipient.address, 1n)).wait();
+
+    assert.equal(await token.allowance(founder.address, spender.address), maxAllowance);
+    assert.equal(await token.balanceOf(recipient.address), 1n);
+  });
+
   it("does not expose a post-deployment mint function", async function () {
     const artifact = await artifacts.readArtifact("MIYA");
     const hasMint = artifact.abi.some(
