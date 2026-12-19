@@ -16,6 +16,7 @@ on:
     paths:
       - "contracts/**"
       - "test/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
