@@ -21,7 +21,8 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Standart transfer, bakiye ve onay (allowance) testleri başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
-- [ ] Kaynak kod doğrulama adımları hazırlandı.\n- [ ] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi.
+- [ ] Kaynak kod doğrulama adımları hazırlandı.
+- [ ] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı ve CI sonucu kaydedildi.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.
