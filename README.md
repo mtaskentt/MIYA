@@ -56,6 +56,7 @@ No price, profit or return is promised. A roadmap item is not a guarantee that t
 - [Early-access status](early-access.html)
 - [Token technical draft](TOKEN-TECHNICAL-SPEC.md)
 - [Technical & launch readiness report](TECHNICAL-LAUNCH-REPORT.md)
+- [Security threat model & test plan](SECURITY-THREAT-MODEL.md)
 - [Pre-launch checklist](LAUNCH-CHECKLIST.md)
 
 ## Website source files
