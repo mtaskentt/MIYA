@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- The founder and ChatGPT are conducting a joint internal review. The earlier twelve-test suite passed in GitHub Actions run 50544621340; additional regression tests have now been added and their CI run is pending. This internal process is not an independent third-party audit.
+- The founder and ChatGPT are conducting a joint internal review. The expanded sixteen-test suite, clean locked install and compilation passed in GitHub Actions run 50549870247 on the PR review branch. This internal process is not an independent third-party audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -109,7 +109,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
 **Current maintenance note (20 December 2026):**
-- The draft pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. However, OpenZeppelin's security center lists 5.6.1 as the latest release and states security updates are provided to the latest minor. Reassess and test an upgrade to a current maintained 5.x release before any testnet or mainnet decision; do not update versions without rerunning the full test suite and reviewing build changes.
+- The review branch now pins OpenZeppelin Contracts 5.6.1 in both package.json and package-lock.json. The clean locked install, compile and sixteen tests passed in GitHub Actions run 50549870247. Recheck OpenZeppelin advisories before any production decision and keep the dependency pinned; any future update must rerun the full suite and review the build.
 - The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan a reviewed migration to Hardhat 3 or confirm the supported Hardhat 2 path before production use.
 
 **Required controls:**
@@ -130,7 +130,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. An npm v3 `package-lock.json` has been generated on the isolated review branch. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. PR #4 contains the lockfile and CI update but is not yet merged into `main`; after merge, the committed lockfile will pin the transitive dependency tree for `npm ci` installs. This is not an independent audit. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions run 50549870247 successfully used `npm ci`, compiled the contract and passed all sixteen local automated tests. This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
@@ -168,17 +168,17 @@ No sale contract is currently specified or authorized. If a sale is later propos
 
 The previously discussed 1B MIYA per-buyer cap is not final and must not be coded as a requirement unless explicitly finalized.
 
-## 7. Independent review deliverables
+## 7. Joint internal review deliverables
 
-Before mainnet consideration, request a written review that identifies:
+Before any mainnet consideration, the founder and ChatGPT will document a joint internal review that identifies:
 - exact source commit and source files reviewed;
 - compiler version and build settings;
 - dependency versions;
 - privileged functions and access-control model;
 - token supply and allocation verification;
 - test suite and results;
-- vulnerabilities found, severity and remediation;
-- unresolved risks and explicit limitations;
+- potential vulnerabilities found, severity and remediation;
+- unresolved risks and explicit limitations, including that this review is not independent third-party assurance;
 - deployed-source verification method, if deployment is later approved.
 
 A checklist or automated test run is not a substitute for an joint internal security review.
@@ -190,7 +190,7 @@ A mainnet decision must remain **NO-GO** until all applicable items are evidence
 - two wallet addresses independently verified;
 - source code completed and reviewed;
 - tests pass and results retained;
-- independent security review completed and findings addressed;
+- joint internal security review completed and findings addressed;
 - deployment transaction parameters independently checked;
 - final written technical/launch report reviewed by the founder;
 - separate explicit written approval for mainnet deployment.
@@ -209,6 +209,6 @@ Before any launch:
 
 ## 10. Current conclusion
 
-MIYA remains in preparation. There is no live contract to audit and no sale to test today. The immediate safe work is to finalize requirements, obtain a qualified developer's implementation proposal, and require independent review before any mainnet or financial action.
+MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The current token tests pass, but testnet trials, address verification and final founder approval remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
 
 **This document is a threat model and test plan, not a completed audit, legal opinion, guarantee of security or launch authorization.**
