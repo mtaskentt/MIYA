@@ -90,6 +90,8 @@ Before any Mainnet deployment:
 | Project allocation address | Not supplied |
 | Live gas estimate / BNB cost | Not calculated |
 | BscScan source verification | Not applicable |
+| Testnet configuration | Added; testnet deployment and on-chain verification pending |
+| Hardhat 3 migration | Pending before production |
 | Joint internal security review | In progress; not an independent audit |
 
 A deployment report can only fill these fields after an explicitly approved transaction. Never invent an address, transaction hash, or fee estimate.
