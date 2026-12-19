@@ -34,6 +34,11 @@ async function main() {
 
   const [deployer] = await ethers.getSigners();
   if (!deployer) throw new Error("No mainnet signer configured. Set BSC_MAINNET_PRIVATE_KEY locally; never commit it.");
+  // Preserve the founder-approved two-wallet model: the deployer must be one
+  // of the two allocation wallets, not an undisclosed third wallet.
+  if (deployer.address !== founderWallet && deployer.address !== projectWallet) {
+    throw new Error("Deployer must be either the verified founder wallet or project wallet; no third wallet is permitted.");
+  }
 
   const balance = await ethers.provider.getBalance(deployer.address);
   if (balance === 0n) throw new Error("Mainnet deployer has no BNB for gas.");
