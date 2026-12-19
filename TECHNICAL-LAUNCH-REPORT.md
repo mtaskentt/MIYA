@@ -77,7 +77,7 @@ No code has been audited by this report. The requirements above are acceptance c
 
 ### Dependency maintenance note
 
-The review branch currently pins OpenZeppelin Contracts 5.6.1. OpenZeppelin 5.7.0 is the latest stable audited release; upgrade, lockfile regeneration and a full regression run remain required before Mainnet. Hardhat 2.22.5 is also still pinned. Hardhat 3 is stable and production-ready, while Hardhat 2 support ends no later than 1 June 2027; migrate and rerun the full suite before Mainnet. These are dependency/toolchain maintenance gates, not evidence of a confirmed vulnerability in MIYA's source.
+The review branch pins OpenZeppelin Contracts 5.6.1, which npm currently marks as the latest audited (`latest`) release. Version 5.7.0 is tagged `dev`, not `latest`, and OpenZeppelin describes that channel as not audited; it must not be presented as the latest audited stable release or adopted as a production upgrade on that basis. Keep 5.6.1 pinned, preserve the lockfile, and recheck the official release channel immediately before any production build. Hardhat 2.22.5 remains pinned. Hardhat 2 support is scheduled to end no later than 1 June 2027, so a Hardhat 3 migration is a planned maintenance task, not a prerequisite that should be rushed into this release candidate. Any migration must be performed on a separate branch and pass the full regression suite before adoption.
 
 ## 5. Early-sale readiness
 
