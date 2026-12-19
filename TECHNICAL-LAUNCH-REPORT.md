@@ -75,6 +75,10 @@ Before development is accepted, the proposed contract should be reviewed against
 
 No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
 
+### Dependency maintenance note
+
+The current draft pins OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. OpenZeppelin's security center lists 5.6.1 as the latest release as of its 28 September 2026 update; its policy says general security updates are issued for the latest minor. Hardhat's lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. These are maintenance concerns, not evidence of a confirmed vulnerability in MIYA's present source. Before testnet or production use, review and test a move to a currently maintained OpenZeppelin 5.x release and a supported Hardhat toolchain. Do not upgrade without checking Solidity compatibility, rerunning all tests and reviewing the resulting build.
+
 ## 5. Early-sale readiness
 
 A possible early sale has been discussed, but it is not open and its terms are not final.
