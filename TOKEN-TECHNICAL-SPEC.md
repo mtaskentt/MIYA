@@ -9,7 +9,7 @@
 **Ondalık basamak:** 8 (kurucu tarafından onaylandı)  
 **Arz modeli:** İlk oluşturma sonrasında yeni token üretme (mint) fonksiyonu bulunmaması hedeflenir.
 
- > Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. 8 ondalık basamak ve 25B/75B ilk tahsis modeli mevcut Solidity taslağında uygulanmıştır ve derleme kontrolünden geçmiştir; blockchain üzerinde henüz uygulanmış değildir.
+> Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. 8 ondalık basamak ve 25B/75B ilk tahsis modeli mevcut Solidity taslağında uygulanmıştır ve derleme kontrolünden geçmiştir; blockchain üzerinde henüz uygulanmış değildir.
 
 ## 1. Planlanan cüzdan yapısı
 
@@ -49,7 +49,6 @@ Genel proje cüzdanı için planlanan kullanım:
 
 - 8 ondalık basamağın mevcut kaynak kodundaki uygulamasının test ve bağımsız incelemeyle doğrulanması.
 - Dağıtım sırasında constructor'a verilecek iki cüzdan adresinin güvenli biçimde doğrulanması.
-- Kurucu ve proje cüzdanlarının adresleri ve sahipliğinin güvenli doğrulanması.
 - İki cüzdan için anahtar güvenliği, yedekleme ve kurtarma planı.
 - Sahiplik/yönetici yetkilerinin gerekip gerekmediği.
 - Kaynak kod doğrulama ve bağımsız güvenlik incelemesi yöntemi.
