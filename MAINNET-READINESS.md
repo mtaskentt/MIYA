@@ -46,7 +46,7 @@ Planned token specification:
 
 Current source: `contracts/MIYA.sol`.
 
-The source currently pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.0.2, Hardhat 2.22.5 and ethers 6.13.4. These are the currently pinned build inputs, not a claim that every dependency is the newest available release. OpenZeppelin 5.0.2 must be reviewed and upgraded to a currently maintained compatible 5.x release before production; the lockfile must be regenerated reproducibly and the full suite rerun. Hardhat 2 lifecycle/support must also be reviewed before production. Do not update a package version without updating the lockfile and proving a clean install, compile, and test run.
+The source currently pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.0.2, Hardhat 2.22.5 and ethers 6.13.4. These are the currently pinned build inputs, not a claim that every dependency is the newest available release. As checked on 20 December 2026, OpenZeppelin's Security Center identifies 5.6.1 as the latest release, while npm labels 5.6.1 as the audited “latest” tag; 5.7.0 is the unaudited “dev” tag and 5.8.0-rc.0 is a prerelease. The current 5.0.2 pin therefore is not the latest audited release. Before production, move to the latest audited compatible release (currently 5.6.1), regenerate package-lock.json reproducibly, then prove a clean install, compile and full test run. This upgrade has NOT yet been applied in this branch. Hardhat 2 lifecycle/support must also be reviewed before production. Do not update a package version without updating the lockfile and proving a clean install, compile, and test run.
 
 ## 4. Sale allocation and buyer cap — design assessment
 
