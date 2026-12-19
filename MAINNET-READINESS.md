@@ -46,7 +46,7 @@ Planned token specification:
 
 Current source: `contracts/MIYA.sol`.
 
-The review branch pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.6.1, Hardhat 2.22.5 and ethers 6.13.4. The package manifest and npm lockfile both specify OpenZeppelin 5.6.1. GitHub Actions run 50548934980 completed successfully: clean locked dependency installation, contract compilation, and all 12 local tests passed against this dependency set. This is automated regression evidence, not an independent audit, formal verification, fuzzing, or proof of production safety. Hardhat 2 lifecycle/support must also be reviewed before production.
+The review branch pins Solidity 0.8.24, optimizer enabled with 200 runs, OpenZeppelin Contracts 5.6.1, Hardhat 2.22.5 and ethers 6.13.4. The package manifest and npm lockfile both specify OpenZeppelin 5.6.1. GitHub Actions run 50549870247 completed successfully: clean locked dependency installation, contract compilation, and all 16 local tests passed against this dependency set. This is automated regression evidence, not an independent audit, formal verification, fuzzing, or proof of production safety. Hardhat 2 lifecycle/support must also be reviewed before production.
 
 ## 4. Sale allocation and buyer cap — design assessment
 
@@ -57,7 +57,7 @@ The planned general project wallet allocation is 75B MIYA, with this intended in
 
 **Important implementation gap:** the current token contract only transfers the full 75B project allocation to one project wallet. It does not create separate on-chain buckets, run a sale, collect payments, or enforce a buyer limit.
 
-The proposed 15B early-sale allocation and maximum 1B MIYA per buyer require a separate presale contract or an independently reviewed sale mechanism. The sale contract should enforce a cumulative per-wallet token cap (not merely a per-transaction cap), sale start/end conditions, a hard supply cap, payment asset and price rules, pause/emergency behavior, refund handling if applicable, and transparent event records. A per-wallet cap cannot prevent one person from using multiple wallets (Sybil behavior); it is not proof of one-human-one-limit.
+The proposed 15B early-sale allocation and maximum 1B MIYA per buyer require a separate presale contract or a separately reviewed sale mechanism. The sale contract should enforce a cumulative per-wallet token cap (not merely a per-transaction cap), sale start/end conditions, a hard supply cap, payment asset and price rules, pause/emergency behavior, refund handling if applicable, and transparent event records. A per-wallet cap cannot prevent one person from using multiple wallets (Sybil behavior); it is not proof of one-human-one-limit.
 
 Planning arithmetic only, not an approved offer:
 - At the previously discussed target of $0.00001 per MIYA, a full 15B sale would gross $150,000 before fees, refunds, taxes, or other costs.
@@ -68,12 +68,12 @@ The 50B public allocation should not be opened automatically by this token contr
 
 ## 5. Security and verification gates
 
-GitHub Actions run 50548934980 successfully completed a clean locked install, compilation, and all 12 local Hardhat tests against OpenZeppelin 5.6.1. This is useful regression evidence only; it is not an independent audit, formal verification, fuzzing, or proof of production safety.
+GitHub Actions run 50549870247 successfully completed a clean locked install, compilation, and all 16 local Hardhat tests against OpenZeppelin 5.6.1. This is useful regression evidence only; it is not an independent audit, formal verification, fuzzing, or proof of production safety.
 
 Before any Mainnet deployment:
 1. Review and update the pinned OpenZeppelin dependency and lockfile; assess the Hardhat toolchain lifecycle.
 2. Run a clean locked install, compile, all unit tests, and additional edge-case/property tests.
-3. Obtain an independent smart-contract security review. Record reviewer, scope, commit hash, findings, remediation, and retest status.
+3. Complete the documented joint internal code review with the founder. Record scope, commit hash, findings, remediation and retest status. This is not independent third-party assurance.
 4. Confirm the exact source commit, compiler version, optimizer settings, bytecode, and constructor arguments.
 5. Verify both public allocation addresses and ensure they are different and controlled by the intended owner.
 6. Estimate deployment gas using the final bytecode and a live Mainnet RPC immediately before signing. Record gas limit, gas price, and estimated BNB cost; no fixed fee is promised here.
@@ -90,7 +90,7 @@ Before any Mainnet deployment:
 | Project allocation address | Not supplied |
 | Live gas estimate / BNB cost | Not calculated |
 | BscScan source verification | Not applicable |
-| Independent security review | Pending |
+| Joint internal security review | In progress; not an independent audit |
 
 A deployment report can only fill these fields after an explicitly approved transaction. Never invent an address, transaction hash, or fee estimate.
 
