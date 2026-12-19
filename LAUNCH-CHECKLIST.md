@@ -13,6 +13,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Özel anahtarların paylaşılmadığı ve güvenli saklama/kurtarma yöntemi belgelendi.
 
 ## B. Akıllı sözleşme — geliştirme ve test
+- [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
 - [ ] Sözleşme kaynak kodu tamamlandı ve incelenebilir durumda.
 - [ ] Toplam arzın tam 100B olduğu test edildi.
 - [ ] Sonradan token basma (mint) fonksiyonu bulunmadığı kod ve testlerle doğrulandı.
