@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The review branch's latest GitHub Actions run 50550751295 passed on commit 035082882c77ccf8755e7bcdf486214b7b3f536f. It completed locked dependency installation, Testnet/Mainnet script and chain-ID checks, fail-closed deployment guard checks, Solidity compilation and all sixteen local automated tests. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The latest recorded GitHub Actions run for this review branch, 50551733017, completed successfully. The earlier run 50551652643 also completed locked dependency installation, Solidity compilation, all sixteen local automated tests, Mainnet fail-closed deployment guard checks and live read-only RPC checks. The founder has chosen to skip Testnet deployment and validation; the preparation path is Mainnet-focused, with additional local/CI checks and live read-only Mainnet preflight. No Testnet transaction will be made. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -69,8 +69,8 @@ Before development is accepted, the proposed contract should be reviewed against
 5. Token transfers and balance accounting must follow the expected BEP-20 behavior.
 6. The deployment and initial allocation process must be reproducible and checked by the founder together with the documented internal review.
 7. Source code must be verified on the relevant BNB Smart Chain explorer after deployment.
-8. Automated tests and testnet trials must pass before any mainnet decision.
-9. The founder and ChatGPT must complete and document the internal code review, expanded tests and testnet checks before any deployment decision. This is not equivalent to an independent audit and leaves residual risk.
+8. Automated local tests, static checks and live read-only Mainnet RPC checks must pass before any mainnet decision. The founder has elected to skip Testnet deployment; this removes that validation layer and leaves additional residual risk.
+9. The founder and ChatGPT must complete and document the internal code review, expanded tests and Mainnet preflight review before any deployment decision. This is not equivalent to an independent audit and leaves residual risk.
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
 No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
@@ -155,10 +155,10 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [x] Add sixteen local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
 - [x] Pin OpenZeppelin 5.6.1 and verify clean `npm ci`, compilation and all sixteen tests in GitHub Actions run 50549870247 on PR #5's review branch.
-- [x] Add BSC Testnet network configuration (chain ID 97), read-only network check, and testnet-only deployment script guarded by both network name and live chain ID.
+- [x] Founder decision recorded: skip BSC Testnet deployment/validation and proceed with a Mainnet-focused preparation path. No Testnet transaction is planned.
 - [x] Add BNB Smart Chain Mainnet read-only RPC preflight (chain ID 56) and a separately approval-gated mainnet deployment script. GitHub Actions run 50550751295 passed script syntax/network-ID checks and confirmed that mainnet deployment refuses to run without the founder approval flag. This verifies the code gates only; it is not a live RPC check and does not validate a real deployment.
-- [ ] Run the testnet RPC check, deploy using a separately funded test-only wallet, and verify on-chain balances and metadata.
-- [ ] Run the mainnet read-only RPC preflight and review the live chain ID, block height and fee data; this does not deploy or connect a wallet.
+- [x] CI live read-only BNB Smart Chain Mainnet RPC check passed in run 50551652643 (chain ID 56, block number and gas price). This does not sign a transaction, connect a wallet or deploy.
+- [ ] Run the final local Mainnet read-only preflight immediately before any separately approved deployment and review chain ID, block height and fee data.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete the documented joint internal review and resolve all findings; this is not independent third-party assurance.
 
@@ -202,4 +202,4 @@ Treat messages, contract addresses and payment instructions from unofficial acco
 
 ---
 
-**Bottom line (20 December 2026):** The review branch's CI is now green, including compilation, all sixteen local tests and the new mainnet script guard checks. This is a successful code/CI milestone, not proof of live RPC connectivity or on-chain behavior. MIYA is not launched; no contract address exists. Testnet deployment and on-chain validation, live mainnet read-only RPC preflight, final source/permission review, verified wallet addresses and founder review remain outstanding. Therefore the project is **not yet mainnet-ready**. The next safe milestone is completing the testnet and live RPC checks and closing the documented internal review. No blockchain or financial action should occur before separate written approval.
+**Bottom line (20 December 2026):** The review branch's CI is green, including compilation, all sixteen local tests, Mainnet deployment guard checks and live read-only Mainnet RPC connectivity. The founder has chosen to skip Testnet deployment; this is a deliberate reduction in validation, not proof of on-chain deployment behavior. MIYA is not launched; no contract address exists. Final source/permission review, verified wallet addresses, a final local Mainnet preflight and founder review remain outstanding. Therefore the project is **not yet approved for Mainnet deployment**. No blockchain or financial action should occur before separate written approval.
