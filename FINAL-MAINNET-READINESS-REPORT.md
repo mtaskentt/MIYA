@@ -5,6 +5,7 @@
 **Branch:** `mainnet-only-prep/no-testnet`  
 **Reviewed code commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
 **Code CI:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206) — passed  
+**Latest documentation/revalidation CI:** [GitHub Actions run 50558307673](https://github.com/mtaskentt/MIYA/actions/runs/50558307673) — passed locked install, Mainnet script checks, fail-closed approval check, live read-only Mainnet RPC, compilation and all 16 local tests  
 **Additional CI run:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed on the earlier documentation revision; later changes were documentation-only.  
 **Status:** Joint internal source/configuration review documented. Trust Wallet paired with Remix and founder address matched, but the session reported Ethereum Mainnet (chain ID 1), not BNB Smart Chain (chain ID 56). Deployment remains NO-GO.
 
@@ -12,7 +13,7 @@
 
 ## 1. Verified current state
 
-The GitHub Actions pull-request run associated with the reviewed commit completed successfully. Its single job passed all listed steps:
+The original code CI run 50553121206 and latest revalidation run 50558307673 completed successfully. The latest run again passed locked dependency installation, Mainnet script/chain checks, fail-closed approval check, live read-only Mainnet RPC, Solidity compilation and all 16 local tests. Its single job passed all listed steps:
 
 - exact locked dependency installation;
 - Mainnet script syntax and BNB Chain ID configuration checks;
