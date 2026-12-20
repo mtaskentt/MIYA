@@ -1,6 +1,6 @@
 # MIYA — Final Mainnet Preparation Checklist
 
-This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f19554149d75844` plus the documented Trust Wallet WalletConnect procedure. Passing CI does not authorize deployment or sale.
+This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f19554149d75844`, the documented WalletConnect procedure and the founder's phone pairing test. Passing CI or connecting a wallet does not authorize deployment or sale. See [JOINT-INTERNAL-REVIEW.md](JOINT-INTERNAL-REVIEW.md).
 
 ## A. Specification
 - [x] MIYA name and symbol are present in the contract source.
@@ -21,13 +21,14 @@ This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f1955
 - [x] GitHub Actions run 50553121206 passed dependency installation, script/chain checks, approval-gate refusal test, read-only Mainnet RPC, compilation and local test step.
 - [x] Documentation-only CI run 50554214599 passed after the report/checklist updates.
 - [x] Testnet deployment intentionally skipped by founder decision; this removes an end-to-end rehearsal and increases residual risk.
-- [ ] Complete documented joint internal review of all source/configuration/deployment files and resolve findings. This is not an independent third-party audit.
+- [x] Complete and document the joint internal source/configuration/deployment/test review in JOINT-INTERNAL-REVIEW.md. This is not an independent third-party audit.
 - [x] Record founder-supplied public wallet addresses and verbal confirmation; final on-device comparison remains required.
 - [ ] Document key custody/recovery without exposing secrets.
 - [x] Documented a wallet-native route using official Remix WalletConnect and Trust Wallet; see TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md.
-- [ ] Test connection-only pairing on the founder's actual phone without signing/broadcasting. If a QR code requires another screen, stop and arrange a trusted second display.
-- [ ] Final review of the actual Remix compilation settings and bytecode/source correspondence before any deployment decision.
-- [ ] Run final local read-only Mainnet preflight immediately before any separately approved deployment.
+- [x] Trust Wallet connected to Remix and founder address matched; no transaction signed or broadcast.
+- [ ] Disconnect WalletConnect, switch Trust Wallet to BNB Smart Chain Mainnet, reconnect, and verify Remix reports chain ID 56. The completed session reported Main (1)/ETH, so BNB network verification failed.
+- [ ] Compile exact reviewed source in Remix with Solidity 0.8.24, optimizer enabled/200 runs and OpenZeppelin 5.6.1; compare build/bytecode before deployment.
+- [ ] Run final read-only Mainnet preflight and obtain exact deployment gas estimate immediately before any separately approved deployment.
 
 ## C. Sale and operations — not ready
 - [ ] Design and review sale/payment mechanism.
@@ -44,4 +45,4 @@ This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f1955
 - [ ] Separate explicit written approval for presale/public sale and payment collection.
 - [ ] Separate explicit written approval for liquidity creation or swap trading.
 
-**Current result: NO-GO for deployment.** CI passed, but final on-device address confirmation, wallet-native signing method, complete documented internal review, final local preflight and separate explicit deployment approval remain outstanding. No private key or recovery phrase should be requested or shared.
+**Current result: NO-GO for deployment.** CI passed and the joint internal review is documented. Wallet pairing and founder-address matching succeeded, but BNB Mainnet chain ID 56 is not yet verified; Remix build/bytecode comparison, final gas estimate, final address re-check and separate explicit deployment approval remain outstanding. No private key or recovery phrase should be requested or shared.
