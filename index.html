@@ -5,530 +5,141 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MIYA — A Little Friend. A Big Story.</title>
 <meta name="description" content="Meet MIYA: a community-driven project in development, with a planned BNB Smart Chain token and a long-term vision for games, digital collectibles and community experiences.">
-<meta name="theme-color" content="#11100e">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0b1018">
 <link rel="canonical" href="https://mtaskentt.github.io/MIYA/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MIYA — A Little Friend. A Big Story.">
 <meta property="og:description" content="A little friend, a big story. Meet MIYA.">
-<style>
-:root{color-scheme:dark;--bg:#100f0d;--panel:#191713;--line:#ffffff18;--text:#f7f1e8;--muted:#b8aea0;--orange:#f28b35;--gold:#ffc27b;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;justify-content:space-between;align-items:center}.wordmark{font-size:22px;font-weight:900;letter-spacing:.24em}.wordmark span{color:var(--orange)}.links{display:flex;gap:28px;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.08em}.links a:hover{color:var(--gold)}
-.hero{min-height:620px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 46%,#d66b2424,transparent 38%),linear-gradient(120deg,#100f0d,#19140f 58%,#100f0d)}.hero:before{content:"";position:absolute;width:560px;height:560px;border:1px solid #f28b3520;border-radius:50%;right:-160px;top:45px;box-shadow:0 0 0 55px #f28b3508,0 0 0 115px #f28b3506}.hero-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:center;position:relative;z-index:1;padding:105px 0}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.24em;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(58px,8vw,100px);line-height:.95;letter-spacing:-.075em;margin:20px 0 24px}.hero h1 span{color:var(--orange)}.lead{max-width:520px;color:#c9beb0;font-size:18px;line-height:1.8}.tagline{margin-top:24px;color:var(--gold);font-weight:800;letter-spacing:.06em}.hero-image{display:flex;justify-content:center;align-items:center;min-height:420px}.btn{display:inline-flex;margin-top:30px;padding:13px 23px;border-radius:5px;background:var(--orange);color:#1b120b;font-size:12px;font-weight:900;letter-spacing:.1em}.btn:hover{background:var(--gold)}
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#171410}.band-grid{display:grid;grid-template-columns:repeat(3,1fr)}.stat{padding:23px 26px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;color:var(--gold);font-size:18px}.stat span{color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-section.content{padding:100px 0}.section-label{color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.24em}.section-title{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;line-height:1.05;margin:14px 0 18px}.section-copy{max-width:720px;color:var(--muted);font-size:16px}.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.story-quote{border-left:2px solid var(--orange);padding:10px 0 10px 25px;font-size:28px;font-weight:800;line-height:1.25}.story-quote span{display:block;color:var(--gold);font-size:11px;letter-spacing:.16em;margin-top:18px}.story-body p{color:var(--muted);margin:0 0 16px}
-.token{background:#171410;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}.card{background:linear-gradient(145deg,#211b14,#181510);border:1px solid var(--line);border-radius:9px;padding:25px}.card small{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.16em}.card h3{font-size:18px;margin:18px 0 8px}.card p{color:var(--muted);font-size:13px;margin:0}
-.alloc{max-width:850px;margin-top:35px}.alloc-row{display:grid;grid-template-columns:190px 1fr 90px;gap:15px;align-items:center;margin:18px 0;font-size:13px}.track{height:8px;background:#ffffff16;border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#e87528,#ffc27b);border-radius:9px}.amount{text-align:right;color:var(--gold);font-weight:800}
-.status{display:inline-block;padding:8px 12px;border:1px solid #f28b3560;border-radius:4px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.13em}.notice{max-width:850px;margin-top:30px;padding:18px 20px;border-left:2px solid var(--orange);background:#f28b350c;color:#cfc3b4;font-size:13px}
-.faq-list{max-width:850px;margin-top:32px}.faq-list details{border-bottom:1px solid var(--line);padding:18px 2px}.faq-list summary{cursor:pointer;font-weight:750;color:var(--text)}.faq-list details p{margin:12px 0 0;color:var(--muted);font-size:14px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:#9f9588;font-size:11px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot strong{color:var(--gold);letter-spacing:.2em}.community{background:linear-gradient(145deg,#1b1712,#12100e);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}.social-card{display:flex;flex-direction:column;gap:8px;min-height:145px;padding:22px;border:1px solid var(--line);border-radius:9px;background:#ffffff06;transition:border-color .2s,transform .2s}.social-card:hover{border-color:#f28b3580;transform:translateY(-3px)}.social-card .social-icon{font-size:23px}.social-card small{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.15em}.social-card strong{font-size:15px}.social-card span:last-child{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.community-note{margin-top:22px;color:var(--muted);font-size:13px}.foot-links{display:flex;gap:18px;flex-wrap:wrap}.foot-links a:hover{color:var(--gold)}
-@media(max-width:760px){.social-grid{grid-template-columns:repeat(2,1fr)}.links{gap:14px;font-size:10px}.hero{min-height:0}.hero-grid{grid-template-columns:1fr;gap:20px;padding:72px 0 55px}.hero h1{font-size:clamp(56px,14vw,78px)}.hero-image{min-height:0}.hero-image img{width:min(82%,390px);max-height:340px}.story{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.band-grid{grid-template-columns:1fr}.stat,.stat:first-child{padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.content{padding:70px 0!important}.alloc-row{grid-template-columns:105px 1fr 70px;gap:8px;font-size:11px}}
-@media(max-width:420px){.wrap{width:calc(100% - 30px)}.links{gap:10px;font-size:9px}.wordmark{font-size:19px}}
-
-/* MIYA premium visual system + mobile-first corrections */
-#menuToggle{display:none;background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:5px;padding:8px 10px;font-size:11px;font-weight:900}
-@media(max-width:760px){
- header{height:auto;min-height:68px}
- header .nav{min-height:68px;position:relative;flex-wrap:nowrap;gap:8px}
- header .nav>div{gap:8px!important}
- header .links{display:none;position:absolute;z-index:30;top:68px;left:-15px;right:-15px;padding:12px 16px;background:#17130ff7;border:1px solid #ffffff18;border-top:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
- header .links.open{display:grid}
- header .links a{padding:13px 8px;border-bottom:1px solid #ffffff12;font-size:11px}
- #menuToggle{display:inline-flex;align-items:center;gap:6px}
- .hero-grid{grid-template-columns:1fr;gap:24px;padding:54px 0 46px}
- .hero h1{font-size:clamp(50px,13vw,72px);line-height:.98}
- .lead{font-size:15px;line-height:1.7}
- 
- .band-grid{grid-template-columns:1fr}
- .stat,.stat:first-child{padding:15px 0;border-right:0;border-bottom:1px solid var(--line)}
- .stat:last-child{border:0}
- .story{grid-template-columns:1fr;gap:24px}
- .cards{grid-template-columns:1fr;gap:12px}
- .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .social-card{min-width:0;padding:15px}
- .alloc-row{grid-template-columns:minmax(88px,1fr) minmax(45px,1.1fr) 65px;gap:7px;font-size:10px}
- .foot{align-items:flex-start;flex-direction:column}
-}
-
-/* Reliable mobile menu: native checkbox toggle, no JavaScript dependency */
-#menuCheck{display:none}
-#menuToggle{cursor:pointer;user-select:none}
-@media(max-width:760px){#menuCheck:checked ~ #mainNav{display:grid!important}}
-@media(max-width:360px){.wrap{width:calc(100% - 28px)}.wordmark{font-size:18px}.hero h1{font-size:48px}.alloc-row{grid-template-columns:82px 1fr 60px;font-size:9px}}
-
-
-/* Premium MIYA refinement */
-:root{--bg:#0b0b0c;--panel:#141416;--line:#ffffff16;--text:#f8f5ef;--muted:#aaa39a;--orange:#e58a45;--gold:#eec18f;--max:1160px}
-body{background:#0b0b0c;letter-spacing:.005em}
-header{height:84px;background:#0b0b0cf2;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
-.wordmark{font-size:24px;letter-spacing:.28em}
-.links{gap:30px;font-size:11px;letter-spacing:.12em}
-.hero{min-height:650px;background:radial-gradient(ellipse at 78% 40%,#c7793820,transparent 34%),radial-gradient(ellipse at 8% 100%,#ffffff08,transparent 35%),linear-gradient(120deg,#0b0b0c 0%,#12100e 62%,#0b0b0c 100%)}
-.hero:before{width:620px;height:620px;right:-250px;top:8px;border-color:#e58a4520;box-shadow:0 0 0 70px #e58a4508,0 0 0 145px #e58a4505}
-.hero-grid{max-width:1160px;padding:112px 0 105px}
-.hero-grid>div:first-child{max-width:820px}
-.eyebrow{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:.28em}
-.eyebrow:before{content:"";display:block;width:30px;height:1px;background:var(--orange)}
-.hero h1{font-size:clamp(68px,9vw,116px);line-height:.91;letter-spacing:-.085em;margin:27px 0 28px}
-.hero h1 span span{color:#e9a46a}
-.lead{max-width:610px;font-size:17px;line-height:1.9;color:#c3bbb1}
-.tagline{font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin-top:30px}
-.btn{margin-top:34px;padding:15px 25px;border-radius:3px;background:#e58a45;color:#17100b;letter-spacing:.15em;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:#f0b47e}
-.band{background:#111113;border-color:#ffffff12}
-.stat{padding:27px 30px}.stat strong{font-size:19px}.stat span{letter-spacing:.16em}
-section.content{padding:112px 0}
-.section-label{font-size:10px;letter-spacing:.28em}
-.section-title{font-size:clamp(40px,5.2vw,64px);letter-spacing:-.07em}
-.story{gap:100px}
-.story-quote{font-size:30px}
-.card{background:linear-gradient(145deg,#19191b,#111113);border-color:#ffffff17;border-radius:4px;padding:30px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#e58a4566}
-.card small{letter-spacing:.2em}
-.social-card{border-radius:4px;background:linear-gradient(145deg,#19191b,#111113);border-color:#ffffff17}
-.social-card:hover{border-color:#e58a4580}
-.status{border-radius:3px}
-.notice{background:#e58a450a}
-footer{background:#09090a;border-color:#ffffff12}
-@media(max-width:760px){
- header{min-height:70px}
- .hero{min-height:0}
- .hero-grid{padding:82px 0 76px}
- .hero h1{font-size:clamp(56px,14vw,82px);line-height:.95}
- .lead{font-size:15px}
- section.content{padding:76px 0}
- .story{gap:30px}
- .links{gap:14px}
-}
-@media(max-width:420px){.wordmark{font-size:18px}.hero h1{font-size:52px}}
-
-
-/* Official original MIYA image */
-header .brand{display:flex;align-items:center;gap:9px}
-header .brand-mascot{width:34px;height:34px;object-fit:cover;border-radius:50%;display:block;flex:0 0 34px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,390px);gap:36px;align-items:center}
-.hero-grid>div:first-child{max-width:680px}
-.hero-mascot{display:flex;justify-content:center;align-items:center;min-width:0}
-.hero-mascot img{display:block;width:min(100%,360px);height:auto;max-height:none;object-fit:contain;border-radius:18px}
-@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:24px}.hero-mascot img{width:min(82%,340px)}}
-</style>
-<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="MIYA">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="MIYA — A Little Friend. A Big Story.">
-<meta name="twitter:description" content="Meet MIYA: a little friend, a big story. Discover the community and the project in development.">
+<meta name="twitter:description" content="Meet MIYA: a little friend, a big story.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--bg2:#101a26;--panel:#142131;--panel2:#182a3b;--line:rgba(226,237,246,.12);--white:#f5f4ef;--muted:#aab6c1;--gold:#efc18d;--orange:#d98b50;--blue:#8aa8c1;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.topline{height:3px;background:linear-gradient(90deg,#6688a6,#d98b50,#f2d4ad,#6688a6)}
+header{height:78px;position:sticky;top:0;z-index:50;background:rgba(11,16,24,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:900;letter-spacing:.22em}.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid #efc18d66}.brand span{color:var(--gold)}.nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,27px);font-size:10px;font-weight:800;letter-spacing:.13em;color:#bdc8d1}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--gold)}.nav-actions{display:flex;align-items:center;gap:9px}.lang,.menu{height:36px;padding:0 12px;border:1px solid #efc18d60;background:transparent;color:var(--gold);border-radius:4px;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}.menu{display:none}
+.hero{position:relative;overflow:hidden;padding:94px 0 86px;background:radial-gradient(ellipse at 78% 44%,rgba(205,139,81,.16),transparent 32%),radial-gradient(ellipse at 10% 90%,rgba(102,136,166,.13),transparent 38%),linear-gradient(120deg,#0b1018,#142333 58%,#0b1018)}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(239,193,141,.13);border-radius:50%;pointer-events:none}.hero:before{width:650px;height:650px;right:-250px;top:-35px;box-shadow:0 0 0 55px rgba(239,193,141,.025),0 0 0 115px rgba(239,193,141,.018)}.hero:after{width:380px;height:380px;left:-260px;bottom:-270px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}.eyebrow,.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.25em;text-transform:uppercase}.eyebrow:before,.kicker:before{content:"";width:28px;height:1px;background:var(--orange)}h1{font-size:clamp(64px,8.4vw,108px);line-height:.91;letter-spacing:-.085em;margin:25px 0 25px;font-weight:900}h1 em{font-style:normal;color:var(--gold)}.hero-copy{max-width:660px;color:#c0cbd4;font-size:16px;line-height:1.9}.tagline{margin:23px 0 0;color:var(--gold);font-weight:800;letter-spacing:.06em}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border-radius:4px;background:linear-gradient(110deg,#d98b50,#efc18d);color:#171b20;font-size:10px;font-weight:950;letter-spacing:.13em;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:transparent;color:var(--white);border:1px solid var(--line)}.hero-art{position:relative;display:grid;place-items:center;min-height:390px}.hero-art:before{content:"";position:absolute;width:min(100%,390px);aspect-ratio:1;border-radius:50%;border:1px solid #efc18d35;box-shadow:0 0 0 22px #efc18d08,0 0 90px #d98b5020}.hero-art img{position:relative;width:min(92%,390px);max-height:430px;object-fit:contain;filter:drop-shadow(0 25px 45px #0008)}
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#101923}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr)}.metric{padding:24px 26px;border-right:1px solid var(--line)}.metric:first-child{padding-left:0}.metric:last-child{border:0}.metric strong{display:block;color:var(--gold);font-size:18px;letter-spacing:-.02em}.metric span{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+section.section{padding:105px 0}.section-head{max-width:760px;margin-bottom:42px}.section-head.center{text-align:center;margin-left:auto;margin-right:auto}.section-head.center .kicker{justify-content:center}.section-title{font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.07em;margin:14px 0 17px}.section-copy{max-width:720px;color:var(--muted);font-size:15px;line-height:1.9}.story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:95px;align-items:start}.quote{border-left:2px solid var(--orange);padding:8px 0 8px 25px;font-size:28px;line-height:1.3;font-weight:850;letter-spacing:-.04em}.quote small{display:block;margin-top:18px;color:var(--gold);font-size:9px;letter-spacing:.2em}.story-text h3{font-size:27px;line-height:1.25;letter-spacing:-.04em;margin:0 0 18px}.story-text p{color:var(--muted);margin:0 0 16px}
+.dark-section{background:linear-gradient(180deg,#101a26,#0e1722);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.tile{position:relative;overflow:hidden;min-height:205px;padding:27px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#192a3a,#121e2b);transition:transform .22s,border-color .22s}.tile:hover{transform:translateY(-4px);border-color:#efc18d75}.tile:before{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-65px;border:1px solid #efc18d1b;border-radius:50%;box-shadow:0 0 0 18px #efc18d08}.tile .number{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.2em}.tile h3{font-size:20px;letter-spacing:-.03em;margin:20px 0 8px}.tile p{position:relative;color:var(--muted);font-size:13px;margin:0;max-width:440px}
+.vision-intro{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end}.vision-note{padding:22px 24px;border:1px solid #efc18d35;background:#efc18d09;border-radius:6px;color:#c2cbd2;font-size:13px}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}.phase{padding:23px 20px;border-top:2px solid var(--gold);background:#ffffff06;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}.phase small{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.18em}.phase h3{font-size:17px;margin:14px 0 8px}.phase p{color:var(--muted);font-size:12px;margin:0}.phase .state{display:inline-block;margin-top:17px;color:#d6c3a9;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.token-wrap{display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:start}.token-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:25px}.token-card{padding:20px;border:1px solid var(--line);background:#ffffff06;border-radius:6px}.token-card small{display:block;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.16em}.token-card strong{display:block;font-size:19px;margin-top:8px}.token-card span{color:var(--muted);font-size:11px}.alloc-panel{padding:27px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#192a3a,#111c28)}.alloc-panel h3{font-size:19px;margin:0 0 6px}.alloc-panel>p{color:var(--muted);font-size:12px;margin:0 0 23px}.alloc-row{display:grid;grid-template-columns:145px 1fr 70px;align-items:center;gap:12px;margin:17px 0;font-size:11px}.bar{height:7px;border-radius:10px;background:#ffffff16;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b97542,#efc18d);border-radius:10px}.alloc-row b{text-align:right;color:var(--gold);font-size:11px}.status{display:inline-flex;padding:8px 12px;border:1px solid #efc18d66;border-radius:4px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.13em}.notice{margin-top:25px;padding:17px 19px;border-left:2px solid var(--orange);background:#efc18d0b;color:#bdc7d0;font-size:12px}.notice strong{color:var(--gold)}
+.faq{max-width:850px;margin:35px auto 0}.faq details{border-bottom:1px solid var(--line);padding:19px 2px}.faq summary{cursor:pointer;list-style:none;font-weight:800;font-size:14px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";float:right;color:var(--gold);font-size:20px}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);font-size:13px;margin:12px 0 0;max-width:760px}
+.community{background:radial-gradient(ellipse at 50% 100%,#c8894b13,transparent 55%),#101923;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:35px}.social{display:flex;flex-direction:column;gap:7px;min-height:150px;padding:21px;border:1px solid var(--line);border-radius:7px;background:#ffffff06;transition:border-color .2s,transform .2s}.social:hover{border-color:#efc18d75;transform:translateY(-3px)}.social .symbol{font-size:22px;color:var(--gold)}.social small{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.16em}.social strong{font-size:15px}.social span:last-child{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.community-note{margin-top:22px;color:var(--muted);font-size:12px}
+footer{padding:30px 0;background:#090e14;border-top:1px solid var(--line);color:#8f9ba6;font-size:10px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot strong{color:var(--gold);font-size:16px;letter-spacing:.25em}.foot-links{display:flex;gap:18px;flex-wrap:wrap}.foot-links a:hover{color:var(--gold)}
+@media(max-width:900px){.nav-links{gap:12px;font-size:9px}.hero-grid{gap:25px}.story-grid{gap:45px}.roadmap{grid-template-columns:repeat(2,1fr)}.token-wrap{gap:25px}.socials{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.wrap{width:calc(100% - 34px)}header{height:68px}.nav{gap:10px}.brand{font-size:16px;letter-spacing:.16em;gap:8px}.brand img{width:32px;height:32px}.menu{display:inline-flex;align-items:center}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:12px 18px 16px;background:#101a26;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr;gap:0 12px}.nav-links.open{display:grid}.nav-links a{padding:12px 7px;border-bottom:1px solid #ffffff12;font-size:10px}.hero{padding:67px 0 60px}.hero-grid{grid-template-columns:1fr;gap:20px}.hero-copy{font-size:14px}.hero-art{min-height:300px}.hero-art img{width:min(78%,310px)}h1{font-size:clamp(57px,14vw,82px)}.metrics .metric-grid{grid-template-columns:repeat(2,1fr)}.metric{padding:17px 14px;border-bottom:1px solid var(--line)}.metric:first-child{padding-left:14px}.metric:nth-child(2){border-right:0}.metric:nth-child(3){border-bottom:0}.metric:nth-child(4){border-bottom:0;border-right:0}.metric strong{font-size:16px}.metric span{font-size:8px}section.section{padding:75px 0}.story-grid,.vision-intro,.token-wrap{grid-template-columns:1fr;gap:28px}.quote{font-size:25px}.grid3,.grid2{grid-template-columns:1fr}.tile{min-height:0}.roadmap{grid-template-columns:1fr 1fr}.token-cards{grid-template-columns:repeat(2,1fr)}.alloc-panel{padding:20px}.alloc-row{grid-template-columns:112px 1fr 58px;gap:8px;font-size:10px}.socials{grid-template-columns:repeat(2,1fr)}.social{padding:15px;min-height:135px}.foot{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.wrap{width:calc(100% - 28px)}.brand{font-size:14px}.lang,.menu{height:33px;padding:0 9px;font-size:9px}.roadmap{grid-template-columns:1fr}.alloc-row{grid-template-columns:100px 1fr 55px;font-size:9px}.token-cards{grid-template-columns:1fr}}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="MIYA">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MIYA",
-  "url": "https://mtaskentt.github.io/MIYA/",
-  "description": "MIYA is a community-driven digital project in development, inspired by the warmth and loyalty of our little companions.",
-  "sameAs": [
-    "https://x.com/MIYAOfficialll",
-    "https://t.me/MIYACommunity",
-    "https://youtube.com/@MIYAOfficialll"
-  ],
-  "email": "miya.contactt@gmail.com"
-}
+{"@context":"https://schema.org","@type":"Organization","name":"MIYA","url":"https://mtaskentt.github.io/MIYA/","description":"MIYA is a community-driven digital project in development.","sameAs":["https://x.com/MIYAOfficialll","https://t.me/MIYACommunity","https://youtube.com/@MIYAOfficialll"],"email":"miya.contactt@gmail.com"}
 </script>
-<style>
-
-/* Header alignment: brand, navigation and language control */
-header .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:28px}
-header .nav>a.wordmark{justify-self:start;white-space:nowrap;letter-spacing:.22em}
-header .nav>div{display:contents}
-header .links{grid-column:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,28px);white-space:nowrap}
-#langToggle{grid-column:3;justify-self:end;align-self:center;min-width:42px;height:34px;padding:0 10px!important;display:inline-flex;align-items:center;justify-content:center;line-height:1}
-#menuToggle{display:none}
-@media(max-width:760px){
- header{height:70px;min-height:70px}
- header .nav{height:70px;min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px}
- header .nav>a.wordmark{font-size:20px;letter-spacing:.2em;line-height:1;flex:0 0 auto}
- header .nav>div{display:flex;align-items:center;justify-content:flex-end;gap:9px!important;margin-left:auto}
- header .links{display:none;position:absolute;top:70px;left:0;right:0;grid-template-columns:1fr 1fr;gap:0 12px;padding:10px 14px;background:#121214;border:1px solid #ffffff18;border-top:0;white-space:normal}
- header .links.open{display:grid}
- header .links a{display:flex;align-items:center;min-height:44px;padding:10px 8px;font-size:10px;letter-spacing:.08em;border-bottom:1px solid #ffffff12}
- #menuToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 11px;background:transparent;border:1px solid #e58a4560;color:#eec18f;border-radius:4px;font-size:10px;letter-spacing:.08em;white-space:nowrap}
- #langToggle{height:34px;min-width:40px;font-size:10px!important}
-}
-@media(max-width:360px){
- header .nav>a.wordmark{font-size:18px}
- header .nav>div{gap:7px!important}
- #menuToggle{padding:0 8px;font-size:9px}
-}
-
-</style>
-
-<style>
-/* Cohesive premium layout inspired by the former MIYA page */
-:root{--bg:#101722;--panel:#1a2635;--line:rgba(221,231,239,.12);--text:#f4f5f3;--muted:#aab5c1;--orange:#e5ad70;--gold:#f1c995}
-html{scroll-padding-top:90px}
-body{background:#101722;color:#f4f5f3;-webkit-font-smoothing:antialiased}
-.topline{height:3px;background:linear-gradient(90deg,#7897b1,#e5ad70,#f6dfbf)}
-header{height:76px;position:sticky;top:0;z-index:40;background:rgba(16,23,34,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-header .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:3px;font-size:19px;white-space:nowrap}
-.brand-mark{width:35px;height:35px;border:1px solid #e5ad7080;border-radius:10px;display:grid;place-items:center;color:#f1c995;font-size:17px;letter-spacing:0;background:linear-gradient(145deg,#24364a,#172331)}
-.brand-name span{color:#f1c995}
-header .navright{display:flex;align-items:center;gap:12px}
-header .links{display:flex;align-items:center;gap:clamp(13px,2vw,26px);font-size:10px;letter-spacing:1.2px;color:#bdc7d1}
-header .links a:hover{color:#f1c995}
-#menuCheck{display:none}
-#menuToggle{display:none}
-.hero{background:radial-gradient(ellipse at 78% 38%,rgba(94,130,159,.16),transparent 34%),linear-gradient(115deg,#101722 5%,#152333 70%,#101722);padding-top:112px;padding-bottom:105px}
-.hero:before{border-color:rgba(229,173,112,.15);box-shadow:0 0 0 42px rgba(229,173,112,.025),0 0 0 90px rgba(229,173,112,.02)}
-.hero h1 span{color:#f1c995}
-.eyebrow,.section-label{color:#f1c995}
-.btn{border-radius:6px;letter-spacing:1px}
-.btn{background:#e5ad70;color:#17202a}
-.band,.token,.community{background:#131d29;border-color:var(--line)}
-.stat strong,.card small,.amount{color:#f1c995}
-.card,.social-card{background:linear-gradient(145deg,#1b2938,#172331);border:1px solid var(--line);border-radius:9px}
-.card:hover,.social-card:hover{border-color:#e5ad7080}
-.status{border-color:#e5ad7060;color:#f1c995;border-radius:4px}
-.notice{background:rgba(229,173,112,.06);border-left-color:#e5ad70}
-section.content{scroll-margin-top:84px}
-@media(max-width:760px){
- header{height:70px;min-height:70px}
- header .nav{height:70px;min-height:70px;display:flex;justify-content:space-between;gap:8px}
- .brand{font-size:17px;letter-spacing:2.4px;gap:8px}
- .brand-mark{width:31px;height:31px}
- header .navright{gap:8px!important;margin-left:auto}
- header .links{display:none;position:absolute;top:70px;left:0;right:0;z-index:50;padding:10px 18px 15px;background:#121c29;border:1px solid var(--line);border-top:0;grid-template-columns:1fr 1fr;gap:0 12px}
- #menuCheck:checked ~ #mainNav{display:grid!important}
- header .links a{display:flex;align-items:center;min-height:44px;padding:11px 7px;border-bottom:1px solid #ffffff12;font-size:10px}
- #menuToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;background:transparent;border:1px solid #e5ad7060;color:#f1c995;border-radius:5px;font-size:10px;font-weight:850;white-space:nowrap}
- #langToggle{height:34px;min-width:40px}
- .hero{padding:78px 0 74px}
- .hero h1{font-size:clamp(52px,13vw,76px)}
-}
-@media(max-width:380px){.brand{font-size:15px;letter-spacing:1.8px}.brand-mark{width:29px;height:29px}#menuToggle{padding:0 8px;font-size:9px}}
-</style>
-<style>
-/* Final interface polish */
-:root{--bg:#0c121b;--panel:#151f2c;--line:rgba(224,235,245,.11);--text:#f4f6f8;--muted:#aeb9c5;--orange:#e8ad70;--gold:#f3d0a5}
-body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(1160px,calc(100% - 48px))}
-header{background:rgba(12,18,27,.88);border-bottom:1px solid var(--line);box-shadow:0 8px 32px #0002}
-.brand{letter-spacing:.19em;font-size:18px}.brand-mark{border-radius:11px;background:linear-gradient(145deg,#293c50,#172536);box-shadow:inset 0 1px #ffffff20,0 5px 18px #0003}
-header .links a{transition:color .2s}.hero{min-height:610px;padding:0;isolation:isolate;background:radial-gradient(ellipse at 78% 43%,#d99b6330,transparent 28%),radial-gradient(ellipse at 9% 90%,#45617c24,transparent 32%),linear-gradient(120deg,#0c121b,#142131 62%,#0c121b)}
-.hero:before{width:510px;height:510px;right:-90px;top:65px;border:1px solid #e8ad7050;box-shadow:0 0 0 34px #e8ad7010,0 0 0 82px #e8ad7009,0 0 0 142px #e8ad7006;pointer-events:none}
-.hero:after{content:"M";position:absolute;z-index:-1;right:10%;top:50%;transform:translateY(-50%);font-size:clamp(230px,34vw,440px);font-weight:950;letter-spacing:-.12em;line-height:1;color:#ffffff08;text-shadow:0 1px #ffffff08}
-.hero-grid{padding:118px 0 110px;max-width:1160px}
-.hero-grid>div:first-child{max-width:790px}
-.hero h1{font-size:clamp(62px,8vw,104px);line-height:.98;letter-spacing:-.075em;margin:25px 0}
-.lead{max-width:640px;color:#c3ccd5;font-size:17px;line-height:1.85}
-.tagline{color:#f3d0a5;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #e8ad70;background:linear-gradient(135deg,#f0c18e,#d99556);box-shadow:0 9px 28px #d9955625;border-radius:7px;padding:14px 20px;color:#1b2027;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 13px 32px #d9955635}
-.btn.btn-quiet{background:#ffffff08;color:#f3d0a5;border-color:#ffffff26;box-shadow:none}
-.band{background:#111b28;border-color:var(--line)}
-.stat{padding:26px 30px}.stat strong{font-size:20px}.stat span{font-size:10px;letter-spacing:.15em}
-section.content{padding:104px 0}
-.section-label{display:flex;align-items:center;gap:12px;color:#f3d0a5}
-.section-label:before{content:"";width:25px;height:1px;background:var(--orange)}
-.section-title{letter-spacing:-.065em}
-.story{gap:90px}.story-quote{border-left:2px solid var(--orange);color:#f5eee5}
-.cards{gap:16px}.card{position:relative;overflow:hidden;padding:28px;border-radius:12px;background:linear-gradient(145deg,#1a2939,#131d29);border-color:#ffffff16;box-shadow:0 10px 28px #0002}
-.card:after{content:"";position:absolute;right:-36px;top:-42px;width:100px;height:100px;border:1px solid #e8ad701c;border-radius:50%;box-shadow:0 0 0 16px #e8ad7008}
-.card:hover{transform:translateY(-4px);border-color:#e8ad7070}
-.card h3{font-size:19px}.card p{line-height:1.75}
-.alloc{padding:25px 28px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}
-.alloc-row{margin:21px 0}.track{height:7px;background:#ffffff15}.track i{background:linear-gradient(90deg,#bd8050,#f2c99c)}
-.notice{border:1px solid #e8ad7030;border-left:3px solid var(--orange);border-radius:0 8px 8px 0;background:#e8ad700b;line-height:1.75}
-.status{border-radius:999px;background:#e8ad7010;border-color:#e8ad7050;padding:9px 14px}
-.faq-list details{padding:21px 4px}.faq-list summary{list-style:none;display:flex;justify-content:space-between;gap:15px}.faq-list summary:after{content:"+";color:var(--orange);font-size:20px;line-height:1}.faq-list details[open] summary:after{content:"−"}
-.community{background:linear-gradient(145deg,#142131,#0e1722)}
-.social-card{min-height:155px;border-radius:11px;padding:23px;background:linear-gradient(145deg,#1a2939,#121c28)}
-.social-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0003}
-footer{background:#080d14;padding:30px 0;border-color:var(--line)}
-@media(max-width:760px){
- .wrap{width:calc(100% - 36px)}.hero{min-height:0}.hero-grid{padding:82px 0 76px}
- .hero:before{width:330px;height:330px;right:-195px;top:55px}.hero:after{right:-3%;top:30%;font-size:220px}
- .hero h1{font-size:clamp(54px,13vw,76px)}.lead{font-size:15px}
- section.content{padding:76px 0}.story{gap:28px}
- .band-grid{grid-template-columns:repeat(3,1fr)}.stat,.stat:first-child{padding:16px 9px;border-right:1px solid var(--line);border-bottom:0}.stat:last-child{border:0}
- .stat strong{font-size:15px}.stat span{font-size:8px;letter-spacing:.07em}
- .cards{grid-template-columns:1fr 1fr}.card{padding:21px}
- .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .alloc{padding:18px 14px}.alloc-row{grid-template-columns: minmax(88px,1fr) minmax(50px,1fr) 62px;font-size:10px}
-}
-@media(max-width:430px){.wrap{width:calc(100% - 30px)}.cards{grid-template-columns:1fr}.hero-actions{align-items:stretch}.hero-actions .btn{justify-content:center}.band-grid{grid-template-columns:1fr}.stat,.stat:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}}
-</style>
-
-<style>
-/* Official MIYA mascot placement */
-.brand{display:flex;align-items:center;gap:10px}
-.brand-mark{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:cover;object-position:50% 27%;border:1px solid #e8ad70a8;border-radius:50%;background:#050607;box-shadow:0 2px 12px #0005}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:34px}
-.hero-grid>div:first-child{max-width:680px}
-.hero-mascot{display:none}
-.hero-mascot:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8ad7020 0%,#e8ad7009 52%,transparent 72%);pointer-events:none}
-.hero-mascot img{display:none}
-@media(max-width:760px){
- .brand-mark{width:32px;height:32px;flex-basis:32px}
- .hero-grid{grid-template-columns:1fr;gap:24px;padding:66px 0 58px}
- .hero-grid>div:first-child{max-width:100%}
- .hero-mascot img{width:min(78%,360px);border-radius:18px}
-}
-@media(max-width:430px){
- .hero-grid{gap:18px;padding:58px 0 48px}
- .hero-mascot img{width:min(84%,320px)}
-}
-</style>
-
-<style>
-/* Compact, unbroken brand wordmark */
-header .brand{white-space:nowrap;flex-wrap:nowrap;letter-spacing:0;gap:9px}
-header .brand-name{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:0 0 auto;line-height:1;letter-spacing:.02em}
-@media(max-width:380px){header .brand-name{font-size:15px;letter-spacing:0}}
-</style>
-
-<style id="miya-hero-mascot-final">
-/* Final hero mascot layout: visible, balanced and responsive */
-.hero .hero-grid{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr)!important;align-items:center!important;gap:38px!important}
-.hero .hero-copy{max-width:690px!important}
-.hero .hero-mascot{display:flex!important;position:relative;justify-content:center;align-items:center;min-width:0;width:100%;min-height:0!important}
-.hero .hero-mascot:before{content:"";position:absolute;width:88%;max-width:330px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8ad7020 0%,#e8ad7008 58%,transparent 74%);pointer-events:none}
-.hero .hero-mascot img{display:block!important;position:relative;width:min(100%,310px)!important;height:auto!important;max-height:none!important;object-fit:contain;border-radius:20px;box-shadow:0 18px 55px #0006}
-@media(max-width:760px){
- .hero .hero-grid{grid-template-columns:1fr!important;gap:24px!important}
- .hero .hero-copy{max-width:100%!important}
- .hero .hero-mascot{margin:2px auto 0;max-width:280px}
- .hero .hero-mascot img{width:min(82vw,245px)!important}
-}
-</style>
-
-<style id="miya-mascot-art-direction">
-/* MIYA portrait: soft organic silhouette, angled frame and warm halo */
-.hero-mascot{
-  position:relative;
-  isolation:isolate;
-  padding:22px;
-  border-radius:44% 56% 48% 52% / 47% 43% 57% 53%;
-  background:
-    radial-gradient(ellipse at 50% 48%,rgba(232,173,112,.19),transparent 66%),
-    linear-gradient(145deg,rgba(232,173,112,.13),rgba(92,122,150,.08) 55%,rgba(232,173,112,.05));
-}
-.hero-mascot:before{
-  content:"";
-  position:absolute;
-  inset:8px;
-  z-index:-1;
-  border:1px solid rgba(243,208,165,.55);
-  border-radius:48% 52% 43% 57% / 42% 52% 48% 58%;
-  transform:rotate(-7deg);
-  box-shadow:0 0 35px rgba(232,173,112,.13),inset 0 0 28px rgba(232,173,112,.06);
-}
-.hero-mascot:after{
-  content:"";
-  position:absolute;
-  width:72%;
-  height:72%;
-  z-index:-2;
-  border-radius:50%;
-  background:rgba(218,151,91,.13);
-  filter:blur(34px);
-}
-.hero-mascot img{
-  width:min(100%,360px);
-  border-radius:43% 57% 49% 51% / 48% 43% 57% 52%;
-  transform:rotate(3deg);
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,.38));
-}
-@media(max-width:760px){
-  .hero-mascot{width:min(88%,360px);margin:2px auto 0;padding:17px}
-  .hero-mascot img{width:100%;max-height:none}
-}
-@media(prefers-reduced-motion:no-preference){
-  .hero-mascot img{transition:transform .35s ease,filter .35s ease}
-  .hero-mascot:hover img{transform:rotate(0deg) translateY(-3px);filter:drop-shadow(0 22px 32px rgba(0,0,0,.42))}
-}
-</style>
-
-
-<style id="miya-gold-coin-frame">
-/* MIYA signature gold coin frame */
-.hero-mascot{
-  width:min(100%,380px);
-  aspect-ratio:1;
-  margin-inline:auto;
-  padding:15px;
-  display:grid;
-  place-items:center;
-  position:relative;
-  isolation:isolate;
-  border-radius:50%;
-  background:
-    linear-gradient(135deg,#fff0bd 0%,#b87935 13%,#f7d995 25%,#8d5728 39%,#e8b96b 53%,#75451f 68%,#f4d18c 82%,#9a642f 100%);
-  box-shadow:
-    0 0 0 2px #60401f,
-    0 0 0 5px #d7a85f,
-    0 0 0 7px #54371f,
-    0 18px 42px rgba(0,0,0,.48),
-    0 0 38px rgba(232,173,112,.2);
-  transform:rotate(-4deg);
-}
-.hero-mascot:before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:1px solid rgba(255,239,190,.88);
-  border-radius:50%;
-  box-shadow:inset 0 0 0 3px rgba(83,49,19,.62),inset 0 0 18px rgba(255,224,160,.18);
-  pointer-events:none;
-}
-.hero-mascot:after{
-  content:"";
-  position:absolute;
-  inset:17px;
-  border:1px solid rgba(255,224,165,.48);
-  border-radius:50%;
-  pointer-events:none;
-}
-.hero-mascot img{
-  display:block;
-  width:100%;
-  height:100%;
-  max-height:none;
-  object-fit:contain;
-  border-radius:50%;
-  padding:9px;
-  background:radial-gradient(circle at 50% 42%,#26303a 0%,#10151c 70%);
-  transform:none;
-  filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));
-}
-@media(max-width:760px){
-  .hero-mascot{width:min(82vw,340px);padding:13px}
-  .hero-mascot img{width:100%;height:100%;padding:7px}
-}
-</style>
-
-
-<style id="miya-coin-emblem">
-/* MIYA becomes the coin: the original mascot stays unchanged inside the coin face. */
-.hero-mascot{
-  position:relative!important;
-  width:min(100%,380px)!important;
-  aspect-ratio:1!important;
-  min-height:0!important;
-  margin-inline:auto;
-  padding:13px!important;
-  display:grid!important;
-  place-items:center!important;
-  border-radius:50%!important;
-  overflow:hidden;
-  background:
-    repeating-conic-gradient(from -8deg,#8d5728 0deg 1.5deg,#f8d69a 1.5deg 3deg,#bd7d3d 3deg 4.5deg),
-    linear-gradient(145deg,#f8dca7,#9c622e);
-  border:2px solid #f6d49a;
-  box-shadow:0 0 0 3px #754a29,0 0 0 6px #d9a566,0 16px 42px #0009,inset 0 0 0 2px #fff5;
-  transform:rotate(-3deg);
-}
-.hero-mascot:before{
-  content:"";
-  position:absolute;
-  inset:11px;
-  border-radius:50%;
-  border:2px solid #f6d9a5;
-  box-shadow:inset 0 0 0 2px #8c592f,0 0 0 1px #fff5;
-  pointer-events:none;
-  z-index:2;
-}
-.hero-mascot:after{
-  content:"MIYA";
-  position:absolute;
-  z-index:3;
-  bottom:19px;
-  left:50%;
-  transform:translateX(-50%);
-  padding:3px 17px 4px;
-  border:1px solid #f8d99f;
-  border-radius:20px;
-  background:linear-gradient(180deg,#8f5729,#4b2c18);
-  color:#ffe4b4;
-  font-size:clamp(10px,2vw,14px);
-  font-weight:950;
-  letter-spacing:.28em;
-  text-shadow:0 1px 2px #3a1c0b;
-  box-shadow:0 2px 8px #0008,inset 0 1px #fff5;
-  pointer-events:none;
-}
-.hero-mascot img{
-  width:100%!important;
-  height:100%!important;
-  max-height:none!important;
-  object-fit:contain!important;
-  border-radius:50%!important;
-  background:#090909;
-  display:block;
-}
-@media(max-width:760px){
- .hero-mascot{width:min(82vw,340px)!important;padding:11px!important}
- .hero-mascot:before{inset:9px}
- .hero-mascot:after{bottom:16px}
-}
-</style>
-
-
-<style id="miya-coin-image-fix">
-/* Show the uploaded coin artwork itself; remove the leftover decorative ring. */
-.hero .hero-mascot{display:flex!important;position:relative!important;width:min(100%,380px)!important;aspect-ratio:1!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;}
-.hero .hero-mascot:before,.hero .hero-mascot:after{content:none!important;display:none!important;}
-.hero .hero-mascot img{display:block!important;position:relative!important;width:100%!important;height:100%!important;max-height:none!important;padding:0!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;filter:drop-shadow(0 12px 24px rgba(0,0,0,.32))!important;}
-@media(max-width:760px){.hero .hero-mascot{width:min(82vw,340px)!important}.hero .hero-mascot img{width:100%!important;height:100%!important}}
-</style>
-
-<style id="miya-coin-background-blend">
-/* Blend the coin artwork's black backdrop into the site's navy hero background. */
-.hero .hero-mascot img{mix-blend-mode:screen!important;background:transparent!important;}
-</style>
-
-<style id="miya-transparent-edge-mask">
-/* Hide only the square canvas outside the round coin; reveal the site's navy background. */
-.hero .hero-mascot img{mix-blend-mode:normal!important;clip-path:circle(46% at 50% 48%)!important;-webkit-clip-path:circle(46% at 50% 48%)!important;}
-</style>
 </head>
 <body>
-<div class="topline"></div><header><div class="wrap nav"><a class="brand" href="#home" aria-label="MIYA home"><img class="brand-mascot" src="/MIYA/a_close_up_studio_style_highly_detailed_realist.png" alt="MIYA puppy"><span class="brand-name notranslate" translate="no">MIYA</span></a><div class="navright"><input type="checkbox" id="menuCheck" aria-label="Toggle navigation"><nav class="links" id="mainNav"><a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#vision"><span data-en="VISION" data-tr="VİZYON">VISION</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="roadmap.html"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="early-access.html"><span data-en="EARLY ACCESS" data-tr="ERKEN KATILIM">EARLY ACCESS</span></a><a href="#community"><span data-en="CONNECT" data-tr="BAĞLANTI">CONNECT</span></a></nav><label id="menuToggle" for="menuCheck">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></label><button id="langToggle" type="button" style="background:transparent;border:1px solid #f28b3560;color:#ffc27b;border-radius:4px;padding:7px 10px;font-weight:800;font-size:11px;cursor:pointer">TR</button></div></div></header>
+<div class="topline"></div>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img src="/MIYA/a_close_up_studio_style_highly_detailed_realist.png" alt="MIYA puppy"><span>MIYA</span></a>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation">
+<a href="#story"><span data-en="STORY" data-tr="HİKÂYE">STORY</span></a><a href="#project"><span data-en="PROJECT" data-tr="PROJE">PROJECT</span></a><a href="#vision"><span data-en="VISION" data-tr="VİZYON">VISION</span></a><a href="#roadmap"><span data-en="ROADMAP" data-tr="YOL HARİTASI">ROADMAP</span></a><a href="#token"><span data-en="TOKEN" data-tr="TOKEN">TOKEN</span></a><a href="#faq"><span data-en="FAQ" data-tr="SSS">FAQ</span></a><a href="#community"><span data-en="COMMUNITY" data-tr="TOPLULUK">COMMUNITY</span></a>
+</nav>
+<div class="nav-actions"><button class="menu" id="menuBtn" type="button" aria-expanded="false">☰ <span data-en="MENU" data-tr="MENÜ">MENU</span></button><button class="lang" id="langBtn" type="button">TR</button></div>
+</div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><div class="eyebrow"><span data-en="MEET MIYA" data-tr="MIYA İLE TANIŞIN">MEET MIYA</span></div><h1><span data-en="A little friend.<br><span>A big story.</span>" data-tr="Küçük bir dost.<br><span>Büyük bir hikâye.</span>">A little friend.<br><span>A big story.</span></span></h1><p class="lead"><span data-en="MIYA is a community-driven project inspired by the warmth and loyalty of our little companions. We are building step by step, starting with a genuine community and clear, transparent foundations." data-tr="MIYA, küçük dostlarımızın sıcaklığından ve sadakatinden ilham alan topluluk odaklı bir projedir. Gerçek bir topluluk ve şeffaf temellerle adım adım ilerliyoruz.">A small friend with a big heart. MIYA is setting out to build a welcoming community and a digital project shaped by togetherness.</span></p><div class="tagline"><span data-en="Together, further. 🧡" data-tr="Birlikte daha ileri. 🧡">Together, further. 🧡</span></div><div class="hero-actions"><a class="btn" href="#story"><span data-en="DISCOVER MIYA" data-tr="MIYA'YI KEŞFET">DISCOVER MIYA</span></a><a class="btn btn-quiet" href="early-access.html"><span data-en="PROJECT STATUS" data-tr="PROJE DURUMU">PROJECT STATUS</span><span aria-hidden="true">↗</span></a></div></div><div class="hero-mascot"><img src="./file_00000000a67c81f49ade29f87597103f.png" alt="MIYA gold coin emblem"></div></div></section>
-<div class="band"><div class="wrap band-grid"><div class="stat"><strong>MIYA</strong><span>Token name & symbol</span></div><div class="stat"><strong>BNB Smart Chain</strong><span><span data-en="Planned network" data-tr="Planlanan ağ">Planned network</span></span></div><div class="stat"><strong>100 Billion</strong><span><span data-en="Planned fixed supply" data-tr="Planlanan sabit arz">Planned fixed supply</span></span></div></div></div>
-<section class="content" id="story"><div class="wrap story"><div><div class="section-label"><span data-en="THE STORY" data-tr="HİKÂYE">THE STORY</span></div><h2 class="section-title"><span data-en="Small friend.<br>Big-hearted community." data-tr="Küçük bir dost.<br>Büyük yürekli bir topluluk.">Small friend.<br>Big-hearted community.</span></h2><div class="story-quote"><span data-en="“A little friend, a big story.”" data-tr="“Küçük bir dost, büyük bir hikâye.”">“A little friend, a big story.”</span><span><span data-en="THE MIYA SPIRIT" data-tr="MIYA RUHU">THE MIYA SPIRIT</span></span></div></div><div class="story-body"><h2 class="section-title" style="font-size:32px"><span data-en="More than a name. A shared story." data-tr="Bir isimden fazlası. Ortak bir hikâye.">More than a name. A shared story.</span></h2><p><span data-en="MIYA takes inspiration from the warmth, loyalty and joy that our little companions bring into everyday life." data-tr="MIYA, küçük dostlarımızın hayatımıza kattığı sıcaklıktan, sadakatten ve mutluluktan ilham alıyor.">MIYA takes inspiration from the warmth, loyalty and joy that our little companions bring into everyday life.</span></p><p><span data-en="Our aim is to grow a positive, open community and develop the project step by step, with clear information and honest communication." data-tr="Amacımız açık ve olumlu bir topluluk oluşturmak, projeyi şeffaf bilgiler ve dürüst iletişimle adım adım geliştirmek.">Our aim is to grow a positive, open community and develop the project step by step, with clear information and honest communication.</span></p></div></div></section>
-<section class="content token" id="project"><div class="wrap"><div class="section-label"><span data-en="THE PROJECT" data-tr="PROJE">THE PROJECT</span></div><h2 class="section-title"><span data-en="Built step by step." data-tr="Adım adım inşa ediliyor.">Built step by step.</span></h2><p class="section-copy"><span data-en="MIYA is in development. The project will move forward in stages, with important updates shared openly as milestones are completed." data-tr="MIYA geliştirme aşamasındadır. Proje, aşamalar tamamlandıkça önemli gelişmeler açıkça paylaşılacak şekilde ilerleyecektir.">MIYA is in development. The project will move forward in stages, with important updates shared openly as milestones are completed.</span></p><div class="cards"><article class="card"><small>01 / COMMUNITY</small><h3><span data-en="Grow together" data-tr="Birlikte büyüyelim">Grow together</span></h3><p><span data-en="Build a welcoming community around MIYA and its story." data-tr="MIYA ve hikâyesi etrafında sıcak bir topluluk oluşturalım.">Build a welcoming community around MIYA and its story.</span></p></article><article class="card"><small>02 / DEVELOPMENT</small><h3><span data-en="Build with care" data-tr="Özenle geliştirelim">Build with care</span></h3><p><span data-en="Prepare the technical foundations and publish clear project information." data-tr="Teknik altyapıyı hazırlayalım ve proje bilgilerini açıkça paylaşalım.">Prepare the technical foundations and publish clear project information.</span></p></article><article class="card"><small>03 / LAUNCH</small><h3><span data-en="Launch responsibly" data-tr="Sorumlu şekilde başlatalım">Launch responsibly</span></h3><p><span data-en="Review the launch plan and complete required checks before any public launch." data-tr="Halka açık lansmandan önce planı gözden geçirelim ve gerekli kontrolleri tamamlayalım.">Review the launch plan and complete required checks before any public launch.</span></p></article></div></div></section>
-<section class="content" id="vision">
-<div class="wrap">
-<div class="section-label"><span data-en="THE LONG-TERM VISION" data-tr="UZUN VADELİ VİZYON">THE LONG-TERM VISION</span></div>
-<h2 class="section-title"><span data-en="A story with room to grow." data-tr="Büyümeye açık bir hikâye.">A story with room to grow.</span></h2>
-<p class="section-copy"><span data-en="MIYA's future ideas go beyond a token. These are long-term concepts, not products or services that are already available. Each step depends on development, resources and community feedback." data-tr="MIYA'nın gelecek fikirleri bir tokenın ötesine uzanıyor. Bunlar henüz kullanıma sunulmuş ürün veya hizmetler değil, uzun vadeli hedeflerdir. Her adım geliştirmeye, kaynaklara ve topluluk geri bildirimlerine bağlıdır.">MIYA's future ideas go beyond a token. These are long-term concepts, not products or services that are already available. Each step depends on development, resources and community feedback.</span></p>
-<div class="cards">
-<article class="card"><small>01 / COMMUNITY</small><h3><span data-en="A real community" data-tr="Gerçek bir topluluk">A real community</span></h3><p><span data-en="Grow an open, welcoming community through genuine participation and transparent updates." data-tr="Gerçek katılım ve şeffaf güncellemelerle açık, sıcak bir topluluk büyütmek.">Grow an open, welcoming community through genuine participation and transparent updates.</span></p></article>
-<article class="card"><small>02 / GAME</small><h3><span data-en="MIYA game concepts" data-tr="MIYA oyun fikirleri">MIYA game concepts</span></h3><p><span data-en="Explore the possibility of a fun mobile game built around MIYA's character and story." data-tr="MIYA'nın karakteri ve hikâyesi etrafında eğlenceli bir mobil oyun geliştirme olasılığını araştırmak.">Explore the possibility of a fun mobile game built around MIYA's character and story.</span></p></article>
-<article class="card"><small>03 / COLLECTIBLES</small><h3><span data-en="Digital collectibles" data-tr="Dijital koleksiyonlar">Digital collectibles</span></h3><p><span data-en="Explore digital collectibles and creative community experiences as future possibilities." data-tr="Gelecekte dijital koleksiyonları ve topluluk deneyimlerini değerlendirmek.">Explore digital collectibles and creative community experiences as future possibilities.</span></p></article>
-<article class="card"><small>04 / ECOSYSTEM</small><h3><span data-en="A broader ecosystem" data-tr="Daha geniş bir ekosistem">A broader ecosystem</span></h3><p><span data-en="Consider physical merchandise and, much further ahead, the technical feasibility of an independent network." data-tr="Fiziksel ürünleri ve çok daha ileride bağımsız bir ağın teknik olarak mümkün olup olmadığını değerlendirmek.">Consider physical merchandise and, much further ahead, the technical feasibility of an independent network.</span></p></article>
+<div><div class="eyebrow"><span data-en="MEET MIYA" data-tr="MIYA İLE TANIŞIN">MEET MIYA</span></div>
+<h1><span data-en="A little friend.<br><em>A big story.</em>" data-tr="Küçük bir dost.<br><em>Büyük bir hikâye.</em>">A little friend.<br><em>A big story.</em></span></h1>
+<p class="hero-copy"><span data-en="MIYA is a community-driven project inspired by the warmth, loyalty and joy our little companions bring into everyday life. We are building step by step, starting with a genuine community and clear, transparent foundations." data-tr="MIYA, küçük dostlarımızın hayatımıza kattığı sıcaklık, sadakat ve mutluluktan ilham alan topluluk odaklı bir projedir. Gerçek bir topluluk ve açık, şeffaf temellerle adım adım ilerliyoruz.">MIYA is a community-driven project inspired by the warmth, loyalty and joy our little companions bring into everyday life. We are building step by step, starting with a genuine community and clear, transparent foundations.</span></p>
+<div class="tagline"><span data-en="A little friend. A big story. Together, further. 🧡" data-tr="Küçük bir dost. Büyük bir hikâye. Birlikte daha ileri. 🧡">A little friend. A big story. Together, further. 🧡</span></div>
+<div class="actions"><a class="btn" href="#story"><span data-en="DISCOVER MIYA" data-tr="MIYA'YI KEŞFET">DISCOVER MIYA</span> <span>↗</span></a><a class="btn secondary" href="#token"><span data-en="EXPLORE THE PROJECT" data-tr="PROJEYİ İNCELE">EXPLORE THE PROJECT</span></a></div>
 </div>
-<div class="notice"><strong><span data-en="No promises:" data-tr="Henüz taahhüt değil:">No promises:</span></strong> <span data-en="These ideas are exploratory. No game, NFT collection, merchandise line or independent blockchain is currently launched or guaranteed." data-tr="Bu fikirler araştırma ve planlama aşamasındadır. Şu anda yayında olan veya garanti edilen bir oyun, NFT koleksiyonu, fiziksel ürün serisi ya da bağımsız blockchain bulunmamaktadır.">These ideas are exploratory. No game, NFT collection, merchandise line or independent blockchain is currently launched or guaranteed.</span></div>
-</div>
-</section>
-<section class="content" id="token"><div class="wrap"><div class="section-label"><span data-en="TOKEN OVERVIEW" data-tr="TOKEN BİLGİLERİ">TOKEN OVERVIEW</span></div><h2 class="section-title">MIYA token</h2><div class="status"><span data-en="IN DEVELOPMENT · NOT YET LAUNCHED" data-tr="GELİŞTİRME AŞAMASINDA · HENÜZ LANSMAN YOK">IN DEVELOPMENT · NOT YET LAUNCHED</span></div><div class="cards"><article class="card"><small>NETWORK</small><h3>BNB Smart Chain</h3><p><span data-en="Planned network" data-tr="Planlanan ağ">Planned network</span>: BEP-20.</p></article><article class="card"><small>TOTAL SUPPLY</small><h3>100,000,000,000</h3><p><span data-en="Planned fixed supply" data-tr="Planlanan sabit arz">Planned fixed supply</span>. No additional minting is intended.</p></article><article class="card"><small>CONTRACT</small><h3><span data-en="Not deployed" data-tr="Henüz oluşturulmadı">Not deployed</span></h3><p><span data-en="No live contract address is available yet." data-tr="Henüz aktif bir sözleşme adresi bulunmuyor.">No live contract address is available yet.</span></p></article></div>
-<div class="alloc"><h3><span data-en="Planned allocation" data-tr="Planlanan dağılım">Planned allocation</span></h3><div class="alloc-row"><span><span data-en="Founder allocation" data-tr="Kurucu tahsisi">Founder allocation</span></span><div class="track"><i style="width:25%"></i></div><span class="amount">25B · 25%</span></div><div class="alloc-row"><span><span data-en="Project allocation" data-tr="Proje tahsisi">Project allocation</span></span><div class="track"><i style="width:75%"></i></div><span class="amount">75B · 75%</span></div><div class="alloc-row"><span><span data-en="Rewards & campaigns" data-tr="Ödüller ve kampanyalar">Rewards & campaigns</span></span><div class="track"><i style="width:10%"></i></div><span class="amount">10B</span></div><div class="alloc-row"><span><span data-en="Early sale" data-tr="Ön satış">Early sale</span></span><div class="track"><i style="width:15%"></i></div><span class="amount">15B</span></div><div class="alloc-row"><span><span data-en="Public allocation" data-tr="Halka açık satış tahsisi">Public allocation</span></span><div class="track"><i style="width:50%"></i></div><span class="amount">50B</span></div></div>
-<div class="notice"><strong><span data-en="Important:" data-tr="Önemli:">Important:</span></strong> <span data-en="MIYA has not been deployed. No presale, public sale or swap trading is currently open. Any future launch details will be published only after the relevant setup and review are complete. Digital assets involve risk; no return or price increase is promised." data-tr="MIYA henüz dağıtılmamıştır. Şu anda ön satış, halka açık satış veya takas işlemi açık değildir. Gelecekteki lansman bilgileri gerekli hazırlıklar ve incelemeler tamamlandıktan sonra paylaşılacaktır. Dijital varlıklar risk içerir; getiri veya fiyat artışı garantisi verilmez.">MIYA has not been deployed. No presale, public sale or swap trading is currently open. Any future launch details will be published only after the relevant setup and review are complete. Digital assets involve risk; no return or price increase is promised.</span></div>
+<div class="hero-art"><img src="./file_00000000a67c81f49ade29f87597103f.png" alt="MIYA project emblem"></div>
 </div></section>
-<section class="content" id="faq"><div class="wrap">
-<div class="section-label"><span data-en="CLEAR ANSWERS" data-tr="AÇIK CEVAPLAR">CLEAR ANSWERS</span></div>
-<h2 class="section-title"><span data-en="Frequently asked questions." data-tr="Sıkça sorulan sorular.">Frequently asked questions.</span></h2>
-<div class="faq-list">
-<details><summary><span data-en="Is MIYA token live?" data-tr="MIYA token yayında mı?">Is MIYA token live?</span></summary><p><span data-en="No. MIYA has not been deployed yet. There is no live contract address and no active sale or swap." data-tr="Hayır. MIYA henüz dağıtılmadı. Aktif sözleşme adresi, satış veya takas işlemi bulunmuyor.">No. MIYA has not been deployed yet. There is no live contract address and no active sale or swap.</span></p></details>
-<details><summary><span data-en="Which network is planned?" data-tr="Hangi ağ planlanıyor?">Which network is planned?</span></summary><p><span data-en="MIYA is planned for BNB Smart Chain as a BEP-20 token." data-tr="MIYA, BEP-20 tokeni olarak BNB Smart Chain üzerinde planlanıyor.">MIYA is planned for BNB Smart Chain as a BEP-20 token.</span></p></details>
-<details><summary><span data-en="What is the planned total supply?" data-tr="Planlanan toplam arz ne kadar?">What is the planned total supply?</span></summary><p><span data-en="The planned fixed supply is 100,000,000,000 MIYA. No additional minting is intended." data-tr="Planlanan sabit arz 100.000.000.000 MIYA'dır. Sonradan yeni token basılması planlanmamaktadır.">The planned fixed supply is 100,000,000,000 MIYA. No additional minting is intended.</span></p></details>
-<details><summary><span data-en="Can I buy MIYA now?" data-tr="Şu anda MIYA satın alabilir miyim?">Can I buy MIYA now?</span></summary><p><span data-en="No. No presale, public sale or swap trading is currently open. Follow official MIYA updates for confirmed announcements." data-tr="Hayır. Şu anda ön satış, halka açık satış veya takas işlemi açık değildir. Kesin duyurular için MIYA'nın resmî güncellemelerini takip edin.">No. No presale, public sale or swap trading is currently open. Follow official MIYA updates for confirmed announcements.</span></p></details>
+<div class="metrics"><div class="wrap metric-grid">
+<div class="metric"><strong>MIYA</strong><span data-en="Token name & symbol" data-tr="Token adı ve sembolü">Token name & symbol</span></div>
+<div class="metric"><strong>BNB Smart Chain</strong><span data-en="Planned network" data-tr="Planlanan ağ">Planned network</span></div>
+<div class="metric"><strong>100 Billion</strong><span data-en="Planned fixed supply" data-tr="Planlanan sabit arz">Planned fixed supply</span></div>
+<div class="metric"><strong>In Development</strong><span data-en="Current project stage" data-tr="Mevcut proje aşaması">Current project stage</span></div>
+</div></div>
+<section class="section" id="story"><div class="wrap story-grid">
+<div><div class="kicker"><span data-en="THE STORY" data-tr="HİKÂYE">THE STORY</span></div><h2 class="section-title"><span data-en="Small friend.<br>Big-hearted community." data-tr="Küçük bir dost.<br>Büyük yürekli bir topluluk.">Small friend.<br>Big-hearted community.</span></h2><div class="quote"><span data-en="“A little friend, a big story.”" data-tr="“Küçük bir dost, büyük bir hikâye.”">“A little friend, a big story.”</span><small>THE MIYA SPIRIT</small></div></div>
+<div class="story-text"><h3><span data-en="More than a name. A shared story." data-tr="Bir isimden fazlası. Ortak bir hikâye.">More than a name. A shared story.</span></h3><p><span data-en="MIYA takes inspiration from the warmth, loyalty and happiness that our little companions bring into everyday life. That simple feeling is at the heart of the project." data-tr="MIYA, küçük dostlarımızın hayatımıza kattığı sıcaklıktan, sadakatten ve mutluluktan ilham alıyor. Bu samimi duygu projenin merkezinde yer alıyor.">MIYA takes inspiration from the warmth, loyalty and happiness that our little companions bring into everyday life. That simple feeling is at the heart of the project.</span></p><p><span data-en="Our aim is to grow a positive, open community and develop the project step by step, with clear information, responsible decisions and honest communication." data-tr="Amacımız olumlu ve açık bir topluluk oluşturmak; projeyi net bilgiler, sorumlu kararlar ve dürüst iletişimle adım adım geliştirmek.">Our aim is to grow a positive, open community and develop the project step by step, with clear information, responsible decisions and honest communication.</span></p></div>
+</div></section>
+<section class="section dark-section" id="project"><div class="wrap">
+<div class="section-head"><div class="kicker"><span data-en="THE PROJECT" data-tr="PROJE">THE PROJECT</span></div><h2 class="section-title"><span data-en="Built with purpose.<br>Grown together." data-tr="Bir amaçla inşa ediliyor.<br>Birlikte büyüyor.">Built with purpose.<br>Grown together.</span></h2><p class="section-copy"><span data-en="MIYA is being developed in clear stages. The priority is to build a real community, prepare the foundations carefully and communicate every important milestone openly." data-tr="MIYA net aşamalarla geliştiriliyor. Önceliğimiz gerçek bir topluluk oluşturmak, temelleri dikkatle hazırlamak ve önemli gelişmeleri açıkça paylaşmak.">MIYA is being developed in clear stages. The priority is to build a real community, prepare the foundations carefully and communicate every important milestone openly.</span></p></div>
+<div class="grid3">
+<article class="tile"><span class="number">01 / COMMUNITY</span><h3><span data-en="People first" data-tr="Önce topluluk">People first</span></h3><p><span data-en="Create a welcoming place for people who connect with MIYA's story and want to take part in its growth." data-tr="MIYA'nın hikâyesiyle bağ kuran ve gelişimine katılmak isteyenler için sıcak bir ortam oluşturmak.">Create a welcoming place for people who connect with MIYA's story and want to take part in its growth.</span></p></article>
+<article class="tile"><span class="number">02 / FOUNDATIONS</span><h3><span data-en="Build responsibly" data-tr="Sorumlu şekilde geliştirmek">Build responsibly</span></h3><p><span data-en="Prepare the technical, operational and communication foundations before moving to public launch steps." data-tr="Halka açık lansman aşamalarına geçmeden önce teknik, operasyonel ve iletişim temellerini hazırlamak.">Prepare the technical, operational and communication foundations before moving to public launch steps.</span></p></article>
+<article class="tile"><span class="number">03 / TRANSPARENCY</span><h3><span data-en="Clear information" data-tr="Açık bilgi">Clear information</span></h3><p><span data-en="Share confirmed updates, explain what is planned and distinguish future ideas from features that are already available." data-tr="Doğrulanmış gelişmeleri paylaşmak, planları açıklamak ve gelecek fikirlerini mevcut özelliklerden ayırmak.">Share confirmed updates, explain what is planned and distinguish future ideas from features that are already available.</span></p></article>
+</div>
+</div></section>
+<section class="section" id="vision"><div class="wrap">
+<div class="vision-intro"><div><div class="kicker"><span data-en="THE LONG-TERM VISION" data-tr="UZUN VADELİ VİZYON">THE LONG-TERM VISION</span></div><h2 class="section-title"><span data-en="A story with room to grow." data-tr="Büyümeye açık bir hikâye.">A story with room to grow.</span></h2><p class="section-copy"><span data-en="MIYA's future ideas go beyond a token. They are long-term concepts to explore as the community and resources grow — not products or services that are already available." data-tr="MIYA'nın gelecek fikirleri bir tokenın ötesine uzanıyor. Bunlar topluluk ve kaynaklar geliştikçe değerlendirilecek uzun vadeli fikirlerdir; şu anda kullanıma sunulmuş ürün veya hizmetler değildir.">MIYA's future ideas go beyond a token. They are long-term concepts to explore as the community and resources grow — not products or services that are already available.</span></p></div>
+<div class="vision-note"><strong><span data-en="Ideas, not promises." data-tr="Fikirler, taahhüt değil.">Ideas, not promises.</span></strong><br><span data-en="Every future step depends on feasibility, development, available resources and community feedback." data-tr="Gelecekteki her adım uygulanabilirliğe, geliştirmeye, mevcut kaynaklara ve topluluk geri bildirimlerine bağlıdır.">Every future step depends on feasibility, development, available resources and community feedback.</span></div></div>
+<div class="grid2" style="margin-top:34px">
+<article class="tile"><span class="number">01 / MOBILE GAME</span><h3><span data-en="A world around MIYA" data-tr="MIYA etrafında bir dünya">A world around MIYA</span></h3><p><span data-en="Explore the possibility of a friendly mobile game built around MIYA's character and story." data-tr="MIYA'nın karakteri ve hikâyesi etrafında samimi bir mobil oyun geliştirme olasılığını araştırmak.">Explore the possibility of a friendly mobile game built around MIYA's character and story.</span></p></article>
+<article class="tile"><span class="number">02 / DIGITAL COLLECTIBLES</span><h3><span data-en="Collectible experiences" data-tr="Koleksiyon deneyimleri">Collectible experiences</span></h3><p><span data-en="Explore digital collectibles and creative community experiences as possible future additions." data-tr="Dijital koleksiyonları ve yaratıcı topluluk deneyimlerini olası gelecek çalışmaları olarak değerlendirmek.">Explore digital collectibles and creative community experiences as possible future additions.</span></p></article>
+<article class="tile"><span class="number">03 / COMMUNITY</span><h3><span data-en="More ways to participate" data-tr="Katılım için yeni yollar">More ways to participate</span></h3><p><span data-en="Develop thoughtful campaigns, community activities and opportunities for genuine participation." data-tr="Özenli kampanyalar, topluluk etkinlikleri ve gerçek katılım fırsatları geliştirmek.">Develop thoughtful campaigns, community activities and opportunities for genuine participation.</span></p></article>
+<article class="tile"><span class="number">04 / ECOSYSTEM</span><h3><span data-en="A broader future" data-tr="Daha geniş bir gelecek">A broader future</span></h3><p><span data-en="Consider merchandise and, much further ahead, the technical feasibility of a broader independent network." data-tr="Fiziksel ürünleri ve çok daha ileride daha geniş, bağımsız bir ağın teknik uygulanabilirliğini değerlendirmek.">Consider merchandise and, much further ahead, the technical feasibility of a broader independent network.</span></p></article>
+</div>
+<div class="notice"><strong><span data-en="Please note:" data-tr="Lütfen dikkat:">Please note:</span></strong> <span data-en="No game, NFT collection, merchandise line or independent blockchain is currently launched or guaranteed." data-tr="Şu anda yayında olan veya garanti edilen bir oyun, NFT koleksiyonu, fiziksel ürün serisi ya da bağımsız blockchain bulunmamaktadır.">No game, NFT collection, merchandise line or independent blockchain is currently launched or guaranteed.</span></div>
+</div></section>
+<section class="section dark-section" id="roadmap"><div class="wrap">
+<div class="section-head"><div class="kicker"><span data-en="THE ROAD AHEAD" data-tr="ÖNÜMÜZDEKİ YOL">THE ROAD AHEAD</span></div><h2 class="section-title"><span data-en="One step at a time." data-tr="Her seferinde bir adım.">One step at a time.</span></h2><p class="section-copy"><span data-en="A high-level view of the intended journey. Timing and details may change as development progresses. No stage should be considered complete until officially confirmed." data-tr="Planlanan yolculuğun genel görünümü. Geliştirme ilerledikçe zamanlama ve ayrıntılar değişebilir. Resmî olarak doğrulanmadan hiçbir aşama tamamlanmış sayılmamalıdır.">A high-level view of the intended journey. Timing and details may change as development progresses. No stage should be considered complete until officially confirmed.</span></p></div>
+<div class="roadmap">
+<article class="phase"><small>PHASE 01</small><h3><span data-en="Community & identity" data-tr="Topluluk ve kimlik">Community & identity</span></h3><p><span data-en="Establish MIYA's identity, official channels and community foundations." data-tr="MIYA'nın kimliğini, resmî kanallarını ve topluluk temellerini oluşturmak.">Establish MIYA's identity, official channels and community foundations.</span></p><span class="state"><span data-en="Ongoing" data-tr="Devam ediyor">Ongoing</span></span></article>
+<article class="phase"><small>PHASE 02</small><h3><span data-en="Technical preparation" data-tr="Teknik hazırlık">Technical preparation</span></h3><p><span data-en="Complete the planned token setup, documentation and internal checks." data-tr="Planlanan token kurulumunu, dokümantasyonu ve iç kontrolleri tamamlamak.">Complete the planned token setup, documentation and internal checks.</span></p><span class="state"><span data-en="In preparation" data-tr="Hazırlık aşamasında">In preparation</span></span></article>
+<article class="phase"><small>PHASE 03</small><h3><span data-en="Launch readiness" data-tr="Lansman hazırlığı">Launch readiness</span></h3><p><span data-en="Review launch requirements and publish confirmed information before any sale." data-tr="Herhangi bir satıştan önce lansman gerekliliklerini incelemek ve doğrulanmış bilgileri yayımlamak.">Review launch requirements and publish confirmed information before any sale.</span></p><span class="state"><span data-en="Planned" data-tr="Planlandı">Planned</span></span></article>
+<article class="phase"><small>PHASE 04</small><h3><span data-en="Future expansion" data-tr="Gelecekte genişleme">Future expansion</span></h3><p><span data-en="Explore community campaigns, game concepts and digital experiences as resources allow." data-tr="Kaynaklar elverdiğinde topluluk kampanyalarını, oyun fikirlerini ve dijital deneyimleri değerlendirmek.">Explore community campaigns, game concepts and digital experiences as resources allow.</span></p><span class="state"><span data-en="Long-term vision" data-tr="Uzun vadeli hedef">Long-term vision</span></span></article>
+</div>
+</div></section>
+<section class="section" id="token"><div class="wrap token-wrap">
+<div><div class="kicker"><span data-en="TOKEN OVERVIEW" data-tr="TOKEN BİLGİLERİ">TOKEN OVERVIEW</span></div><h2 class="section-title">MIYA token</h2><div class="status"><span data-en="IN DEVELOPMENT · NOT YET DEPLOYED" data-tr="GELİŞTİRME AŞAMASINDA · HENÜZ DAĞITILMADI">IN DEVELOPMENT · NOT YET DEPLOYED</span></div>
+<div class="token-cards">
+<div class="token-card"><small>NETWORK</small><strong>BNB Smart Chain</strong><span>BEP-20 · <span data-en="Planned" data-tr="Planlanan">Planned</span></span></div>
+<div class="token-card"><small>TOTAL SUPPLY</small><strong>100 Billion</strong><span>100,000,000,000 MIYA</span></div>
+<div class="token-card"><small>DECIMALS</small><strong>8</strong><span><span data-en="Planned setting" data-tr="Planlanan ayar">Planned setting</span></span></div>
+<div class="token-card"><small>CONTRACT</small><strong><span data-en="Not deployed" data-tr="Henüz dağıtılmadı">Not deployed</span></strong><span><span data-en="No live address" data-tr="Aktif adres yok">No live address</span></span></div>
+</div>
+</div>
+<div class="alloc-panel"><h3><span data-en="Planned token allocation" data-tr="Planlanan token dağılımı">Planned token allocation</span></h3><p><span data-en="Proposed structure for the fixed 100 billion supply." data-tr="Sabit 100 milyar arz için planlanan yapı.">Proposed structure for the fixed 100 billion supply.</span></p>
+<div class="alloc-row"><span><span data-en="Founder" data-tr="Kurucu">Founder</span></span><div class="bar"><i style="width:25%"></i></div><b>25B · 25%</b></div>
+<div class="alloc-row"><span><span data-en="Rewards & campaigns" data-tr="Ödül ve kampanyalar">Rewards & campaigns</span></span><div class="bar"><i style="width:10%"></i></div><b>10B · 10%</b></div>
+<div class="alloc-row"><span><span data-en="Early sale" data-tr="Erken satış">Early sale</span></span><div class="bar"><i style="width:15%"></i></div><b>15B · 15%</b></div>
+<div class="alloc-row"><span><span data-en="Public allocation" data-tr="Halka açık tahsis">Public allocation</span></span><div class="bar"><i style="width:50%"></i></div><b>50B · 50%</b></div>
+<div class="notice"><strong><span data-en="Important:" data-tr="Önemli:">Important:</span></strong> <span data-en="This is a planned allocation, not an on-chain distribution. The contract has not been deployed; no presale, public sale or swap trading is open. No price or return is promised. Digital assets involve risk." data-tr="Bu planlanan dağılımdır; zincir üzerinde yapılmış bir dağıtım değildir. Kontrat henüz dağıtılmadı; ön satış, halka açık satış veya takas işlemi açık değildir. Fiyat veya getiri garantisi verilmez. Dijital varlıklar risk içerir.">This is a planned allocation, not an on-chain distribution. The contract has not been deployed; no presale, public sale or swap trading is open. No price or return is promised. Digital assets involve risk.</span></div>
+</div>
+</div></section>
+<section class="section dark-section" id="faq"><div class="wrap">
+<div class="section-head center"><div class="kicker"><span data-en="CLEAR ANSWERS" data-tr="AÇIK CEVAPLAR">CLEAR ANSWERS</span></div><h2 class="section-title"><span data-en="Frequently asked questions." data-tr="Sıkça sorulan sorular.">Frequently asked questions.</span></h2><p class="section-copy"><span data-en="A few important things to know about MIYA today." data-tr="MIYA hakkında şu anda bilinmesi gereken bazı önemli noktalar.">A few important things to know about MIYA today.</span></p></div>
+<div class="faq">
+<details><summary><span data-en="Is MIYA token live?" data-tr="MIYA token yayında mı?">Is MIYA token live?</span></summary><p><span data-en="No. MIYA has not been deployed yet. There is no live contract address and no active sale or swap trading." data-tr="Hayır. MIYA henüz dağıtılmadı. Aktif kontrat adresi, satış veya takas işlemi bulunmuyor.">No. MIYA has not been deployed yet. There is no live contract address and no active sale or swap trading.</span></p></details>
+<details><summary><span data-en="Which network is planned?" data-tr="Hangi ağ planlanıyor?">Which network is planned?</span></summary><p><span data-en="MIYA is planned as a BEP-20 token on BNB Smart Chain." data-tr="MIYA, BNB Smart Chain üzerinde BEP-20 tokeni olarak planlanıyor.">MIYA is planned as a BEP-20 token on BNB Smart Chain.</span></p></details>
+<details><summary><span data-en="What is the planned supply?" data-tr="Planlanan arz ne kadar?">What is the planned supply?</span></summary><p><span data-en="The planned fixed supply is 100,000,000,000 MIYA, with 8 decimals. No additional minting is intended." data-tr="Planlanan sabit arz 100.000.000.000 MIYA ve 8 ondalık basamaktır. Sonradan yeni token basılması planlanmamaktadır.">The planned fixed supply is 100,000,000,000 MIYA, with 8 decimals. No additional minting is intended.</span></p></details>
+<details><summary><span data-en="Can I buy MIYA now?" data-tr="Şu anda MIYA satın alabilir miyim?">Can I buy MIYA now?</span></summary><p><span data-en="No. No presale, public sale or swap trading is currently open. Follow official MIYA channels for confirmed announcements." data-tr="Hayır. Şu anda ön satış, halka açık satış veya takas işlemi açık değildir. Kesin duyurular için MIYA'nın resmî kanallarını takip edin.">No. No presale, public sale or swap trading is currently open. Follow official MIYA channels for confirmed announcements.</span></p></details>
+<details><summary><span data-en="Are the game and collectibles available?" data-tr="Oyun ve koleksiyonlar kullanıma açık mı?">Are the game and collectibles available?</span></summary><p><span data-en="No. They are long-term ideas only and are not currently launched or guaranteed." data-tr="Hayır. Bunlar yalnızca uzun vadeli fikirlerdir; şu anda yayında değildir ve garanti edilmemektedir.">No. They are long-term ideas only and are not currently launched or guaranteed.</span></p></details>
 </div></div></section>
+<section class="section community" id="community"><div class="wrap">
+<div class="kicker"><span data-en="OFFICIAL CHANNELS" data-tr="RESMÎ KANALLAR">OFFICIAL CHANNELS</span></div><h2 class="section-title"><span data-en="Stay close to the MIYA story." data-tr="MIYA hikâyesine yakın kalın.">Stay close to the MIYA story.</span></h2><p class="section-copy"><span data-en="Follow the official channels for project news, community updates and confirmed announcements. Always verify links before interacting." data-tr="Proje haberleri, topluluk güncellemeleri ve doğrulanmış duyurular için resmî kanalları takip edin. İşlem yapmadan önce bağlantıları mutlaka doğrulayın.">Follow the official channels for project news, community updates and confirmed announcements. Always verify links before interacting.</span></p>
+<div class="socials">
+<a class="social" href="https://x.com/MIYAOfficialll" target="_blank" rel="noopener noreferrer"><span class="symbol">𝕏</span><small>FOLLOW</small><strong>X / Twitter</strong><span>@MIYAOfficialll</span></a>
+<a class="social" href="https://t.me/MIYACommunity" target="_blank" rel="noopener noreferrer"><span class="symbol">✈</span><small>JOIN COMMUNITY</small><strong>Telegram</strong><span>@MIYACommunity</span></a>
+<a class="social" href="https://youtube.com/@MIYAOfficialll" target="_blank" rel="noopener noreferrer"><span class="symbol">▶</span><small>WATCH</small><strong>YouTube</strong><span>@MIYAOfficialll</span></a>
+<a class="social" href="mailto:miya.contactt@gmail.com"><span class="symbol">✉</span><small>GET IN TOUCH</small><strong>Email</strong><span>miya.contactt@gmail.com</span></a>
+</div><p class="community-note">🐾 <span data-en="A little friend. A big story. Together, further." data-tr="Küçük bir dost. Büyük bir hikâye. Birlikte daha ileri.">A little friend. A big story. Together, further.</span></p>
+</div></section>
 </main>
-<section class="content community" id="community"><div class="wrap"><div class="section-label"><span data-en="OFFICIAL CHANNELS" data-tr="RESMÎ KANALLAR">OFFICIAL CHANNELS</span></div><h2 class="section-title"><span data-en="Stay connected with MIYA." data-tr="MIYA ile bağlantıda kalın.">Stay connected with MIYA.</span></h2><p class="section-copy"><span data-en="Follow official channels for project news, community updates and announcements. Always verify links before interacting." data-tr="Proje haberleri, topluluk güncellemeleri ve duyurular için resmî kanallarımızı takip edin. İşlem yapmadan önce bağlantıları mutlaka doğrulayın.">Follow official channels for project news, community updates and announcements. Always verify links before interacting.</span></p><div class="social-grid"><a class="social-card" href="https://x.com/MIYAOfficialll" target="_blank" rel="noopener noreferrer" aria-label="MIYA on X"><span class="social-icon">𝕏</span><small>FOLLOW</small><strong>X / Twitter</strong><span>@MIYAOfficialll</span></a><a class="social-card" href="https://t.me/MIYACommunity" target="_blank" rel="noopener noreferrer" aria-label="MIYA Telegram Community"><span class="social-icon">✈</span><small>JOIN COMMUNITY</small><strong>Telegram</strong><span>@MIYACommunity</span></a><a class="social-card" href="https://youtube.com/@MIYAOfficialll" target="_blank" rel="noopener noreferrer" aria-label="MIYA on YouTube"><span class="social-icon">▶</span><small>WATCH</small><strong>YouTube</strong><span>@MIYAOfficialll</span></a><a class="social-card" href="mailto:miya.contactt@gmail.com" aria-label="Email MIYA"><span class="social-icon">✉</span><small>GET IN TOUCH</small><strong>Email</strong><span>miya.contactt@gmail.com</span></a></div><p class="community-note">🐾 <span data-en="A little friend, a big story. Together, further." data-tr="Küçük bir dost, büyük bir hikâye. Birlikte daha ileri.">A little friend, a big story. Together, further.</span></p></div></section><footer><div class="wrap foot"><strong>MIYA</strong><div class="foot-links"><a href="https://x.com/MIYAOfficialll" target="_blank" rel="noopener noreferrer">X</a><a href="https://t.me/MIYACommunity" target="_blank" rel="noopener noreferrer">Telegram Community</a><a href="roadmap.html">Roadmap</a><a href="early-access.html">Early Access</a><a href="https://youtube.com/@MIYAOfficialll" target="_blank" rel="noopener noreferrer">YouTube</a><a href="mailto:miya.contactt@gmail.com">Email</a></div><span>© 2026 MIYA. A little friend. A big story.</span></div></footer>
-<script>(function(){const b=document.getElementById('langToggle');let l='en';function set(n){l=n;document.documentElement.lang=l;document.querySelectorAll('[data-en][data-tr]').forEach(e=>e.innerHTML=e.getAttribute('data-'+l));b.textContent=l==='en'?'TR':'EN';document.title=l==='en'?'MIYA — A Little Friend. A Big Story.':'MIYA — Küçük Bir Dost, Büyük Bir Hikâye'}b.addEventListener('click',()=>set(l==='en'?'tr':'en'));set('en')})();</script>
-</body></html>
+<footer><div class="wrap foot"><strong>MIYA</strong><div class="foot-links"><a href="https://x.com/MIYAOfficialll" target="_blank" rel="noopener noreferrer">X</a><a href="https://t.me/MIYACommunity" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://youtube.com/@MIYAOfficialll" target="_blank" rel="noopener noreferrer">YouTube</a><a href="mailto:miya.contactt@gmail.com">Email</a></div><span>© 2026 MIYA. <span data-en="A little friend. A big story." data-tr="Küçük bir dost. Büyük bir hikâye.">A little friend. A big story.</span></span></div></footer>
+<script>
+(()=>{const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks'),lang=document.getElementById('langBtn');let current='en';
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+function setLanguage(next){current=next;document.documentElement.lang=next;document.querySelectorAll('[data-en][data-tr]').forEach(el=>{el.innerHTML=el.getAttribute('data-'+next)});lang.textContent=next==='en'?'TR':'EN';document.title=next==='en'?'MIYA — A Little Friend. A Big Story.':'MIYA — Küçük Bir Dost, Büyük Bir Hikâye.'}
+lang.addEventListener('click',()=>setLanguage(current==='en'?'tr':'en'));setLanguage('en');
+})();
+</script>
+</body>
+</html>
