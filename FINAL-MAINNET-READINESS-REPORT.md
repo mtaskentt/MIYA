@@ -6,7 +6,7 @@
 **Reviewed code commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
 **Code CI:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206) — passed  
 **Additional CI run:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed on the earlier documentation revision; later changes were documentation-only.  
-**Status:** WalletConnect procedure documented; live wallet pairing and final internal review remain outstanding. Deployment remains NO-GO.
+**Status:** Joint internal source/configuration review documented. Trust Wallet paired with Remix and founder address matched, but the session reported Ethereum Mainnet (chain ID 1), not BNB Smart Chain (chain ID 56). Deployment remains NO-GO.
 
 > This report supersedes earlier status statements that said the final two-wallet deployer guard was still waiting for CI. It is a preparation report, not an independent audit, legal opinion, sale offer, or authorization to deploy.
 
@@ -53,7 +53,7 @@ The deployment script contains the following fail-closed checks:
 6. Checks that the deployer has BNB for gas and estimates deployment cost.
 7. After deployment, checks total supply and both initial allocation balances.
 
-The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been cryptographically verified. The current script loads `BSC_MAINNET_PRIVATE_KEY` from a local environment variable; it is not a Trust Wallet mobile/WalletConnect signing flow. The founder must never export or share a Trust Wallet private key to make this script work. A safe wallet-native signing/deployment method must be designed and reviewed before deployment.
+The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been cryptographically verified. The current script loads `BSC_MAINNET_PRIVATE_KEY` from a local environment variable; it is not a Trust Wallet mobile/WalletConnect signing flow. The founder must never export or share a Trust Wallet private key to make this script work. A separate Remix WalletConnect procedure is documented; its actual phone test connected the founder address, but the session still reported chain ID 1. The BNB chain ID 56 must be verified after disconnecting, switching the wallet network, and reconnecting.
 
 **Never share a seed phrase, private key, password, or one-time code.** A private key, if ever used, must remain only in the founder's own local signing environment and must never be committed to GitHub or pasted into chat.
 
@@ -90,18 +90,16 @@ Before any sale or public distribution, the project needs a separate design and 
 
 ## 7. Review scope and limitations
 
-The founder and ChatGPT are conducting an internal technical review. This is not an independent third-party audit and must not be represented as one. CI success is evidence that the configured checks passed; it is not a security certification.
-
-The reviewed contract is small and has no owner/admin role visible in the supplied source excerpt, but a complete final source/configuration review and documented findings disposition remain necessary before a deployment recommendation. Any future production build should preserve pinned dependencies and be reproducible. The deployed source and bytecode would need explorer verification if deployment is separately approved.
+The founder and ChatGPT completed and documented a source/configuration/test/deployment-script review in [JOINT-INTERNAL-REVIEW.md](JOINT-INTERNAL-REVIEW.md). This is not an independent third-party audit and must not be represented as one. No obvious custom privileged-control path was found in the inspected token source. CI success is evidence that configured checks passed; it is not a security certification. The exact Remix compiler output/bytecode still needs comparison with the reviewed source/build before deployment. Any future production build should preserve pinned dependencies and be reproducible. Deployed source and bytecode would need explorer verification if deployment is separately approved.
 
 ## 8. Outstanding gates — deployment remains NO-GO
 
-- [ ] Complete and document the joint internal review of all contract, configuration, deployment, and test files; record findings and resolutions.
+- [x] Complete and document the joint internal review of contract, configuration, deployment and test files in JOINT-INTERNAL-REVIEW.md; this is not an independent third-party audit.
 - [x] Record the two public wallet addresses and the founder's confirmation of control; independently verify each address on the signing device immediately before deployment.
 - [ ] Complete the key custody/recovery plan without exporting or sharing wallet secrets.
 - [x] Document the wallet-native Remix WalletConnect signing procedure; do not use the Hardhat private-key environment-variable script with Trust Wallet.
-- [ ] Test a connection-only WalletConnect pairing with the founder's actual phone, without signing or broadcasting a transaction; if a QR code requires a second screen, stop and arrange a safe second display.
-- [ ] Perform a final local, read-only Mainnet preflight immediately before any separately approved deployment.
+- [x] Complete a connection-only WalletConnect pairing with the founder's actual phone; founder address matched. [ ] Reconnect after switching Trust Wallet to BNB Smart Chain and verify Remix reports chain ID 56 (the tested session reported chain ID 1). No transaction was signed or broadcast.
+- [ ] Verify Remix compilation settings and bytecode/source correspondence; perform a final read-only Mainnet preflight and exact deployment gas estimate immediately before any separately approved deployment.
 - [ ] Founder reviews this report, source commit, wallet addresses, constructor parameters, and estimated transaction cost.
 - [ ] Receive a separate, explicit written approval for Mainnet deployment.
 
