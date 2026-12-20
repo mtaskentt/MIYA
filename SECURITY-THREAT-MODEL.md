@@ -1,6 +1,6 @@
 # MIYA — Smart Contract Threat Model & Test Plan
 
-**Status:** Draft source exists; security planning and review still pending  
+**Status:** Draft source exists; joint internal source/configuration review documented 20 December 2026; residual security review and deployment gates remain  
 **Network target:** BNB Smart Chain  
 **Token standard target:** BEP-20  
 **Scope:** Planned MIYA token contract and the operational process around it  
@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- The founder and ChatGPT are conducting a joint internal review. The expanded local test suite (16 tests), clean locked install and compilation passed in GitHub Actions pull-request run 50553121206 on the Mainnet-only preparation branch. This internal process is not an independent third-party audit.
+- The founder and ChatGPT completed and documented a joint internal source/configuration/test review in JOINT-INTERNAL-REVIEW.md. The expanded local test suite (16 tests), clean locked install and compilation passed in GitHub Actions pull-request runs 50553121206 and 50558307673 on the Mainnet-only preparation branch. This internal process is not an independent third-party audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -130,7 +130,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions run 50553121206 successfully used `npm ci`, compiled the contract and passed the local automated test step (16 tests in the repository suite). This is not an independent audit. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions runs 50553121206 and 50558307673 successfully used `npm ci`, compiled the contract and passed the local automated test step (16 tests in the repository suite). This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
