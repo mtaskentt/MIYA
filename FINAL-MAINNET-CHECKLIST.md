@@ -19,6 +19,7 @@ This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f1955
 - [x] Deployment signer must equal either the founder or project allocation wallet.
 - [x] Deployment script includes gas estimation and post-deployment supply/allocation checks.
 - [x] GitHub Actions run 50553121206 passed dependency installation, script/chain checks, approval-gate refusal test, read-only Mainnet RPC, compilation and local test step.
+- [x] Latest revalidation run 50558307673 also passed locked install, Mainnet script checks, fail-closed approval check, live read-only Mainnet RPC, compilation and all 16 local tests.
 - [x] Documentation-only CI run 50554214599 passed after the report/checklist updates.
 - [x] Testnet deployment intentionally skipped by founder decision; this removes an end-to-end rehearsal and increases residual risk.
 - [x] Complete and document the joint internal source/configuration/deployment/test review in JOINT-INTERNAL-REVIEW.md. This is not an independent third-party audit.
