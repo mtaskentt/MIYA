@@ -11,7 +11,7 @@ The current Hardhat deployment script (scripts/deploy-mainnet.js) reads BSC_MAIN
 
 The proposed mobile-wallet route is the official Remix IDE's **WalletConnect** environment. Remix documents support for mobile wallets including Trust Wallet; Trust Wallet documents WalletConnect v2 support. The private key remains inside Trust Wallet and each transaction requires approval in the wallet.
 
-This is a documented route, not a completed connection test, security certification, or authorization to deploy.
+This is a documented route, not a security certification or authorization to deploy. A phone connection-only test has since succeeded and the founder address matched; however, the session reported Ethereum Mainnet (chain ID 1), not BNB Smart Chain (chain ID 56).
 
 ## 2. Fixed contract inputs to verify
 
@@ -51,6 +51,18 @@ Compiling in Remix is an off-chain preparation step and does not spend BNB.
 3. Confirm the session request is for the genuine Remix site. In Trust Wallet, confirm the selected account is one of the two approved addresses and the selected network is BNB Smart Chain Mainnet (chain ID 56).
 4. A connection request is not a deployment. Do not approve any transaction request during this preparation stage.
 5. If Remix only displays a QR code and the same phone cannot scan it, stop. Use a second trusted screen/device to display the QR code, or resolve a supported mobile deep-link route first. Do not install remote-access apps or give anyone control of the phone.
+
+### Network mismatch recovery
+
+If Remix displays `Main (1)`, `ETH`, or any chain ID other than 56:
+
+1. Do not compile-and-deploy or press Deploy.
+2. Disconnect the current WalletConnect session from Remix and/or Trust Wallet.
+3. In Trust Wallet, select **BNB Smart Chain Mainnet** (not Ethereum and not BNB Beacon Chain).
+4. Reconnect Remix through WalletConnect after the network has been changed.
+5. Confirm Remix now reports BNB Smart Chain / BNB and chain ID 56. If it still reports chain ID 1 or ETH, stop; do not try to force a transaction.
+
+Remix's published guidance for a network change is to disconnect WalletConnect, switch the network in the mobile wallet, then reconnect. See [Remix mobile wallet documentation](https://github.com/remix-project-org/remix-ide/blob/master/docs/run.md) and [Remix WalletConnect network-switch note](https://medium.com/remix-ide/remix-ide-now-has-a-walletconnect-plugin-cd6c5f9d70f5).
 
 After a connection-only check, disconnect the WalletConnect session if deployment is not being performed.
 
