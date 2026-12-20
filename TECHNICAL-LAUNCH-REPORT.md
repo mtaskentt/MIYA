@@ -8,13 +8,13 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The GitHub Actions run for the reviewed two-wallet deployer guard commit, 50553121206, completed successfully. Its job passed locked dependency installation, Mainnet script and chain-ID checks, the fail-closed approval-gate check, live read-only Mainnet RPC checks, Solidity compilation and the local test step (the repository suite contains sixteen tests). A later documentation-only workflow run, 50554214599, also passed. The founder has chosen to skip Testnet deployment and validation; the preparation path is Mainnet-focused, with additional local/CI checks and live read-only Mainnet preflight. No Testnet transaction will be made. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists. The founder supplied and verbally confirmed control of the two public BNB wallet addresses recorded in Section 3; this confirmation is not cryptographic proof of key control. A separate TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md now documents the official Remix WalletConnect route. Actual phone pairing and final source/bytecode comparison remain untested.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The GitHub Actions run for the reviewed two-wallet deployer guard commit, 50553121206, completed successfully. Its job passed locked dependency installation, Mainnet script and chain-ID checks, the fail-closed approval-gate check, live read-only Mainnet RPC checks, Solidity compilation and the local test step (the repository suite contains sixteen tests). A later documentation-only workflow run, 50554214599, also passed. The latest revalidation run 50558307673 passed the same locked-install, Mainnet script/chain, approval-gate, read-only RPC, compile and 16-test checks. The founder has chosen to skip Testnet deployment and validation; the preparation path is Mainnet-focused, with additional local/CI checks and live read-only Mainnet preflight. No Testnet transaction will be made. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists. The founder supplied and verbally confirmed control of the two public BNB wallet addresses recorded in Section 3; this confirmation is not cryptographic proof of key control. A separate TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md documents the official Remix WalletConnect route. A connection-only phone test has now succeeded and the Remix account matched the founder address; however, Remix reported Main (1)/ETH (chain ID 1), not BNB Smart Chain Mainnet (chain ID 56). The BNB network has not yet been verified in the active session. The internal review is documented in JOINT-INTERNAL-REVIEW.md. Exact Remix source/bytecode comparison remains outstanding.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
 - no token has been distributed to wallets;
 - no presale or public sale is open;
-- no payment collection or wallet connection is active;
+- no payment collection or user-facing token-sale wallet connection is active (a connection-only Trust Wallet-to-Remix preparation test was performed);
 - no liquidity pool or swap trading is active;
 - no independent third-party audit has been completed or claimed; the planned review is internal and collaborative.
 
@@ -29,7 +29,7 @@ Website and documentation work can continue without any blockchain transaction. 
 | Network | BNB Smart Chain | Planned |
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
-| Additional minting | No post-deployment mint function in the current draft | ABI test passed; joint internal source review in progress |
+| Additional minting | No post-deployment mint function in the current draft | ABI test and documented joint internal source review completed; not independently audited |
 | Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
 | Contract address | None | Not deployed |
 
@@ -75,9 +75,9 @@ Before development is accepted, the proposed contract should be reviewed against
 
 ### Wallet-native signing preparation
 
-The Hardhat mainnet deploy script is not compatible with a Trust Wallet mobile approval flow because it expects a local private-key environment variable. The founder must never export or share a Trust Wallet private key or recovery phrase. The repository now contains a separate procedure using the official Remix IDE WalletConnect environment with Trust Wallet. This is a documented route only: no wallet session has been established, no transaction has been signed, and no deployment has occurred. If the mobile interface only presents a QR code that cannot be scanned on the same phone, a second trusted display is required; do not use remote-access tools or share device control.
+The Hardhat mainnet deploy script is not compatible with a Trust Wallet mobile approval flow because it expects a local private-key environment variable. The founder must never export or share a Trust Wallet private key or recovery phrase. The repository contains a separate procedure using the official Remix IDE WalletConnect environment with Trust Wallet. The founder's connection-only test established a WalletConnect session and the founder address matched; Remix nevertheless reported Ethereum Mainnet chain ID 1, not BNB chain ID 56. No transaction has been signed and no deployment has occurred. The procedure now explains disconnecting, switching the wallet network, and reconnecting to refresh the chain. If the mobile interface only presents a QR code that cannot be scanned on the same phone, a second trusted display is required; do not use remote-access tools or share device control.
 
-No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
+The joint internal source/configuration review is recorded in JOINT-INTERNAL-REVIEW.md. It is not an independent audit or security certification. The requirements above remain acceptance criteria for any final deployment decision, and the exact Remix compiler output/bytecode comparison remains outstanding.
 
 ### Dependency maintenance note
 
