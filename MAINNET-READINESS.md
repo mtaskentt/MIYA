@@ -1,9 +1,9 @@
 # MIYA — BNB Smart Chain Mainnet Readiness
 
-**Durum:** Yalnızca hazırlık. Mainnet dağıtımı yapılmadı; sözleşme adresi ve işlem hash'i yoktur.
+**Durum: Hazırlık dalı; Mainnet dağıtımı için NO-GO.** Mainnet veya Testnet dağıtımı yapılmadı; sözleşme adresi ve işlem hash'i yoktur.
 
-Bu dosya, önceki hazırlık notlarının yerine geçer. Güncel ve esas alınacak belgeler:
-
+Güncel belgeler:
+- [Ortak iç teknik inceleme](JOINT-INTERNAL-REVIEW.md)
 - [Final Mainnet hazırlık raporu](FINAL-MAINNET-READINESS-REPORT.md)
 - [Final Mainnet kontrol listesi](FINAL-MAINNET-CHECKLIST.md)
 - [Trust Wallet imzalama prosedürü](TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md)
@@ -11,7 +11,6 @@ Bu dosya, önceki hazırlık notlarının yerine geçer. Güncel ve esas alınac
 - [Güvenlik tehdit modeli ve test planı](SECURITY-THREAT-MODEL.md)
 
 ## Güncel token taslağı
-
 - Ağ: BNB Smart Chain Mainnet, chain ID 56
 - Standart: BEP-20 uyumlu ERC-20
 - Ad / sembol: MIYA / MIYA
@@ -24,28 +23,27 @@ Bu dosya, önceki hazırlık notlarının yerine geçer. Güncel ve esas alınac
 - Solidity: 0.8.24; optimizer açık, 200 runs
 - Hardhat: 2.22.5
 
-İki genel cüzdan adresi son raporda kayıtlıdır. Kullanıcının sahiplik beyanı, kriptografik sahiplik doğrulaması değildir; işlemden önce Trust Wallet cihazında adresler tekrar karşılaştırılmalıdır.
+75B proje tahsisinin planlanan iç dağılımı 10B ödül/promosyon/kampanya, 15B olası erken satış ve 50B olası halka açık tahsis şeklindedir. Bunlar aynı proje cüzdanındaki alt tahsislerdir.
 
-## CI ve inceleme durumu
+## CI ve iç inceleme
+GitHub Actions run 50553121206; kilitli bağımlılık kurulumu, Mainnet betik/ağ kontrolleri, onaysız dağıtımın reddedilmesi, salt-okunur Mainnet RPC, Solidity derlemesi ve 16 yerel testi başarıyla tamamladı. [Ortak iç teknik inceleme](JOINT-INTERNAL-REVIEW.md) kaynak kodunu, yapılandırmayı, testleri ve dağıtım betiğini ele alır. Bu, bağımsız üçüncü taraf denetimi veya güvenlik sertifikası değildir.
 
-GitHub Actions run 50553121206; kilitli bağımlılık kurulumu, Mainnet betik/ağ kontrolleri, onaysız dağıtımın reddedilmesi, salt-okunur Mainnet RPC, Solidity derlemesi ve 16 yerel testi başarıyla tamamladı. Bu sonuç gerçek cüzdan imzası, Testnet veya Mainnet dağıtım denemesi değildir.
+Kurucu Testnet dağıtımını atlamayı seçmiştir. Bu nedenle gerçek zincirde uçtan uca prova yapılmamıştır ve operasyonel risk artmıştır.
 
-Kurucu Testnet dağıtımını atlamayı seçmiştir. Bu nedenle gerçek zincirde uçtan uca prova yapılmamıştır ve operasyonel risk artmıştır. Kurucu ile ChatGPT'nin iç incelemesi bağımsız üçüncü taraf denetimi değildir.
+## Trust Wallet bağlantı testi — 20 Aralık 2026
+Trust Wallet, Remix'e WalletConnect üzerinden bağlandı ve Remix'te görünen kurucu hesap adresi, kurucu için verilen adresle eşleşti. Ancak Remix **Main (1)** ve **0.000 ETH** gösterdi; bu, o oturumda Ethereum Mainnet chain ID 1'in raporlandığını, BNB Smart Chain chain ID 56'nın doğrulanmadığını gösterir. Trust Wallet içinde BNB Chain seçilmiş olsa da mevcut WalletConnect oturumu BNB ağına geçtiğini göstermedi.
 
-## Trust Wallet imzalama
+Remix'in ağ değişikliği için önerilen sıra: WalletConnect oturumunu kes, Trust Wallet'ta BNB Smart Chain Mainnet'i seç, ardından yeniden bağlan. Remix'te doğrulanması gereken değer **chain ID 56 / BNB**, ETH veya Main (1) değil. Bu testte hiçbir işlem imzalanmadı veya yayınlanmadı.
 
-Mevcut Hardhat Mainnet dağıtım betiği yerel BSC_MAINNET_PRIVATE_KEY ortam değişkeni bekler; Trust Wallet mobil imzalama yöntemi değildir. Trust Wallet özel anahtarı veya kurtarma kelimeleri dışa aktarılmamalı ya da kimseyle paylaşılmamalıdır.
-
-Resmî Remix IDE ve WalletConnect üzerinden Trust Wallet ile imzalama prosedürü ayrıca belgelenmiştir. Cüzdan bağlantısı henüz gerçek telefonda denenmemiştir; bağlantı denemesi sırasında hiçbir işlem imzalanmamalı veya yayınlanmamalıdır.
+Mevcut Hardhat Mainnet dağıtım betiği yerel `BSC_MAINNET_PRIVATE_KEY` ortam değişkeni bekler; Trust Wallet mobil imzalama yöntemi değildir. Trust Wallet özel anahtarı veya kurtarma kelimeleri dışa aktarılmamalı ya da kimseyle paylaşılmamalıdır. Remix WalletConnect prosedürü belgelenmiştir, ancak BNB chain ID doğrulaması henüz başarılı değildir.
 
 ## Dağıtım ve satış sınırı
-
 Şu ana kadar:
 - Mainnet veya Testnet dağıtımı yapılmadı.
 - Token transferi/dağıtımı yapılmadı.
 - Presale, public sale veya ödeme toplama açılmadı.
 - Likidite havuzu veya swap işlemi oluşturulmadı.
 
-Mainnet dağıtımı için son iç inceleme, telefonda cüzdan eşleştirme testi, adres/derleme doğrulaması, canlı salt-okunur ön kontrol, gerçek gas tahmini ve ayrı açık yazılı kurucu onayı gerekir. Satış, token transferi, likidite ve swap işlemleri ayrıca ve birbirinden bağımsız onay gerektirir.
+Dağıtım kararı öncesinde BNB chain ID 56 bağlantısı, Remix derleme çıktısının incelenen kaynakla eşleşmesi, son salt-okunur Mainnet kontrolü, güncel gas tahmini ve ayrı açık yazılı kurucu onayı gerekir. Satış, token transferi, likidite ve swap işlemleri ayrıca ve birbirinden bağımsız onay gerektirir.
 
 **Mevcut karar: NO-GO — dağıtım yapılmayacak.**
