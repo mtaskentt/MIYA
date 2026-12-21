@@ -1,13 +1,13 @@
 # MIYA — Final Mainnet Preparation Status Report
 
-**Prepared:** 20 December 2026  
+**Updated:** 21 December 2026  
 **Repository:** https://github.com/mtaskentt/MIYA  
 **Branch:** `mainnet-only-prep/no-testnet`  
 **Reviewed code commit:** `8a89704ea389ee6e30b34bb22f19554149d75844`  
 **Code CI:** [GitHub Actions run 50553121206](https://github.com/mtaskentt/MIYA/actions/runs/50553121206) — passed  
 **Latest documentation/revalidation CI:** [GitHub Actions run 50558307673](https://github.com/mtaskentt/MIYA/actions/runs/50558307673) — passed locked install, Mainnet script checks, fail-closed approval check, live read-only Mainnet RPC, compilation and all 16 local tests  
 **Additional CI run:** [GitHub Actions run 50554214599](https://github.com/mtaskentt/MIYA/actions/runs/50554214599) — passed on the earlier documentation revision; later changes were documentation-only.  
-**Status:** Joint internal source/configuration review documented. Trust Wallet paired with Remix and founder address matched, but the session reported Ethereum Mainnet (chain ID 1), not BNB Smart Chain (chain ID 56). Deployment remains NO-GO.
+**Status:** MetaMask is now the founder's active wallet. The founder confirmed BNB Smart Chain Mainnet is selected in MetaMask and supplied the current founder and general project wallet addresses. MetaMask-to-Remix connection and exact Remix bytecode comparison have not yet been tested. Deployment remains NO-GO.
 
 > This report supersedes earlier status statements that said the final two-wallet deployer guard was still waiting for CI. It is a preparation report, not an independent audit, legal opinion, sale offer, or authorization to deploy.
 
@@ -54,7 +54,7 @@ The deployment script contains the following fail-closed checks:
 6. Checks that the deployer has BNB for gas and estimates deployment cost.
 7. After deployment, checks total supply and both initial allocation balances.
 
-The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been cryptographically verified. The current script loads `BSC_MAINNET_PRIVATE_KEY` from a local environment variable; it is not a Trust Wallet mobile/WalletConnect signing flow. The founder must never export or share a Trust Wallet private key to make this script work. A separate Remix WalletConnect procedure is documented; its actual phone test connected the founder address, but the session still reported chain ID 1. The BNB chain ID 56 must be verified after disconnecting, switching the wallet network, and reconnecting.
+The CI test confirms that the script refuses to run when the approval flag is absent. It does not prove that a real deployment will succeed or that wallet ownership has been cryptographically verified. The current Hardhat deployment script loads `BSC_MAINNET_PRIVATE_KEY` from a local environment variable; it is not a MetaMask mobile signing flow. Do not export or share a MetaMask private key or recovery phrase. A MetaMask-specific Remix connection procedure is being prepared; no MetaMask-to-Remix signing test has yet been completed.
 
 **Never share a seed phrase, private key, password, or one-time code.** A private key, if ever used, must remain only in the founder's own local signing environment and must never be committed to GitHub or pasted into chat.
 
@@ -66,17 +66,17 @@ Skipping Testnet removes a useful end-to-end deployment rehearsal. It increases 
 
 ## 5. Wallets and custody
 
-The founder supplied and verbally confirmed control of these public BNB Smart Chain addresses in the conversation on 20 December 2026:
+The founder supplied these current public BNB Smart Chain addresses and confirmed they are the active MetaMask accounts on 21 December 2026:
 
 | Allocation | Address | Initial MIYA allocation |
 |---|---|---:|
-| Founder | `0x06cad0baEb6F844c6f1faFAfa23e3dBa2Cf68045` | 25,000,000,000 |
-| General project | `0x6996cCDAa02e0C5f5Ff89022A5B76D9918f2ABf5` | 75,000,000,000 |
+| Founder | `0x73bd0b58020fa9ae0cd01057e7b8125621fe691d` | 25,000,000,000 |
+| General project | `0x0e3336559279168e6942bc44783cd137f64b5f9b` | 75,000,000,000 |
 
 The addresses are syntactically valid EVM-style addresses and are distinct. The founder's confirmation is recorded as a user statement; it is not cryptographic proof of key control. No signature challenge or on-chain transaction has been performed.
 
 Before any deployment decision:
-- re-check both addresses on the founder's Trust Wallet signing device immediately before deployment;
+- re-check both addresses inside MetaMask immediately before any separately approved deployment;
 - confirm the signer will be one of those two addresses;
 - document key custody and recovery without sharing secrets;
 - understand that the two-wallet, non-multisig arrangement concentrates control risk.
@@ -98,8 +98,8 @@ The founder and ChatGPT completed and documented a source/configuration/test/dep
 - [x] Complete and document the joint internal review of contract, configuration, deployment and test files in JOINT-INTERNAL-REVIEW.md; this is not an independent third-party audit.
 - [x] Record the two public wallet addresses and the founder's confirmation of control; independently verify each address on the signing device immediately before deployment.
 - [ ] Complete the key custody/recovery plan without exporting or sharing wallet secrets.
-- [x] Document the wallet-native Remix WalletConnect signing procedure; do not use the Hardhat private-key environment-variable script with Trust Wallet.
-- [x] Complete a connection-only WalletConnect pairing with the founder's actual phone; founder address matched. [ ] Reconnect after switching Trust Wallet to BNB Smart Chain and verify Remix reports chain ID 56 (the tested session reported chain ID 1). No transaction was signed or broadcast.
+- [x] Document the MetaMask-native Remix signing procedure; do not export or share MetaMask private keys or recovery phrases.
+- [x] MetaMask currently shows BNB Smart Chain Mainnet selected and the founder has confirmed both current account addresses. [ ] Complete a connection-only MetaMask-to-Remix check and confirm chain ID 56; no MetaMask signing session has yet been tested.
 - [ ] Verify Remix compilation settings and bytecode/source correspondence; perform a final read-only Mainnet preflight and exact deployment gas estimate immediately before any separately approved deployment.
 - [ ] Founder reviews this report, source commit, wallet addresses, constructor parameters, and estimated transaction cost.
 - [ ] Receive a separate, explicit written approval for Mainnet deployment.
