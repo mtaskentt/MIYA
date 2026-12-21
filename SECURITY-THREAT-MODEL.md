@@ -4,7 +4,7 @@
 **Network target:** BNB Smart Chain  
 **Token standard target:** BEP-20  
 **Scope:** Planned MIYA token contract and the operational process around it  
-**Not an audit:** No deployed contract or source code has been assessed by this document.
+**Review status:** Internal review document only. The founder and ChatGPT are reviewing source and tests together; this is not an independent third-party audit.
 
 ## 1. Purpose and current boundary
 
@@ -15,7 +15,7 @@ Current project status:
 - No verified contract address exists.
 - No token has been distributed.
 - No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed. The preliminary source draft compiled and the expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340. Independent audit remains pending.
+- The founder and ChatGPT are conducting a joint internal review. The expanded sixteen-test suite, clean locked install and compilation passed in GitHub Actions run 50549870247 on the PR review branch. This internal process is not an independent third-party audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -51,7 +51,7 @@ A website, social account, repository collaborator or community moderator must n
 **Required controls:**
 - No post-deployment mint function.
 - Initial supply created exactly once.
-- Independent source-code review and tests proving the absence of minting paths.
+- Joint internal source-code review and tests checking the absence of minting paths; this is not independent assurance.
 - Verify total supply and allocation immediately after deployment, if ever authorized.
 
 ### T2 — Hidden privileged transfer or balance manipulation
@@ -61,7 +61,7 @@ A website, social account, repository collaborator or community moderator must n
 - Avoid blacklist, confiscation, hidden tax and arbitrary balance modification functions.
 - Document every privileged function and state variable.
 - Test that ordinary holders can transfer tokens under expected standard behavior.
-- Independent reviewer checks bytecode against verified source.
+- The founder checks the verified source and build settings; post-deployment bytecode verification remains required if deployment is approved.
 
 ### T3 — Compromised founder or project wallet
 **Risk:** A lost, phished or stolen key exposes the relevant allocation.
@@ -109,8 +109,8 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
 **Current maintenance note (20 December 2026):**
-- The draft pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. However, OpenZeppelin's security center lists 5.6.1 as the latest release and states security updates are provided to the latest minor. Reassess and test an upgrade to a current maintained 5.x release before any testnet or mainnet decision; do not update versions without rerunning the full test suite and reviewing build changes.
-- The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan a reviewed migration to Hardhat 3 or confirm the supported Hardhat 2 path before production use.
+- The review branch pins OpenZeppelin Contracts 5.6.1 in package.json and package-lock.json. npm currently labels 5.6.1 as the latest audited `latest` release; 5.7.0 is tagged `dev` and is not the audited latest release. Keep 5.6.1 pinned for this candidate, recheck official advisories before production, and run the full regression suite for any dependency change.
+- The project currently pins Hardhat 2.22.5. Hardhat 2 support is scheduled to end no later than 1 June 2027. A Hardhat 3 migration is planned maintenance, not an untested last-minute release gate; migrate separately and require a full passing regression run before adopting it.
 
 **Required controls:**
 - Pin dependency versions and compiler version.
@@ -130,7 +130,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. An npm v3 `package-lock.json` has been generated on the isolated review branch. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. PR #4 contains the lockfile and CI update but is not yet merged into `main`; after merge, the committed lockfile will pin the transitive dependency tree for `npm ci` installs. This is not an independent audit. Tests should include at least:
+A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.6.1 and Hardhat 2.22.5. The review branch includes an npm lockfile; GitHub Actions run 50549870247 successfully used `npm ci`, compiled the contract and passed all sixteen local automated tests. This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
@@ -168,20 +168,20 @@ No sale contract is currently specified or authorized. If a sale is later propos
 
 The previously discussed 1B MIYA per-buyer cap is not final and must not be coded as a requirement unless explicitly finalized.
 
-## 7. Independent review deliverables
+## 7. Joint internal review deliverables
 
-Before mainnet consideration, request a written review that identifies:
+Before any mainnet consideration, the founder and ChatGPT will document a joint internal review that identifies:
 - exact source commit and source files reviewed;
 - compiler version and build settings;
 - dependency versions;
 - privileged functions and access-control model;
 - token supply and allocation verification;
 - test suite and results;
-- vulnerabilities found, severity and remediation;
-- unresolved risks and explicit limitations;
+- potential vulnerabilities found, severity and remediation;
+- unresolved risks and explicit limitations, including that this review is not independent third-party assurance;
 - deployed-source verification method, if deployment is later approved.
 
-A checklist or automated test run is not a substitute for an independent security review.
+A checklist or automated test run is not a substitute for a documented joint internal security review.
 
 ## 8. Go / no-go gates
 
@@ -190,7 +190,7 @@ A mainnet decision must remain **NO-GO** until all applicable items are evidence
 - two wallet addresses independently verified;
 - source code completed and reviewed;
 - tests pass and results retained;
-- independent security review completed and findings addressed;
+- joint internal security review completed and findings addressed;
 - deployment transaction parameters independently checked;
 - final written technical/launch report reviewed by the founder;
 - separate explicit written approval for mainnet deployment.
@@ -209,6 +209,6 @@ Before any launch:
 
 ## 10. Current conclusion
 
-MIYA remains in preparation. There is no live contract to audit and no sale to test today. The immediate safe work is to finalize requirements, obtain a qualified developer's implementation proposal, and require independent review before any mainnet or financial action.
+MIYA remains in preparation. There is no live contract to audit and no sale to test today. The founder and ChatGPT are carrying out the internal code review together. The latest review-branch CI run 50550751295 passes the compile, sixteen local tests, network/script validation and fail-closed approval checks. Live read-only RPC checks for Testnet (97) and Mainnet (56) passed in CI run 50551652643. A Testnet deployment trial, on-chain verification, address verification and final founder approval remain outstanding. This internal review is not equivalent to an independent audit; that limitation must be accepted explicitly before any mainnet decision.
 
 **This document is a threat model and test plan, not a completed audit, legal opinion, guarantee of security or launch authorization.**

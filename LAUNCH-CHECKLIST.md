@@ -13,7 +13,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Özel anahtarların paylaşılmadığı ve güvenli saklama/kurtarma yöntemi belgelendi.
 
 ## B. Akıllı sözleşme — geliştirme ve test
-- [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
+- [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler kurucu ile birlikte yürütülen belgeli iç teknik incelemede ele alındı; bu çalışma bağımsız üçüncü taraf denetimi değildir.
 - [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi ve derlendi; nihai kaynak kod incelemesi bekleniyor.
 - [x] Toplam arz ve 25B/75B ilk tahsisleri için yerel otomatik test yazıldı ve CI'da başarılı oldu.
 - [x] ABI kontrolü, sonradan token basma (mint) fonksiyonunun dışa açık bir fonksiyon olmadığını doğruladı; bağımsız kaynak incelemesi hâlâ gerekli.
@@ -21,10 +21,15 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] Standart transfer davranışı için yerel otomatik test CI'da başarılı oldu.
 - [x] Bakiye, allowance ve transferFrom dahil genişletilmiş standart uyumluluk testleri CI'da başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
-- [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
+- [ ] Kurucu ve ChatGPT tarafından yürütülen belgeli iç teknik inceleme tamamlandı; bulgular giderildi veya açıkça belgelendi. Bu çalışma bağımsız üçüncü taraf denetimi değildir; bağımsız denetim mevcut hazırlık planında zorunlu bir ön koşul olarak belirlenmemiştir.
 - [ ] Kaynak kod doğrulama adımları hazırlandı.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
-- [x] Toplam 12 yerel otomatik test (kurucu/proje cüzdan adres kontrolleri ve sonsuz allowance dahil) GitHub Actions run 50544621340 üzerinde başarılı.
+- [x] Toplam 16 yerel otomatik test, GitHub Actions run 50549870247 üzerinde başarılı (kilitli bağımlılık kurulumu, derleme ve testler).
+- [x] BNB Smart Chain Mainnet için salt-okunur RPC ön kontrol betiği eklendi (chain ID 56); canlı RPC üzerinde henüz çalıştırılmadı.
+- [x] Mainnet dağıtım betiği eklendi: ayrı yerel kurucu onayı, `bscMainnet` ağı, canlı chain ID 56, iki farklı sıfır-olmayan cüzdan ve yerel imzalayıcı gerektirir; dağıtım sonrası arz/tahsis kontrolü yapar.
+- [x] GitHub Actions run 50550751295 üzerinde Mainnet/Testnet betik ve ağ kimliği kontrolleri, onaysız mainnet dağıtımının reddedilmesi, derleme ve 16 yerel test başarılı.
+- [x] GitHub Actions run 50551652643 üzerinde BSC Testnet (97) ve Mainnet (56) salt-okunur canlı RPC kontrolleri başarılı: uç nokta erişimi, chain ID, blok numarası ve gas fiyatı yanıtları doğrulandı.
+- [ ] Testnet üzerinde gerçek dağıtım/kontrat doğrulaması tamamlanmadı.
 
 ## C. Olası erken satış — yalnızca satış kararı alınırsa
 - [ ] Erken satışın yapılıp yapılmayacağı ve tüm temel şartları kesinleştirildi.

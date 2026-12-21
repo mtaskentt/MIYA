@@ -8,7 +8,7 @@
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded twelve-case automated test suite passed in GitHub Actions run 50544621340. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
+MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. The review branch's latest GitHub Actions run 50550751295 passed on commit 035082882c77ccf8755e7bcdf486214b7b3f536f. It completed locked dependency installation, Testnet/Mainnet script and chain-ID checks, fail-closed deployment guard checks, Solidity compilation and all sixteen local automated tests. The founder and ChatGPT are conducting a documented internal review together. This is not an independent third-party audit. The token has not been deployed. No verified contract address exists.
 
 At the time of this report:
 - no mainnet token contract has been deployed;
@@ -16,7 +16,7 @@ At the time of this report:
 - no presale or public sale is open;
 - no payment collection or wallet connection is active;
 - no liquidity pool or swap trading is active;
-- no independent smart-contract audit has been completed or claimed.
+- no independent third-party audit has been completed or claimed; the planned review is internal and collaborative.
 
 Website and documentation work can continue without any blockchain transaction. No on-chain or financial action is authorized by this report.
 
@@ -29,7 +29,7 @@ Website and documentation work can continue without any blockchain transaction. 
 | Network | BNB Smart Chain | Planned |
 | Standard | BEP-20 | Planned |
 | Total supply | 100,000,000,000 MIYA | Planned |
-| Additional minting | No post-deployment mint function in the current draft | ABI test passed; independent source review pending |
+| Additional minting | No post-deployment mint function in the current draft | ABI test passed; joint internal source review in progress |
 | Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
 | Contract address | None | Not deployed |
 
@@ -67,17 +67,17 @@ Before development is accepted, the proposed contract should be reviewed against
 3. There must be no hidden transfer tax, blacklist, trading restriction, arbitrary confiscation or undisclosed privileged balance.
 4. Any owner or administrator permissions must be minimal, explicit and documented.
 5. Token transfers and balance accounting must follow the expected BEP-20 behavior.
-6. The deployment and initial allocation process must be reproducible and independently checked.
+6. The deployment and initial allocation process must be reproducible and checked by the founder together with the documented internal review.
 7. Source code must be verified on the relevant BNB Smart Chain explorer after deployment.
 8. Automated tests and testnet trials must pass before any mainnet decision.
-9. An independent security review must be completed before deployment or sale.
+9. The founder and ChatGPT must complete and document the internal code review, expanded tests and testnet checks before any deployment decision. This is not equivalent to an independent audit and leaves residual risk.
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
 No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
 
 ### Dependency maintenance note
 
-The current draft pins OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. OpenZeppelin's security center lists 5.6.1 as the latest release as of its 28 September 2026 update; its policy says general security updates are issued for the latest minor. Hardhat's lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. These are maintenance concerns, not evidence of a confirmed vulnerability in MIYA's present source. Before testnet or production use, review and test a move to a currently maintained OpenZeppelin 5.x release and a supported Hardhat toolchain. Do not upgrade without checking Solidity compatibility, rerunning all tests and reviewing the resulting build.
+The review branch pins OpenZeppelin Contracts 5.6.1, which npm currently marks as the latest audited (`latest`) release. Version 5.7.0 is tagged `dev`, not `latest`, and OpenZeppelin describes that channel as not audited; it must not be presented as the latest audited stable release or adopted as a production upgrade on that basis. Keep 5.6.1 pinned, preserve the lockfile, and recheck the official release channel immediately before any production build. Hardhat 2.22.5 remains pinned. Hardhat 2 support is scheduled to end no later than 1 June 2027, so a Hardhat 3 migration is a planned maintenance task, not a prerequisite that should be rushed into this release candidate. Any migration must be performed on a separate branch and pass the full regression suite before adoption.
 
 ## 5. Early-sale readiness
 
@@ -153,11 +153,14 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 ### Gate B — Development and testing
 - [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
-- [x] Add twelve local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
-- [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all twelve tests in GitHub Actions run 50544621340 (PR #4 is open; merge to `main` remains pending).
-- [ ] Complete testnet deployment and test transactions.
+- [x] Add sixteen local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
+- [x] Pin OpenZeppelin 5.6.1 and verify clean `npm ci`, compilation and all sixteen tests in GitHub Actions run 50549870247 on PR #5's review branch.
+- [x] Add BSC Testnet network configuration (chain ID 97), read-only network check, and testnet-only deployment script guarded by both network name and live chain ID.
+- [x] Add BNB Smart Chain Mainnet read-only RPC preflight (chain ID 56) and a separately approval-gated mainnet deployment script. GitHub Actions run 50550751295 passed script syntax/network-ID checks and confirmed that mainnet deployment refuses to run without the founder approval flag. This verifies the code gates only; it is not a live RPC check and does not validate a real deployment.
+- [ ] Run the testnet RPC check, deploy using a separately funded test-only wallet, and verify on-chain balances and metadata.
+- [ ] Run the mainnet read-only RPC preflight and review the live chain ID, block height and fee data; this does not deploy or connect a wallet.
 - [ ] Verify no minting or unexpected privileged functions remain.
-- [ ] Complete independent security review and resolve findings.
+- [ ] Complete the documented joint internal review and resolve all findings; this is not independent third-party assurance.
 
 ### Gate C — Sale and legal readiness
 - [ ] Complete sale mechanism and payment-flow review.
@@ -199,4 +202,4 @@ Treat messages, contract addresses and payment instructions from unofficial acco
 
 ---
 
-**Bottom line:** MIYA is not launched. The supply and wallet split described here are plans, not on-chain facts. The next safe milestone is completing the specification and independent technical review, then presenting the final report for founder review. No blockchain or financial action should occur before separate written approval.
+**Bottom line (20 December 2026):** The review branch's CI is now green, including compilation, all sixteen local tests and the new mainnet script guard checks. This is a successful code/CI milestone, not proof of live RPC connectivity or on-chain behavior. MIYA is not launched; no contract address exists. Testnet deployment and on-chain validation, live mainnet read-only RPC preflight, final source/permission review, verified wallet addresses and founder review remain outstanding. Therefore the project is **not yet mainnet-ready**. The next safe milestone is completing the testnet and live RPC checks and closing the documented internal review. No blockchain or financial action should occur before separate written approval.
