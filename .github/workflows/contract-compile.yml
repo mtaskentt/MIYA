@@ -7,6 +7,7 @@ on:
     paths:
       - "contracts/**"
       - "test/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
@@ -15,6 +16,7 @@ on:
     paths:
       - "contracts/**"
       - "test/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
@@ -38,6 +40,45 @@ jobs:
 
       - name: Install exact locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate Mainnet scripts and chain ID
+        run: |
+          node --check scripts/check-mainnet.js
+          node --check scripts/deploy-mainnet.js
+          node -e "const s=require('fs').readFileSync('hardhat.config.js','utf8'); if(!/bscMainnet:\\s*{[\\s\\S]*?chainId:\\s*56/.test(s)) process.exit(1)"
+
+      - name: Confirm Mainnet deploy script fails closed without founder approval
+        run: |
+          if npx hardhat run scripts/deploy-mainnet.js --network bscMainnet; then
+            echo "ERROR: Mainnet deployment script unexpectedly ran without founder approval."
+            exit 1
+          else
+            echo "Expected refusal: Mainnet deployment blocked without explicit approval."
+          fi
+
+      - name: Read-only live BNB Smart Chain Mainnet RPC check
+        run: |
+          node --input-type=module <<'NODE'
+          const networks = [
+            { name: "BSC Mainnet", url: "https://bsc-dataseed.binance.org", chainId: "0x38" }
+          ];
+          for (const network of networks) {
+            for (const [method, params] of [["eth_chainId", []], ["eth_blockNumber", []], ["eth_gasPrice", []]]) {
+              const response = await fetch(network.url, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+              });
+              if (!response.ok) throw new Error(`${network.name} ${method}: HTTP ${response.status}`);
+              const payload = await response.json();
+              if (payload.error || !payload.result) throw new Error(`${network.name} ${method}: RPC error ${JSON.stringify(payload.error)}`);
+              if (method === "eth_chainId" && payload.result.toLowerCase() !== network.chainId) {
+                throw new Error(`${network.name}: expected ${network.chainId}, got ${payload.result}`);
+              }
+              console.log(`${network.name} ${method}: ${payload.result}`);
+            }
+          }
+          NODE
 
       - name: Compile MIYA contract
         run: npm run compile
