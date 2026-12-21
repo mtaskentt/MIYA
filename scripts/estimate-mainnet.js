@@ -1,8 +1,9 @@
 const { ethers, network } = require("hardhat");
 
 // Read-only deployment estimate. This script never signs or broadcasts a transaction.
-const FOUNDER_WALLET = "0x06cad0baEb6F844c6f1faFAfa23e3dBa2Cf68045";
-const PROJECT_WALLET = "0x6996cCDAa02e0C5f5Ff89022A5B76D9918f2ABf5";
+// Wallet addresses confirmed by the founder for the MetaMask setup on 21 Dec 2026.
+const FOUNDER_WALLET = "0x73bd0b58020fa9ae0cd01057e7b8125621fe691d";
+const PROJECT_WALLET = "0x0e3336559279168e6942bc44783cd137f64b5f9b";
 
 async function main() {
   if (network.name !== "bscMainnet") {
