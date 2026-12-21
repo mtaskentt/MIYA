@@ -1,6 +1,6 @@
 # MIYA — Final Mainnet Preparation Checklist
 
-This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f19554149d75844`, the documented WalletConnect procedure and the founder's phone pairing test. Passing CI or connecting a wallet does not authorize deployment or sale. See [JOINT-INTERNAL-REVIEW.md](JOINT-INTERNAL-REVIEW.md).
+This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f19554149d75844`, the updated MetaMask procedure and founder's on-device account confirmation. Passing CI or connecting a wallet does not authorize deployment or sale. See [JOINT-INTERNAL-REVIEW.md](JOINT-INTERNAL-REVIEW.md).
 
 ## A. Specification
 - [x] MIYA name and symbol are present in the contract source.
@@ -25,9 +25,9 @@ This checklist reflects the reviewed code commit `8a89704ea389ee6e30b34bb22f1955
 - [x] Complete and document the joint internal source/configuration/deployment/test review in JOINT-INTERNAL-REVIEW.md. This is not an independent third-party audit.
 - [x] Record founder-supplied public wallet addresses and verbal confirmation; final on-device comparison remains required.
 - [ ] Document key custody/recovery without exposing secrets.
-- [x] Documented a wallet-native route using official Remix WalletConnect and Trust Wallet; see TRUST-WALLET-MAINNET-SIGNING-PROCEDURE.md.
-- [x] Trust Wallet connected to Remix and founder address matched; no transaction signed or broadcast.
-- [ ] Disconnect WalletConnect, switch Trust Wallet to BNB Smart Chain Mainnet, reconnect, and verify Remix reports chain ID 56. The completed session reported Main (1)/ETH, so BNB network verification failed.
+- [x] Document the MetaMask mobile signing route and its connection-only verification; see METAMASK-MAINNET-SIGNING-PROCEDURE.md.
+- [x] MetaMask is selected on BNB Smart Chain Mainnet and the founder has supplied the current two account addresses; MetaMask-to-Remix connection is not yet verified.
+- [ ] Connect MetaMask to Remix without signing and verify Remix reports BNB Smart Chain Mainnet, chain ID 56.
 - [ ] Compile exact reviewed source in Remix with Solidity 0.8.24, optimizer enabled/200 runs and OpenZeppelin 5.6.1; compare build/bytecode before deployment.
 - [ ] Run final read-only Mainnet preflight and obtain exact deployment gas estimate immediately before any separately approved deployment.
 
