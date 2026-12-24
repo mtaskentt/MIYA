@@ -12,7 +12,7 @@ MIYA (MIYA) is deployed on BNB Smart Chain as a BEP-20 token. The contract sourc
 
 At the time of this report:
 - the BEP-20 token contract is deployed and source-code verified;
-- no token has been distributed to wallets;
+- the constructor minted the initial token allocations to the two configured wallet addresses at deployment; no subsequent public distribution or sale is active;
 - no presale or public sale is open;
 - no payment collection or wallet connection is active;
 - no liquidity pool or swap trading is active;
@@ -58,9 +58,9 @@ The verified contract constructor takes two wallet addresses: founder wallet `0x
 
 The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
 
-## 4. Contract design requirements — draft implementation pending review
+## 4. Deployed contract review criteria — independent review pending
 
-The deployed contract should continue to be reviewed against these requirements; BscScan source verification confirms source/bytecode matching, not security:
+The already-deployed contract should be independently reviewed against these requirements before any sale, further distribution, liquidity or trading. BscScan source verification confirms source/bytecode matching, not security:
 
 1. The initial supply must equal exactly 100,000,000,000 MIYA, using the approved 8 decimals (10^8 base units per MIYA).
 2. There must be no function that can create additional tokens after initial issuance.
@@ -69,8 +69,8 @@ The deployed contract should continue to be reviewed against these requirements;
 5. Token transfers and balance accounting must follow the expected BEP-20 behavior.
 6. The deployment and initial allocation process must be reproducible and independently checked.
 7. Source code must be verified on the relevant BNB Smart Chain explorer after deployment.
-8. Automated tests and testnet trials must pass before any mainnet decision.
-9. An independent security review must be completed before deployment or sale.
+8. Automated tests and relevant testnet trials must pass before any future sale mechanism or financial operation.
+9. An independent security review must be completed before any sale or other financial operation.
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
 No independent security audit has been published. Source verification is not a security audit. The requirements above remain review criteria.
@@ -151,7 +151,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [ ] Finalize the contract permission model.
 
 ### Gate B — Development and testing
-- [x] Add preliminary fixed-supply contract draft; 8 decimals and the 25B/75B constructor allocations are present in source.
+- [x] Deployed fixed-supply contract source confirms 8 decimals and 25B/75B constructor allocations.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [x] Add twelve local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
 - [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all twelve tests in GitHub Actions run 50544621340 (PR #4 is open; merge to `main` remains pending).
@@ -199,4 +199,4 @@ Treat messages, contract addresses and payment instructions from unofficial acco
 
 ---
 
-**Bottom line:** The MIYA BEP-20 contract is deployed and source-code verified on BscScan. This does not mean MIYA is available for sale or trading. No presale, public sale, distribution, liquidity pool or swap trading is currently announced as active. Independent security review and the remaining launch-readiness work are pending. No further blockchain or financial action should occur without separate written approval.
+**Bottom line:** The MIYA BEP-20 contract is deployed and source-code verified on BscScan. The constructor minted the initial allocations to the two configured wallets; this is not an open public sale or subsequent public distribution. No presale, public sale, subsequent public distribution, liquidity pool or swap trading is currently active. Independent security review and the remaining launch-readiness work are pending. No further blockchain or financial action should occur without separate written approval.
