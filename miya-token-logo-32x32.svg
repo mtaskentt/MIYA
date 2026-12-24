@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- Empty 32x32 canvas: replace this file with the original MIYA logo artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
+<defs><clipPath id="c"><circle cx="16" cy="16" r="15.5"/></clipPath></defs>
+<circle cx="16" cy="16" r="16" fill="#111111"/>
+<image x="0" y="0" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#c)" href="https://raw.githubusercontent.com/mtaskentt/MIYA/main/a_close_up_studio_style_highly_detailed_realist.png" xlink:href="https://raw.githubusercontent.com/mtaskentt/MIYA/main/a_close_up_studio_style_highly_detailed_realist.png"/>
 </svg>
