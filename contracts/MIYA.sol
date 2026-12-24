@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-// MIYA token contract — draft for review only.
-// Intended dependency: OpenZeppelin Contracts v5.0.2 (ERC20).
-// Compilation and the current local automated test suite have passed in GitHub Actions.
-// Independent security audit and any deployment remain pending.
+// MIYA token contract — deployed on BNB Smart Chain; source verified on BscScan.
+// Build dependency recorded in package-lock.json: OpenZeppelin Contracts v5.0.2 (ERC20).
+// Local automated tests have passed in GitHub Actions; this is not an independent security audit.
+// No further deployment, token transfer, sale, liquidity or trading is authorized by this source file.
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
