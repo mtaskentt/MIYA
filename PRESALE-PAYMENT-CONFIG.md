@@ -26,6 +26,12 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 - With 8 MIYA decimals and 18 payment-token decimals, the contract's `priceUsdtPerMiya` constructor value for this quote is **10,000,000,000,000 (1e13)** payment-token base units per whole MIYA.
 - The Binance-Peg representation targets the value of USDT but may deviate; this quote is not a guarantee of redemption or market value. It is not directly issued by Tether on BSC.
 
+## Founder-approved buyer cap
+
+- Maximum cumulative purchase per wallet: **1,000,000,000 MIYA**.
+- This is a cumulative cap across all purchases made by the same wallet, not a per-transaction allowance.
+- The presale preflight script rejects any buyer-cap input other than exactly `1000000000` MIYA.
+
 ## Integration rules
 
 1. The presale constructor now enforces chain ID 56 and the exact payment-token address above. Tests must continue to cover rejection of other addresses.
@@ -38,7 +44,7 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 
 ## Important status
 
-The payment asset and price are configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Buyer cap and sale start/end times remain undecided. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
+The payment asset, price, and 1-billion-MIYA cumulative buyer cap are configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Sale start/end times, owner and treasury addresses, and final sale allocation remain unresolved. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
 
 ## Sources checked
 
