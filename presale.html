@@ -27,8 +27,8 @@
 <section class="panel">
 <h2>2. Kullanılacak token bilgileri</h2>
 <div class="item"><small>MIYA · BNB Smart Chain</small><strong class="address">0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</strong><p class="muted">Beklenen hassasiyet: 8</p></div>
-<div class="item" style="margin-top:12px"><small>Ödeme varlığı · Binance-Peg BSC-USD</small><strong class="address">0x55d398326f99059fF775485246999027B3197955</strong><p class="muted">Beklenen hassasiyet: 18 · BNB gas ücreti içindir; satış ödemesi değildir.</p></div>
-<div class="notice"><b>Önemli:</b> BSC-USD, BNB Smart Chain üzerindeki Binance-Peg tokenidir. Doğrudan Tether tarafından çıkarılmış USD₮ olarak tanıtılmayacaktır. Satış fiyatı, tarihleri, kişi başı limit ve kesin şartlar henüz onaylanmadı.</div>
+<div class="item" style="margin-top:12px"><small>Ödeme varlığı · USDT (BEP-20, Binance-Peg)</small><strong class="address">0x55d398326f99059fF775485246999027B3197955</strong><p class="muted">USDT sembollü Binance-Peg BEP-20 temsili · 18 ondalık. BNB yalnızca gas içindir.</p></div>
+<div class="notice"><b>Önemli:</b> Bu, BNB Smart Chain'de kullanılan USDT (BEP-20) Binance-Peg temsilidir. BscScan bunu Binance-Peg BSC-USD olarak etiketleyebilir. Doğrudan Tether tarafından BSC'de çıkarılmış USD₮ değildir. Satış fiyatı, tarihleri, kişi başı limit ve kesin şartlar henüz onaylanmadı.</div>
 </section>
 <section class="panel">
 <h2>3. Satış durumu</h2><p class="muted">Satın alma, token onayı (approve), ödeme transferi ve MIYA talep etme işlevleri bu sürümde özellikle bulunmuyor. Akıllı sözleşme taslağı bağımsız güvenlik incelemesinden ve son testlerden geçmeden satış başlatılmayacak.</p><button class="btn" disabled>Satış henüz açılmadı</button>
@@ -38,7 +38,7 @@
 <script>
 (() => {
 const MIYA='0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC';
-const BSCUSD='0x55d398326f99059fF775485246999027B3197955';
+const USDT='0x55d398326f99059fF775485246999027B3197955';
 const CHAIN='0x38';
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+'…'+a.slice(-4);
@@ -48,10 +48,10 @@ const decodeString=x=>{try{if(x==='0x'||x==='0x0')return '';let h=x.slice(2);if(
 async function verify(){
 const [miyaCode,payCode]=await Promise.all([
 window.ethereum.request({method:'eth_getCode',params:[MIYA,'latest']}),
-window.ethereum.request({method:'eth_getCode',params:[BSCUSD,'latest']})
+window.ethereum.request({method:'eth_getCode',params:[USDT,'latest']})
 ]);
 if(miyaCode==='0x'||payCode==='0x')throw new Error('Token adreslerinden birinde sözleşme kodu bulunamadı.');
-const [md,pd,ps]=await Promise.all([call(MIYA,'0x313ce567'),call(BSCUSD,'0x313ce567'),call(BSCUSD,'0x95d89b41')]);
+const [md,pd,ps]=await Promise.all([call(MIYA,'0x313ce567'),call(USDT,'0x313ce567'),call(USDT,'0x95d89b41')]);
 const mdec=decodeUint(md),pdec=decodeUint(pd),sym=decodeString(ps);
 $('miya').textContent=mdec===8?'Sözleşme bulundu · 8 ondalık':'Beklenmeyen değer: '+mdec;
 $('miya').className=mdec===8?'good':'error';
