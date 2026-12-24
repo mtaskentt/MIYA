@@ -78,13 +78,10 @@ describe("MIYAPresale instant delivery", function () {
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
-  it("rejects purchases unless the full inventory is funded", async function () {
-    const { project, buyer, usdt, sale, start } = await fixture({ fundInventory: false });
-    await (await sale.connect(project).openSale()).wait();
-    await moveTo(start);
-    const before = await usdt.balanceOf(buyer.address);
-    await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /inventory not funded/);
-    assert.equal(await usdt.balanceOf(buyer.address), before);
+  it("refuses to open the sale unless the full inventory is funded", async function () {
+    const { project, sale } = await fixture({ fundInventory: false });
+    await assert.rejects(sale.connect(project).openSale(), /inventory not funded/);
+    assert.equal(await sale.saleStarted(), false);
   });
 
   it("sends MIYA to the buyer and USDT directly to treasury in one purchase", async function () {
