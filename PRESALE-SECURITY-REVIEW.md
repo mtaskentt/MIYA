@@ -7,10 +7,10 @@
 
 ## Findings and required actions
 
-### HIGH — Payment token and chain are not enforced by the contract
-The constructor accepts any token address whose `decimals()` returns 18. It does not require BNB Smart Chain chain ID 56 or pin the payment-token address to the approved BEP-20 token address. A deployment mistake could therefore create a sale that accepts a different token or is deployed on another chain.
+### RESOLVED IN CODE — Payment token and chain enforcement
+The constructor now requires BNB Smart Chain chain ID 56 and the exact approved BEP-20 payment-token address `0x55d398326f99059fF775485246999027B3197955`. A local test verifies that an alternate payment-token address is rejected.
 
-**Required before production:** enforce chain ID 56 and the exact approved payment-token address in a production-safe design, and test that rejection. Do not rely only on a human checklist or a token ticker. The local test setup currently uses mock tokens, so tests must be adapted deliberately rather than weakening the production check.
+**Remaining limitation:** the automated suite uses a mock implementation installed at the approved address on a local Hardhat chain. This validates constructor logic and local behavior, not live BSC token behavior or mainnet deployment.
 
 ### HIGH — No production deployment configuration or independently verified deployment procedure
 The repository has no production deployment process that proves the constructor arguments, chain, owner, treasury, allocation, cap, and timestamps before broadcast.
@@ -52,9 +52,18 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 - Unsold-token withdrawal preserves unclaimed buyer allocations.
 - Purchase actions are absent/disabled in the current preparation page.
 
+## Latest automated verification
+
+- GitHub Actions run: https://github.com/mtaskentt/MIYA/actions/runs/51674930481
+- Head commit: `cca430c3b8144594efe0a0985cdc0f1416f707f1`
+- Solidity compilation: successful (13 files).
+- Local automated tests: **33 passing, 0 failing**.
+- The suite includes MIYA token supply/decimals/transfer checks and presale quote, allocation, buyer cap, pause, cancellation/refund, claims, and timing checks.
+- The cancellation/refund test initially exposed persistent storage at the fixed mock-token address; the test fixture now resets the local chain before reusing that address.
+
 ## Decision
 
 **Do not merge as production-ready, deploy, fund, approve, or open the sale yet.**
-The successful local CI run is useful evidence for compilation and unit tests only. It is not a security audit, live-token integration test, legal review, or launch approval. Constructor enforcement is a newly added mitigation, not a substitute for independent review.
+The successful local CI run is evidence for compilation and local unit tests only. It is not a security audit, live-token integration test, legal review, or launch approval. The payment-token/chain enforcement is a useful mitigation, not a substitute for independent review.
 
-Before deployment: resolve all HIGH findings, finish MEDIUM actions, finalize buyer cap and dates, independently review the complete source and deployment configuration, and obtain separate written founder approvals for deployment and later sale opening.
+Before deployment: resolve remaining HIGH findings (especially owner cancellation authority and reviewed production deployment procedure), finish MEDIUM actions, finalize buyer cap and dates, independently review the complete source and deployment configuration, and obtain separate written founder approvals for deployment and later sale opening.
