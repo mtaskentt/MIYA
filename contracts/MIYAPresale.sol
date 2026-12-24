@@ -53,7 +53,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     event TokensClaimed(address indexed buyer, uint256 miyaAmount);
     event RefundClaimed(address indexed buyer, uint256 usdtAmount);
     event ProceedsWithdrawn(address indexed treasury, uint256 usdtAmount);
-    event UnsoldTokensWithdrawn(address indexed recipient, uint256 amount);
+    event UnsoldTokensReturned(address indexed treasury, uint256 amount);
 
     constructor(
         address initialOwner,
@@ -108,7 +108,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         emit SaleResumed();
     }
 
-    function finalizeSale() external {
+    function finalizeSale() external nonReentrant {
         require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot finalize");
         if (block.timestamp <= saleEnd) {
             require(msg.sender == owner(), "MIYA: only owner before end");
@@ -116,13 +116,32 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         }
         saleFinalized = true;
         salePaused = true;
+
+        // Return only unsold inventory immediately; unclaimed buyer allocations stay reserved.
+        uint256 balance = miyaToken.balanceOf(address(this));
+        uint256 reservedForBuyers = totalMiyaCommitted - totalMiyaClaimed;
+        require(balance >= reservedForBuyers, "MIYA: buyer inventory deficit");
+        uint256 unsold = balance - reservedForBuyers;
+        if (unsold > 0) {
+            miyaToken.safeTransfer(treasury, unsold);
+            emit UnsoldTokensReturned(treasury, unsold);
+        }
+
         emit SaleFinalized();
     }
 
-    function cancelSale() external onlyOwner {
+    function cancelSale() external onlyOwner nonReentrant {
         require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot cancel");
         saleCancelled = true;
         salePaused = true;
+
+        // A cancelled sale has no token claims; return the complete MIYA inventory.
+        uint256 remaining = miyaToken.balanceOf(address(this));
+        if (remaining > 0) {
+            miyaToken.safeTransfer(treasury, remaining);
+            emit UnsoldTokensReturned(treasury, remaining);
+        }
+
         emit SaleCancelled();
     }
 
@@ -187,15 +206,5 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         emit ProceedsWithdrawn(treasury, amount);
     }
 
-    function withdrawUnsold(address recipient) external onlyOwner nonReentrant {
-        require(saleFinalized || saleCancelled, "MIYA: sale not resolved");
-        require(recipient != address(0), "MIYA: zero recipient");
-        uint256 balance = miyaToken.balanceOf(address(this));
-        uint256 reservedForBuyers = saleCancelled ? 0 : totalMiyaCommitted - totalMiyaClaimed;
-        require(balance >= reservedForBuyers, "MIYA: buyer inventory deficit");
-        uint256 remaining = balance - reservedForBuyers;
-        require(remaining > 0, "MIYA: no unsold tokens");
-        miyaToken.safeTransfer(recipient, remaining);
-        emit UnsoldTokensWithdrawn(recipient, remaining);
-    }
+
 }
