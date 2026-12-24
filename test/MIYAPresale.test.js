@@ -162,8 +162,9 @@ describe("MIYAPresale instant delivery", function () {
   it("allows cancellation before any purchase and returns all MIYA to treasury", async function () {
     const { project, treasury, miya, sale } = await fixture();
     await (await sale.connect(project).openSale()).wait();
+    const treasuryBefore = await miya.balanceOf(treasury.address);
     await (await sale.connect(project).cancelSale()).wait();
-    assert.equal(await miya.balanceOf(treasury.address), ALLOCATION);
+    assert.equal(await miya.balanceOf(treasury.address), treasuryBefore + ALLOCATION);
     assert.equal(await miya.balanceOf(await sale.getAddress()), 0n);
     assert.equal(await sale.saleCancelled(), true);
   });
