@@ -77,7 +77,7 @@ No independent security audit has been published. Source verification is not a s
 
 ### Dependency maintenance note
 
-The current draft pins OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. OpenZeppelin's security center lists 5.6.1 as the latest release as of its 28 September 2026 update; its policy says general security updates are issued for the latest minor. Hardhat's lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. These are maintenance concerns, not evidence of a confirmed vulnerability in MIYA's present source. Before testnet or production use, review and test a move to a currently maintained OpenZeppelin 5.x release and a supported Hardhat toolchain. Do not upgrade without checking Solidity compatibility, rerunning all tests and reviewing the resulting build.
+The deployed source and reproducible build currently pin OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. As of 24 December 2026, OpenZeppelin 5.6.1 is the latest audited npm release; 5.7.0 is on the `dev` tag and 5.8.0-rc.0 is a prerelease. OpenZeppelin's security policy provides routine security updates for the latest minor. Hardhat's lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. These are maintenance concerns, not evidence of a confirmed vulnerability in MIYA's present source. Do not change the pinned OpenZeppelin version used to reproduce the already-deployed and BscScan-verified source without a separate source/build review: changing it may alter compiled bytecode and invalidate exact-match verification. Plan a separately tested Hardhat 3 migration for future development, especially any new sale tooling. Rerun all tests and review build output before adopting any toolchain change.
 
 ## 5. Early-sale readiness
 
