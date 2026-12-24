@@ -44,6 +44,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     event SaleOpened();
     event SalePaused();
+    event SaleResumed();
     event SaleFinalized();
     event SaleCancelled();
     event Purchased(address indexed buyer, uint256 usdtPaid, uint256 miyaReserved);
@@ -96,6 +97,13 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         emit SalePaused();
     }
 
+    function unpauseSale() external onlyOwner {
+        require(saleStarted && salePaused && !saleFinalized && !saleCancelled, "MIYA: cannot unpause");
+        require(block.timestamp <= saleEnd, "MIYA: sale ended");
+        salePaused = false;
+        emit SaleResumed();
+    }
+
     function finalizeSale() external onlyOwner {
         require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot finalize");
         require(block.timestamp > saleEnd || totalMiyaCommitted == saleAllocation, "MIYA: sale not complete");
@@ -113,7 +121,9 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     function quote(uint256 usdtAmount) public view returns (uint256 miyaAmount) {
         require(usdtAmount > 0, "MIYA: zero payment");
-        miyaAmount = (usdtAmount * MIYA_UNIT) / priceUsdtPerMiya;
+        uint256 numerator = usdtAmount * MIYA_UNIT;
+        require(numerator % priceUsdtPerMiya == 0, "MIYA: payment amount not exact");
+        miyaAmount = numerator / priceUsdtPerMiya;
         require(miyaAmount > 0, "MIYA: payment too small");
     }
 
