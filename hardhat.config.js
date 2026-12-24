@@ -10,6 +10,9 @@ module.exports = {
       }
     }
   },
+  networks: {
+    hardhat: { chainId: 56 }
+  },
   paths: {
     sources: "./contracts",
     tests: "./test",
