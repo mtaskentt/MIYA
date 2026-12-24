@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIYA | Erken Erişim Hazırlığı</title>
+<meta name="description" content="MIYA erken erişim sayfası — cüzdan ve ağ doğrulama hazırlığı. Satış henüz açılmadı.">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151416;--line:#ffffff18;--text:#f8f4ed;--muted:#aaa39a;--orange:#e58a45;--gold:#eec18f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 5%,#a75b2622,transparent 34%),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(760px,calc(100% - 32px));margin:0 auto;padding:28px 0 60px}a{color:var(--gold)}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 22px}.brand{font-weight:950;letter-spacing:.3em;font-size:23px}.brand b{color:var(--orange)}.back{font-size:12px;color:var(--muted)}.hero{padding:54px 0 28px}.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.22em}.hero h1{font-size:clamp(38px,8vw,62px);letter-spacing:-.06em;line-height:1.02;margin:14px 0}.hero p{color:var(--muted);max-width:600px}.status{display:inline-block;border:1px solid #e58a4570;color:var(--gold);padding:7px 11px;border-radius:4px;font-size:10px;font-weight:900;letter-spacing:.13em}.panel{background:linear-gradient(145deg,#191719,#111113);border:1px solid var(--line);border-radius:12px;padding:24px;margin:18px 0}.panel h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;background:var(--orange);color:#17100b;font-weight:900;padding:13px 18px;margin-top:12px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.item{padding:14px;background:#ffffff06;border:1px solid var(--line);border-radius:7px;min-width:0}.item small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.item strong{display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere}.good{color:#9ed7ad}.warn{color:var(--gold)}.error{color:#ff9c86}#message{margin-top:14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.notice{border-left:2px solid var(--orange);background:#e58a450d;padding:16px 18px;color:#d0c5b9;font-size:13px;margin-top:22px}.address{font-family:ui-monospace,monospace;font-size:11px;overflow-wrap:anywhere;color:#d9c9b8}footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:#89827a;font-size:11px}@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:18px}.hero{padding-top:38px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand">MI<b>Y</b>A</div><a class="back" href="./">← MIYA ana sayfa</a></header>
+<section class="hero"><div class="eyebrow">BNB SMART CHAIN · ERKEN ERİŞİM</div><h1>Erken erişim<br><span style="color:var(--orange)">hazırlığı.</span></h1><p>Bu ekran cüzdan bağlantısını ve ağ/token bilgilerini salt okunur şekilde kontrol eder. Satış henüz açılmamıştır.</p><span class="status">SATIŞ HENÜZ AÇILMADI</span></section>
+<section class="panel">
+<h2>1. Cüzdan bağlantısı</h2><p class="muted">MetaMask yalnızca sen düğmeye bastığında bağlantı isteyecek. Bu işlem imza veya ödeme gerektirmez.</p>
+<button class="btn" id="connect">MetaMask cüzdanını bağla</button>
+<div id="message" role="status" aria-live="polite">Henüz cüzdan bağlanmadı.</div>
+<div class="grid">
+<div class="item"><small>Bağlı cüzdan</small><strong id="wallet">—</strong></div>
+<div class="item"><small>Ağ</small><strong id="network">Kontrol edilmedi</strong></div>
+<div class="item"><small>MIYA sözleşmesi</small><strong id="miya">Kontrol bekliyor</strong></div>
+<div class="item"><small>Ödeme tokeni</small><strong id="payment">Kontrol bekliyor</strong></div>
+</div>
+</section>
+<section class="panel">
+<h2>2. Kullanılacak token bilgileri</h2>
+<div class="item"><small>MIYA · BNB Smart Chain</small><strong class="address">0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</strong><p class="muted">Beklenen hassasiyet: 8</p></div>
+<div class="item" style="margin-top:12px"><small>Ödeme varlığı · Binance-Peg BSC-USD</small><strong class="address">0x55d398326f99059fF775485246999027B3197955</strong><p class="muted">Beklenen hassasiyet: 18 · BNB gas ücreti içindir; satış ödemesi değildir.</p></div>
+<div class="notice"><b>Önemli:</b> BSC-USD, BNB Smart Chain üzerindeki Binance-Peg tokenidir. Doğrudan Tether tarafından çıkarılmış USD₮ olarak tanıtılmayacaktır. Satış fiyatı, tarihleri, kişi başı limit ve kesin şartlar henüz onaylanmadı.</div>
+</section>
+<section class="panel">
+<h2>3. Satış durumu</h2><p class="muted">Satın alma, token onayı (approve), ödeme transferi ve MIYA talep etme işlevleri bu sürümde özellikle bulunmuyor. Akıllı sözleşme taslağı bağımsız güvenlik incelemesinden ve son testlerden geçmeden satış başlatılmayacak.</p><button class="btn" disabled>Satış henüz açılmadı</button>
+</section>
+<footer>MIYA · Güvenli hazırlık ekranı · Bu sayfa cüzdanından para veya token çekmez.</footer>
+</main>
+<script>
+(() => {
+const MIYA='0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC';
+const BSCUSD='0x55d398326f99059fF775485246999027B3197955';
+const CHAIN='0x38';
+const $=id=>document.getElementById(id);
+const short=a=>a.slice(0,6)+'…'+a.slice(-4);
+const call=async(to,data)=>{const result=await window.ethereum.request({method:'eth_call',params:[{to,data},'latest']});return result;};
+const decodeUint=x=>Number(BigInt(x));
+const decodeString=x=>{try{if(x==='0x'||x==='0x0')return '';let h=x.slice(2);if(h.length>=128){const offset=Number(BigInt('0x'+h.slice(0,64)))*2;const len=Number(BigInt('0x'+h.slice(offset,offset+64)));return new TextDecoder().decode(Uint8Array.from(h.slice(offset+64,offset+64+len*2).match(/.{1,2}/g)||[],b=>parseInt(b,16)));}return h.match(/.{1,2}/g).map(b=>String.fromCharCode(parseInt(b,16))).join('').replace(/\0/g,'');}catch{return 'okunamadı';}};
+async function verify(){
+const [miyaCode,payCode]=await Promise.all([
+window.ethereum.request({method:'eth_getCode',params:[MIYA,'latest']}),
+window.ethereum.request({method:'eth_getCode',params:[BSCUSD,'latest']})
+]);
+if(miyaCode==='0x'||payCode==='0x')throw new Error('Token adreslerinden birinde sözleşme kodu bulunamadı.');
+const [md,pd,ps]=await Promise.all([call(MIYA,'0x313ce567'),call(BSCUSD,'0x313ce567'),call(BSCUSD,'0x95d89b41')]);
+const mdec=decodeUint(md),pdec=decodeUint(pd),sym=decodeString(ps);
+$('miya').textContent=mdec===8?'Sözleşme bulundu · 8 ondalık':'Beklenmeyen değer: '+mdec;
+$('miya').className=mdec===8?'good':'error';
+$('payment').textContent=pdec===18?'Sözleşme bulundu · 18 ondalık · sembol '+(sym||'okunamadı'):'Beklenmeyen değer: '+pdec;
+$('payment').className=pdec===18?'good':'error';
+if(mdec!==8||pdec!==18)throw new Error('Token hassasiyet değerleri beklenenle eşleşmiyor. Satış ekranı kapalı kalmalı.');
+}
+async function connect(){
+if(!window.ethereum){$('message').textContent='MetaMask bulunamadı. Bu sayfayı MetaMask içindeki tarayıcıda aç.';return;}
+$('connect').disabled=true;$('message').textContent='Cüzdan ve sözleşme bilgileri kontrol ediliyor…';
+try{
+const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
+if(!accounts.length)throw new Error('Cüzdan hesabı paylaşılmadı.');
+$('wallet').textContent=short(accounts[0]);
+const chain=await window.ethereum.request({method:'eth_chainId'});
+$('network').textContent=chain===CHAIN?'BNB Smart Chain Mainnet · Chain 56':'Yanlış ağ · Chain ID '+chain;
+$('network').className=chain===CHAIN?'good':'error';
+if(chain!==CHAIN)throw new Error('Lütfen MetaMask ağını BNB Smart Chain Mainnet (56) olarak değiştirip tekrar bağlan.');
+await verify();
+$('message').textContent='Bağlantı ve salt okunur token kontrolleri tamamlandı. Hiçbir işlem imzalanmadı.';
+$('message').className='good';
+}catch(e){$('message').textContent=e.message||'Kontrol başarısız.';$('message').className='error';}
+finally{$('connect').disabled=false;}
+}
+$('connect').addEventListener('click',connect);
+if(window.ethereum){window.ethereum.on?.('chainChanged',()=>{ $('network').textContent='Ağ değişti · tekrar bağlan';$('network').className='warn';$('miya').textContent='Yeniden kontrol gerekli';$('payment').textContent='Yeniden kontrol gerekli';});window.ethereum.on?.('accountsChanged',a=>{$('wallet').textContent=a.length?short(a[0]):'Bağlantı kesildi';});}
+})();
+</script></body></html>
