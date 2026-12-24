@@ -118,12 +118,17 @@ describe("MIYAPresale instant delivery", function () {
     assert.equal(await miya.balanceOf(buyer.address), committed);
   });
 
-  it("enforces the cumulative per-buyer cap", async function () {
+  it("limits each purchase to 1 billion MIYA but permits later purchases", async function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
     await moveTo(start);
-    await (await sale.connect(buyer).buy(2n * USDT_UNIT)).wait();
-    await assert.rejects(sale.connect(buyer).buy(1n * USDT_UNIT), /buyer cap exceeded/);
+    const oneBillionMiya = 1_000_000_000n * MIYA_UNIT;
+    const paymentForOneBillion = oneBillionMiya * PRICE / MIYA_UNIT;
+    await (await sale.connect(buyer).buy(paymentForOneBillion)).wait();
+    await (await sale.connect(buyer).buy(1n * USDT_UNIT)).wait();
+    assert.equal(await sale.purchased(buyer.address), oneBillionMiya + 100_000n * MIYA_UNIT);
+    await assert.rejects(sale.connect(buyer).buy(paymentForOneBillion + 1n), /payment amount not exact/);
+    await assert.rejects(sale.connect(buyer).buy(paymentForOneBillion * 2n), /per-transaction cap exceeded/);
   });
 
   it("blocks purchases while paused", async function () {
