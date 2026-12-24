@@ -8,7 +8,7 @@ describe("MIYAPresale draft", function () {
   const ALLOCATION = 1_000_000n * MIYA_UNIT;
   const BUYER_CAP = 200_000n * MIYA_UNIT;
 
-  async function fixture() {
+  async function fixture({ fundInventory = true } = {}) {
     const [owner, project, buyer, treasury, other] = await ethers.getSigners();
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
@@ -36,7 +36,9 @@ describe("MIYAPresale draft", function () {
     );
     await sale.waitForDeployment();
 
-    await (await miya.connect(project).transfer(await sale.getAddress(), ALLOCATION)).wait();
+    if (fundInventory) {
+      await (await miya.connect(project).transfer(await sale.getAddress(), ALLOCATION)).wait();
+    }
     await (await usdt.mint(buyer.address, 10n * USDT_UNIT)).wait();
     await (await usdt.connect(buyer).approve(await sale.getAddress(), 10n * USDT_UNIT)).wait();
 
@@ -56,6 +58,28 @@ describe("MIYAPresale draft", function () {
   it("does not accept payments before the owner opens the sale", async function () {
     const { buyer, sale } = await fixture();
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
+  });
+
+  it("rejects purchases unless the full sale inventory is funded", async function () {
+    const { project, buyer, usdt, sale, start } = await fixture({ fundInventory: false });
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+
+    const buyerBalanceBefore = await usdt.balanceOf(buyer.address);
+    await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /inventory not funded/);
+    assert.equal(await usdt.balanceOf(buyer.address), buyerBalanceBefore);
+    assert.equal(await usdt.balanceOf(await sale.getAddress()), 0n);
+  });
+
+  it("does not release escrowed payment to the treasury before finalization", async function () {
+    const { project, buyer, treasury, usdt, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+
+    await assert.rejects(sale.connect(project).withdrawProceeds(), /proceeds unavailable/);
+    assert.equal(await usdt.balanceOf(await sale.getAddress()), USDT_UNIT);
+    assert.equal(await usdt.balanceOf(treasury.address), 0n);
   });
 
   it("escrows payment and reserves MIYA until finalization", async function () {
