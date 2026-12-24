@@ -105,7 +105,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     // Once any purchase succeeds, cancellation is permanently disabled.
     function cancelSale() external onlyOwner nonReentrant {
-        require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot cancel");
+        require(!saleFinalized && !saleCancelled, "MIYA: cannot cancel");
         require(totalMiyaCommitted == 0, "MIYA: purchases already completed");
         saleCancelled = true;
         salePaused = true;
