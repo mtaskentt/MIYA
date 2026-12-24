@@ -18,6 +18,8 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     uint256 private constant MIYA_UNIT = 1e8;
+    uint256 private constant BNB_CHAIN_ID = 56;
+    address private constant APPROVED_BEP20_USDT = address(uint160(0x55d398326f99059ff775485246999027b3197955));
 
     IERC20 public immutable miyaToken;
     IERC20 public immutable usdtToken;
@@ -64,6 +66,8 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         uint256 startTime,
         uint256 endTime
     ) Ownable(initialOwner) {
+        require(block.chainid == BNB_CHAIN_ID, "MIYA: wrong chain");
+        require(usdt == APPROVED_BEP20_USDT, "MIYA: payment token address not approved");
         require(miya != address(0) && usdt != address(0), "MIYA: zero token");
         require(treasuryAddress != address(0), "MIYA: zero treasury");
         require(miya != usdt, "MIYA: tokens must differ");
