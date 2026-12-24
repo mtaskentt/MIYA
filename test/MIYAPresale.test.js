@@ -11,7 +11,8 @@ describe("MIYAPresale instant delivery", function () {
 
   async function fixture({ fundInventory = true } = {}) {
     await ethers.provider.send("hardhat_reset", []);
-    const [owner, project, buyer, treasury, other] = await ethers.getSigners();
+    const [owner, project, buyer, , other] = await ethers.getSigners();
+    const treasury = project;
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
     await miya.waitForDeployment();
@@ -44,7 +45,8 @@ describe("MIYAPresale instant delivery", function () {
   });
 
   it("rejects any payment token other than the approved BEP-20 address", async function () {
-    const [owner, project, , treasury] = await ethers.getSigners();
+    const [owner, project] = await ethers.getSigners();
+    const treasury = project;
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
     const MockUSDT = await ethers.getContractFactory("MockUSDT");
