@@ -4,7 +4,7 @@ const { ethers } = require("hardhat");
 describe("MIYAPresale draft", function () {
   const MIYA_UNIT = 10n ** 8n;
   const USDT_UNIT = 10n ** 18n;
-  const PRICE = 10n ** 13n; // 0.00001 USDT per whole MIYA, with 18-decimal USDT
+  const PRICE = 10n ** 13n; // 0.00001 payment token per whole MIYA
   const ALLOCATION = 1_000_000n * MIYA_UNIT;
   const BUYER_CAP = 200_000n * MIYA_UNIT;
 
@@ -40,7 +40,7 @@ describe("MIYAPresale draft", function () {
     await (await usdt.mint(buyer.address, 10n * USDT_UNIT)).wait();
     await (await usdt.connect(buyer).approve(await sale.getAddress(), 10n * USDT_UNIT)).wait();
 
-    return { project, buyer, treasury, other, miya, usdt, sale, start, end };
+    return { owner, project, buyer, treasury, other, miya, usdt, sale, start, end };
   }
 
   async function moveTo(timestamp) {
@@ -48,7 +48,7 @@ describe("MIYAPresale draft", function () {
     await ethers.provider.send("evm_mine", []);
   }
 
-  it("quotes 1 USDT as 100,000 MIYA at the configured indicative price", async function () {
+  it("quotes 1 payment token as 100,000 MIYA at the configured indicative price", async function () {
     const { sale } = await fixture();
     assert.equal(await sale.quote(USDT_UNIT), 100_000n * MIYA_UNIT);
   });
@@ -58,7 +58,7 @@ describe("MIYAPresale draft", function () {
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
-  it("escrows USDT and reserves MIYA until the sale is finalized", async function () {
+  it("escrows payment and reserves MIYA until finalization", async function () {
     const { project, buyer, treasury, miya, usdt, sale, start, end } = await fixture();
     await (await sale.connect(project).openSale()).wait();
     await moveTo(start);
@@ -84,11 +84,10 @@ describe("MIYAPresale draft", function () {
     assert.equal(await usdt.balanceOf(await sale.getAddress()), 0n);
   });
 
-  it("enforces the per-buyer cap", async function () {
+  it("enforces the cumulative per-buyer cap", async function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
     await moveTo(start);
-
     await (await sale.connect(buyer).buy(2n * USDT_UNIT)).wait();
     await assert.rejects(sale.connect(buyer).buy(1n * USDT_UNIT), /buyer cap exceeded/);
   });
@@ -101,7 +100,7 @@ describe("MIYAPresale draft", function () {
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
-  it("allows a buyer to reclaim escrowed USDT if the owner cancels", async function () {
+  it("allows a buyer to reclaim escrowed payment if the owner cancels", async function () {
     const { project, buyer, usdt, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
     await moveTo(start);
@@ -113,6 +112,7 @@ describe("MIYAPresale draft", function () {
     assert.equal(await usdt.balanceOf(await sale.getAddress()), 0n);
     assert.equal(await sale.refunded(buyer.address), true);
     await assert.rejects(sale.connect(buyer).claimRefund(), /nothing to refund/);
+    await assert.rejects(sale.connect(buyer).claimTokens(), /sale not finalized/);
   });
 
   it("closes permanently and lets owner withdraw unsold inventory", async function () {
@@ -123,5 +123,45 @@ describe("MIYAPresale draft", function () {
     await (await sale.connect(project).withdrawUnsold(other.address)).wait();
     assert.equal((await miya.balanceOf(other.address)) - before, ALLOCATION);
     await assert.rejects(sale.connect(project).openSale(), /cannot open/);
+  });
+
+  it("rejects owner-only controls from an unrelated wallet", async function () {
+    const { other, buyer, sale } = await fixture();
+    await assert.rejects(sale.connect(other).openSale());
+    await assert.rejects(sale.connect(other).cancelSale());
+    await assert.rejects(sale.connect(other).withdrawProceeds());
+    await assert.rejects(sale.connect(other).withdrawUnsold(buyer.address));
+  });
+
+  it("cannot finalize early unless the full allocation is sold", async function () {
+    const { project, buyer, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+    await assert.rejects(sale.connect(project).finalizeSale(), /sale not complete/);
+  });
+
+  it("does not allow a second token claim", async function () {
+    const { project, buyer, sale, start, end } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+    await moveTo(end + 1n);
+    await (await sale.connect(project).finalizeSale()).wait();
+    await (await sale.connect(buyer).claimTokens()).wait();
+    await assert.rejects(sale.connect(buyer).claimTokens(), /nothing to claim/);
+  });
+
+  it("does not allow purchases after the sale end", async function () {
+    const { project, buyer, sale, end } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(end + 1n);
+    await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /outside sale/);
+  });
+
+  it("rejects zero and too-small payment quotes", async function () {
+    const { sale } = await fixture();
+    await assert.rejects(sale.quote(0n), /zero payment/);
+    await assert.rejects(sale.quote(1n), /payment too small/);
   });
 });
