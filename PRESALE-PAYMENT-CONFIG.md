@@ -10,27 +10,27 @@
 
 ## Selected payment token
 
-- Display name: Binance-Peg BSC-USD
-- Display ticker: BSC-USD
+- Display name: USDT (BEP-20) — Binance-Peg USDT (BEP-20) / Binance-Peg BSC-USD
+- Display ticker: USDT (BEP-20) / Binance-Peg BSC-USD
 - Contract: `0x55d398326f99059ff775485246999027b3197955`
 - Decimals: 18
 - Explorer: https://bscscan.com/token/0x55d398326f99059ff775485246999027b3197955
 
-BscScan identifies this contract as Binance-Peg BSC-USD and reports 18 decimals. It is a Binance-pegged BSC asset; it must not be described in the MIYA sale UI as Tether-issued USD₮. Tether's current supported-protocols page lists XAU₮, not USD₮, for BNB Smart Chain.
+BscScan identifies this contract as USDT (BEP-20) — Binance-Peg USDT (BEP-20) / Binance-Peg BSC-USD and reports 18 decimals. It is a Binance-pegged BSC asset; it must not be described in the MIYA sale UI as Tether-issued USD₮. Tether's current supported-protocols page lists XAU₮, not USD₮, for BNB Smart Chain.
 
 ## Founder-approved draft sale price
 
 - Price decision: **1 MIYA = 0.00001 USD** (the agreed nominal USD quote).
-- Payment denomination in the contract/UI: BSC-USD.
-- At a 1:1 BSC-USD/USD reference, this corresponds to **100,000 MIYA per 1 BSC-USD**.
+- Payment denomination in the contract/UI: USDT (BEP-20, Binance-Peg).
+- At a 1:1 USDT (BEP-20) / Binance-Peg USDT/USD reference, this corresponds to **100,000 MIYA per 1 USDT (BEP-20) / Binance-Peg BSC-USD**.
 - With 8 MIYA decimals and 18 payment-token decimals, the contract's `priceUsdtPerMiya` constructor value for this quote is **10,000,000,000,000 (1e13)** payment-token base units per whole MIYA.
-- BSC-USD is a pegged asset and can deviate from USD; the quote is not a guarantee of redemption or market value.
+- USDT (BEP-20) / Binance-Peg The Binance-Peg representation targets the value of USDT but may deviate; this quote is not a guarantee of redemption or market value. It is not directly issued by Tether on BSC.
 
 ## Integration rules
 
 1. The presale constructor's payment-token argument must be exactly the address above on chain ID 56.
 2. The UI must verify chain ID 56 and the payment-token address before offering an approval or purchase flow.
-3. The UI must display **BSC-USD** and the full token contract address before any wallet approval.
+3. The UI must display **USDT (BEP-20) / Binance-Peg BSC-USD** and the full token contract address before any wallet approval.
 4. Do not accept BNB, arbitrary BEP-20 tokens, or a token with a matching symbol but a different contract address.
 5. Keep all purchase and claim actions disabled until deployment, independent review, and explicit launch approval.
 6. Confirm the token contract's live code, decimals, transfer behavior, and current operational status again immediately before any deployment. Do not rely on a ticker or logo alone.
