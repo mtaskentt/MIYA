@@ -16,12 +16,12 @@ Her başarılı satın alma tek bir BNB Smart Chain işlemi içinde iki transfer
 - MIYA decimals 8, ödeme tokeni decimals 18 kontrolü.
 - 1 MIYA = 0.00001 USD referansı; 1 USDT = 100,000 MIYA, USDT 1:1 USD referansına yakın kaldığı sürece.
 - Erken satış tahsisi 15 milyar MIYA; genel proje cüzdanındaki mevcut 75 milyarın içinden.
-- Alıcı başına kümülatif limit 1 milyar MIYA.
+- Tek bir satın alma işlemi için üst limit 1 milyar MIYA; aynı cüzdan ayrı işlemlerle tekrar alım yapabilir, kalan satış tahsisi içinde.
 - Satış envanteri açılıştan önce sözleşmeye fonlanmalı.
 - USDT doğrudan sabit genel proje cüzdanına aktarılır; satış sözleşmesinde ödeme bakiyesi tutulmaz.
 - Hazineye ulaşan USDT miktarı tam olarak beklenen tutarla karşılaştırılır; fee-on-transfer reddedilir.
 - MIYA aynı buy işlemi içinde alıcıya gönderilir; iki transfer atomiktir.
-- nonReentrant, SafeERC20, satış zamanı, tahsis ve alıcı limiti kontrolleri bulunur.
+- nonReentrant, SafeERC20, satış zamanı, tahsis ve işlem başına alım limiti kontrolleri bulunur.
 - Owner yeni alımları duraklatabilir; tamamlanmış alımları geri alamaz.
 - İlk başarılı alımdan sonra iptal kalıcı olarak engellenir. İlk alımdan önce iptal edilirse tüm MIYA envanteri otomatik hazineye döner.
 - Satış sonunda kalan satılmamış MIYA otomatik olarak hazineye döner.
