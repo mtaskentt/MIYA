@@ -54,6 +54,28 @@ describe("MIYAPresale draft", function () {
     await ethers.provider.send("evm_mine", []);
   }
 
+  it("runs the local Hardhat suite with BNB Chain chain ID 56", async function () {
+    assert.equal((await ethers.provider.getNetwork()).chainId, 56n);
+  });
+
+  it("rejects a payment token at any address other than the approved BEP-20 address", async function () {
+    const [owner, project, buyer, treasury] = await ethers.getSigners();
+    const Token = await ethers.getContractFactory("MIYA");
+    const miya = await Token.deploy(owner.address, project.address);
+    await miya.waitForDeployment();
+    const MockUSDT = await ethers.getContractFactory("MockUSDT");
+    const wrongPaymentToken = await MockUSDT.deploy();
+    await wrongPaymentToken.waitForDeployment();
+    const latest = await ethers.provider.getBlock("latest");
+    const start = BigInt(latest.timestamp + 100);
+    const Sale = await ethers.getContractFactory("MIYAPresale");
+    await assert.rejects(
+      Sale.deploy(project.address, await miya.getAddress(), await wrongPaymentToken.getAddress(),
+        treasury.address, PRICE, ALLOCATION, BUYER_CAP, start, start + 3600n),
+      /payment token address not approved/
+    );
+  });
+
   it("quotes 1 payment token as 100,000 MIYA at the configured indicative price", async function () {
     const { sale } = await fixture();
     assert.equal(await sale.quote(USDT_UNIT), 100_000n * MIYA_UNIT);
