@@ -5,6 +5,7 @@ const MIYA_ADDRESS = "0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC";
 const PAYMENT_TOKEN = "0x55d398326f99059fF775485246999027B3197955";
 const EXPECTED_MIYA_SUPPLY = 100_000_000_000n * 10n ** 8n;
 const PRICE_PAYMENT_UNITS_PER_WHOLE_MIYA = 10n ** 13n;
+const APPROVED_BUYER_CAP_WHOLE_MIYA = 1_000_000_000n;
 
 const required = [
   "BSC_RPC_URL",
@@ -75,12 +76,15 @@ async function main() {
   const start = requiredPositiveBigInt("PRESALE_START_UNIX");
   const end = requiredPositiveBigInt("PRESALE_END_UNIX");
   const now = BigInt(Math.floor(Date.now() / 1000));
+  if (buyerCapWholeMiya !== APPROVED_BUYER_CAP_WHOLE_MIYA) {
+    fail("PRESALE_BUYER_CAP_MIYA must equal the founder-approved 1,000,000,000 MIYA.");
+  }
   if (start <= now) fail("PRESALE_START_UNIX must be in the future.");
   if (end <= start) fail("PRESALE_END_UNIX must be later than the start.");
   if (owner === treasury) console.warn("WARNING: owner and treasury are the same address; confirm this intentionally.");
 
   // The currently planned early-sale allocation is 15 billion MIYA.
-  // This is a preflight assumption and must be explicitly reconfirmed before deployment.
+  // This remains a separate founder decision before deployment.
   const allocationWholeMiya = 15_000_000_000n;
   const miyaUnit = 10n ** 8n;
   const allocation = allocationWholeMiya * miyaUnit;
@@ -94,8 +98,8 @@ async function main() {
   console.log("Payment asset: USDT (BEP-20, Binance-Peg representation)");
   console.log("Price parameter: " + PRICE_PAYMENT_UNITS_PER_WHOLE_MIYA.toString() + " payment base units per whole MIYA");
   console.log("Indicative ratio: 1 USDT = 100,000 MIYA when the peg is 1:1");
-  console.log("Presale allocation: " + allocationWholeMiya.toString() + " MIYA");
-  console.log("Buyer cap: " + buyerCapWholeMiya.toString() + " MIYA");
+  console.log("Presale allocation (provisional): " + allocationWholeMiya.toString() + " MIYA");
+  console.log("Founder-approved buyer cap: " + buyerCapWholeMiya.toString() + " MIYA");
   console.log("Owner: " + owner);
   console.log("Treasury: " + treasury);
   console.log("Sale start (Unix): " + start.toString());
