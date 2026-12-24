@@ -21,8 +21,10 @@ The contract is deployed and its source code is verified. This does not mean tha
 
 There is currently:
 - no open presale or public sale;
-- no payment collection or wallet connection;
-- no announced token distribution, liquidity pool or swap trading.
+- no payment collection or sale-related wallet connection;
+- no subsequent public token distribution, liquidity pool or swap trading.
+
+**Initial allocation clarification:** At deployment, the contract constructor minted the initial 25B MIYA founder allocation and 75B MIYA general project allocation to the two constructor-supplied wallet addresses. This initial issuance is distinct from any later public distribution or sale. Current wallet balances have not yet been independently reconciled in this repository.
 
 Do not send funds to anyone claiming to sell MIYA. Official updates are shared through this website and the official community channels listed above.
 
@@ -59,7 +61,7 @@ No price, profit or return is promised. A roadmap item is not a guarantee that t
 
 - [Project roadmap](roadmap.html)
 - [Early-access status](early-access.html)
-- [Token technical draft](TOKEN-TECHNICAL-SPEC.md)
+- [Token technical specification](TOKEN-TECHNICAL-SPEC.md)
 - [Deployed token contract](https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC#code)
 - [Technical & launch readiness report](TECHNICAL-LAUNCH-REPORT.md)
 - [Security threat model & test plan](SECURITY-THREAT-MODEL.md)
