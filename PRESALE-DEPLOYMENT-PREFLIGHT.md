@@ -36,6 +36,7 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [x] Alıcı başına kümülatif üst sınır kurucu tarafından onaylandı: **1.000.000.000 MIYA**.
 - [ ] Satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
 - [ ] Satış sözleşmesinin tam tahsis kadar MIYA alacağı cüzdan bakiyesi ve allowance doğrulandı.
+- [x] Satış tamamlandığında satılmayan MIYA'nın otomatik olarak sabit hazine/genel proje cüzdanına dönmesi; iptalde tüm MIYA envanterinin otomatik dönmesi kod kuralı olarak eklendi (bağımsız inceleme ve test doğrulaması hâlâ gerekli).
 - [ ] Dağıtım cüzdanında yalnızca gerekli gas tutarı var; özel anahtar veya seed phrase hiçbir dosyaya, sohbete ya da CI değişkenine açık metin olarak eklenmedi.
 - [ ] Bağımsız güvenlik incelemesi ve gerekli hukuki/vergi/operasyonel değerlendirme tamamlandı.
 - [ ] Kurucu, sözleşmenin ana ağa dağıtımı için ayrı ve açık yazılı onay verdi.
