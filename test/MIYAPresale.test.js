@@ -240,6 +240,6 @@ describe("MIYAPresale draft", function () {
   it("rejects zero and too-small payment quotes", async function () {
     const { sale } = await fixture();
     await assert.rejects(sale.quote(0n), /zero payment/);
-    await assert.rejects(sale.quote(1n), /payment too small/);
+    await assert.rejects(sale.quote(1n), /payment amount not exact/);
   });
 });
