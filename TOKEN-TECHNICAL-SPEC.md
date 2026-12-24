@@ -11,7 +11,7 @@
 **Kaynak kodu:** BscScan üzerinde doğrulanmış / tam eşleşme.  
 **Bağımsız güvenlik denetimi:** Tamamlanmış olarak beyan edilmemiştir; ayrıca yapılmalıdır.
 
-> Bu belge canlı sözleşme durumunu açıklar. Kaynak kodunun BscScan’de doğrulanması bağımsız güvenlik denetimi anlamına gelmez. Cüzdan bakiyeleri ve ilk tahsislerin zincir üzerindeki güncel durumu, ilgili adreslerin `balanceOf` okumalarıyla ayrıca doğrulanmalıdır.
+> Bu belge canlı sözleşme durumunu açıklar. Sözleşme kurucusu dağıtım sırasında ilk 25 milyar MIYA kurucu tahsisini ve 75 milyar MIYA genel proje tahsisini iki cüzdana basmıştır. Bu ilk tahsis, sonradan yapılacak halka açık token dağıtımı veya satış değildir. Kaynak kodunun BscScan’de doğrulanması bağımsız güvenlik denetimi anlamına gelmez. Cüzdanların güncel bakiyeleri, ilgili adreslerin `balanceOf` okumalarıyla ayrıca doğrulanmalıdır.
 
 ## 1. Canlı sözleşme bilgileri
 
