@@ -18,6 +18,14 @@
 
 BscScan identifies this contract as Binance-Peg BSC-USD and reports 18 decimals. It is a Binance-pegged BSC asset; it must not be described in the MIYA sale UI as Tether-issued USD₮. Tether's current supported-protocols page lists XAU₮, not USD₮, for BNB Smart Chain.
 
+## Founder-approved draft sale price
+
+- Price decision: **1 MIYA = 0.00001 USD** (the agreed nominal USD quote).
+- Payment denomination in the contract/UI: BSC-USD.
+- At a 1:1 BSC-USD/USD reference, this corresponds to **100,000 MIYA per 1 BSC-USD**.
+- With 8 MIYA decimals and 18 payment-token decimals, the contract's `priceUsdtPerMiya` constructor value for this quote is **10,000,000,000,000 (1e13)** payment-token base units per whole MIYA.
+- BSC-USD is a pegged asset and can deviate from USD; the quote is not a guarantee of redemption or market value.
+
 ## Integration rules
 
 1. The presale constructor's payment-token argument must be exactly the address above on chain ID 56.
@@ -26,10 +34,11 @@ BscScan identifies this contract as Binance-Peg BSC-USD and reports 18 decimals.
 4. Do not accept BNB, arbitrary BEP-20 tokens, or a token with a matching symbol but a different contract address.
 5. Keep all purchase and claim actions disabled until deployment, independent review, and explicit launch approval.
 6. Confirm the token contract's live code, decimals, transfer behavior, and current operational status again immediately before any deployment. Do not rely on a ticker or logo alone.
+7. Encode the approved price exactly as documented; independently verify quote calculations and rounding against the 8/18 decimal combination before deployment.
 
 ## Important status
 
-The payment asset choice is a configuration decision only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
+The payment asset and price are configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Buyer cap and sale start/end times remain undecided. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
 
 ## Sources checked
 
