@@ -4,6 +4,7 @@ const { ethers } = require("hardhat");
 describe("MIYAPresale draft", function () {
   const MIYA_UNIT = 10n ** 8n;
   const USDT_UNIT = 10n ** 18n;
+  const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
   const PRICE = 10n ** 13n; // 0.00001 payment token per whole MIYA
   const ALLOCATION = 1_000_000n * MIYA_UNIT;
   const BUYER_CAP = 200_000n * MIYA_UNIT;
@@ -15,8 +16,11 @@ describe("MIYAPresale draft", function () {
     await miya.waitForDeployment();
 
     const MockUSDT = await ethers.getContractFactory("MockUSDT");
-    const usdt = await MockUSDT.deploy();
-    await usdt.waitForDeployment();
+    const usdtImplementation = await MockUSDT.deploy();
+    await usdtImplementation.waitForDeployment();
+    const mockRuntime = await ethers.provider.getCode(await usdtImplementation.getAddress());
+    await ethers.provider.send("hardhat_setCode", [USDT_ADDRESS, mockRuntime]);
+    const usdt = await ethers.getContractAt("MockUSDT", USDT_ADDRESS);
 
     const latest = await ethers.provider.getBlock("latest");
     const start = BigInt(latest.timestamp + 100);
@@ -26,7 +30,7 @@ describe("MIYAPresale draft", function () {
     const sale = await Sale.deploy(
       project.address,
       await miya.getAddress(),
-      await usdt.getAddress(),
+      USDT_ADDRESS,
       treasury.address,
       PRICE,
       ALLOCATION,
