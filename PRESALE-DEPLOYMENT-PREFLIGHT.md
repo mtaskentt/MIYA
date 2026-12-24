@@ -31,7 +31,8 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
 - [ ] Hazine/ödeme alıcısı adresi kurucu tarafından açıkça seçildi ve doğrulandı.
 - [ ] Satış MIYA tahsisi ve fiyat yazılı olarak kesinleştirildi; fiyat hesabı/yuvarlama bağımsız olarak yeniden hesaplandı.
-- [ ] Alıcı başına üst sınır ve satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
+- [x] Alıcı başına kümülatif üst sınır kurucu tarafından onaylandı: **1.000.000.000 MIYA**.
+- [ ] Satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
 - [ ] Satış sözleşmesinin tam tahsis kadar MIYA alacağı cüzdan bakiyesi ve allowance doğrulandı.
 - [ ] Dağıtım cüzdanında yalnızca gerekli gas tutarı var; özel anahtar veya seed phrase hiçbir dosyaya, sohbete ya da CI değişkenine açık metin olarak eklenmedi.
 - [ ] Bağımsız güvenlik incelemesi ve gerekli hukuki/vergi/operasyonel değerlendirme tamamlandı.
@@ -63,8 +64,11 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - 8 MIYA ondalığı ve 18 USDT (BEP-20) ondalığıyla sözleşme fiyat parametresi: `10^13` ödeme-tokeni en küçük birimi / 1 tam MIYA.
 - Binance-Peg USDT'nin USD/USDT değerinden sapabileceği ve bu fiyatın itfa/market değeri garantisi olmadığı kullanıcı arayüzünde ve satış şartlarında açıkça belirtilmeli. BSC'deki bu temsil doğrudan Tether tarafından çıkarılmamıştır.
 
+**Kesinleşen alıcı limiti**
+- Her alıcı için toplam (tek işlem değil, tüm alımların kümülatif toplamı): **1.000.000.000 MIYA**.
+- Sözleşme `buyerCap` parametresiyle bu kümülatif limiti uygular; dağıtım ön kontrolü de yalnızca 1 milyar MIYA değerini kabul eder.
+
 **Henüz karara bağlanmayanlar**
-- Alıcı başına üst sınır: **BEKLEMEDE**
 - Satış başlangıç zamanı: **BEKLEMEDE**
 - Satış bitiş zamanı: **BEKLEMEDE**
 - Satış sözleşmesi sahibi: **KURUCUNUN ONAYI BEKLENİYOR**
@@ -86,7 +90,7 @@ Gerekli ortam değişkenleri:
 - `BSC_RPC_URL`
 - `PRESALE_OWNER`
 - `PRESALE_TREASURY`
-- `PRESALE_BUYER_CAP_MIYA` (tam MIYA adedi)
+- `PRESALE_BUYER_CAP_MIYA` — tam olarak `1000000000`
 - `PRESALE_START_UNIX`
 - `PRESALE_END_UNIX`
 
