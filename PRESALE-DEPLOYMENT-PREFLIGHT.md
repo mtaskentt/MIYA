@@ -75,3 +75,19 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 2. Dağıtım sonrası kontroller tamamlanınca satışın açılması için ikinci, ayrı ve açık yazılı onay gerekir.
 
 **Sonuç:** Fiyat kararı kesinleşti; diğer eksikler tamamlanmadan dağıtım veya satış yapılmaz. Bu belge tek başına dağıtım ya da satış yetkisi vermez.
+
+## 6. Salt-okunur otomatik ön kontrol
+
+`scripts/presale-preflight.js` yalnızca RPC üzerinden okuma yapar; dağıtım, imza, onay, transfer veya satış açma işlemi göndermez. Çalıştırma komutu:
+
+`npm run presale:preflight`
+
+Gerekli ortam değişkenleri:
+- `BSC_RPC_URL`
+- `PRESALE_OWNER`
+- `PRESALE_TREASURY`
+- `PRESALE_BUYER_CAP_MIYA` (tam MIYA adedi)
+- `PRESALE_START_UNIX`
+- `PRESALE_END_UNIX`
+
+Komut chain ID 56'yı, MIYA ve ödeme tokeni sözleşme kodunu, decimals değerlerini, MIYA toplam arzını ve girilen adres/tarih/limit biçimlerini denetler. Ön satış tahsisini mevcut erken satış planındaki 15 milyar MIYA olarak varsayar; bu tahsis de dağıtım öncesi kurucu tarafından yeniden onaylanmalıdır. Bu komutun başarılı olması dağıtım yetkisi vermez ve bağımsız güvenlik incelemesinin yerini tutmaz.
