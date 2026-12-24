@@ -109,9 +109,9 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 ### T7 — Dependency or build compromise
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
-**Current maintenance note (20 December 2026):**
-- The current repository pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. However, OpenZeppelin's security center lists 5.6.1 as the latest release and states security updates are provided to the latest minor. Reassess and test an upgrade to a current maintained 5.x release before any testnet or mainnet decision; do not update versions without rerunning the full test suite and reviewing build changes.
-- The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan a reviewed migration to Hardhat 3 or confirm the supported Hardhat 2 path before production use.
+**Current maintenance note (24 December 2026):**
+- The deployed and verified build pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. As of 24 December 2026, 5.6.1 is the latest audited npm release; 5.7.0 is tagged `dev` and 5.8.0-rc.0 is a prerelease. OpenZeppelin's policy provides routine security updates for the latest minor. Do not change the pinned OpenZeppelin version used to reproduce the deployed BscScan-verified source without a separate source/build review: it may change bytecode and break exact-match verification.
+- The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan and test a migration to Hardhat 3 for future development and any new sale tooling; do not change the deployed token source/build just to upgrade the toolchain.
 
 **Required controls:**
 - Pin dependency versions and compiler version.
