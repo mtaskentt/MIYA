@@ -17,7 +17,7 @@ jobs:
           python - <<'PY'
           from PIL import Image
           from io import BytesIO
-          src = Image.open("file_00000000a67c81f49ade29f87597103f.png").convert("RGB")
+          src = Image.open("a_close_up_studio_style_highly_detailed_realist.png").convert("RGB")
           src = src.resize((512, 512), Image.Resampling.LANCZOS)
           for quality in (88, 84, 80, 76, 72, 68, 64, 60):
               out = BytesIO()
