@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { ethers, artifacts } = require("hardhat");
 
-describe("MIYA token draft", function () {
+describe("MIYA deployed token contract", function () {
   async function deployToken() {
     const [founder, project, recipient, spender] = await ethers.getSigners();
     const factory = await ethers.getContractFactory("MIYA");
@@ -17,7 +17,7 @@ describe("MIYA token draft", function () {
     assert.equal(await token.decimals(), 8n);
   });
 
-  it("creates exactly 100 billion MIYA in the two planned initial allocations", async function () {
+  it("mints exactly 100 billion MIYA across the two constructor-supplied wallets", async function () {
     const { token, founder, project } = await deployToken();
     const unit = 10n ** 8n;
     const founderAmount = 25_000_000_000n * unit;
