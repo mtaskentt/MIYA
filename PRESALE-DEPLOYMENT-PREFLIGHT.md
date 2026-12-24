@@ -12,9 +12,9 @@ Bu belge bir dağıtım talimatı değildir. Kontroller tamamlanmadan, bağıms�
 | Chain ID | 56 |
 | MIYA sözleşmesi | `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC` |
 | MIYA decimals | 8 |
-| Ödeme varlığı | Binance-Peg BSC-USD (USD₮ olarak tanıtılmamalı) |
-| BSC-USD sözleşmesi | `0x55d398326f99059fF775485246999027B3197955` |
-| BSC-USD decimals | 18 |
+| Ödeme varlığı | USDT (BEP-20, Binance-Peg BSC-USD olarak BscScan'de etiketlenir; doğrudan Tether ihracı değildir) |
+| USDT (BEP-20) sözleşmesi | `0x55d398326f99059fF775485246999027B3197955` |
+| USDT (BEP-20) decimals | 18 |
 | Kurucu cüzdanı (mevcut) | `0x73bd0b58020fa9ae0cd01057e7b8125621fe691d` |
 | Proje cüzdanı (mevcut) | `0x0e3336559279168e6942bc44783cd137f64b5f9b` |
 
@@ -25,7 +25,7 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [ ] RPC'nin chain ID değeri tam olarak 56.
 - [ ] MIYA adresinde sözleşme kodu mevcut ve decimals() tam olarak 8.
 - [ ] Ödeme token adresinde sözleşme kodu mevcut ve decimals() tam olarak 18.
-- [ ] Ödeme token adresi yukarıdaki BSC-USD adresiyle karakter karakter aynı.
+- [ ] Ödeme token adresi yukarıdaki USDT (BEP-20) adresiyle karakter karakter aynı.
 - [ ] MIYA sözleşmesinin dağıtım sonrası mint yeteneği olmadığı tekrar doğrulandı.
 - [ ] Satış sözleşmesi kaynak kodu ve derleyici ayarları bağımsız incelemeci tarafından onaylandı.
 - [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
@@ -53,15 +53,15 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - Bu belge özel anahtar, seed phrase veya RPC gizli anahtarı içermez.
 - Kullanıcıdan onay gelmeden token transferi, allowance, ödeme kabulü veya satış açma işlemi yapılmaz.
 - Testlerin başarılı olması bağımsız güvenlik denetimi veya hukuki uygunluk anlamına gelmez.
-- BSC-USD, doğrudan Tether tarafından BNB Chain'de çıkarılmış USD₮ gibi pazarlanmaz.
+- USDT (BEP-20) doğrudan Tether tarafından BNB Chain'de çıkarılmış USD₮ gibi pazarlanmaz; Binance-Peg temsili olduğu açıkça belirtilir.
 
 ## 5. Kurucu kararları ve kalan bilgiler
 
 **Kesinleşen fiyat kararı**
 - 1 MIYA = 0,00001 USD.
-- BSC-USD 1:1 USD referansıyla hesaplandığında 1 BSC-USD = 100.000 MIYA.
-- 8 MIYA ondalığı ve 18 BSC-USD ondalığıyla sözleşme fiyat parametresi: `10^13` ödeme-tokeni en küçük birimi / 1 tam MIYA.
-- BSC-USD'nin USD'den sapabileceği ve bu fiyatın itfa/market değeri garantisi olmadığı kullanıcı arayüzünde ve satış şartlarında açıkça belirtilmeli.
+- USDT (BEP-20) 1:1 USD referansıyla hesaplandığında 1 USDT = 100.000 MIYA.
+- 8 MIYA ondalığı ve 18 USDT (BEP-20) ondalığıyla sözleşme fiyat parametresi: `10^13` ödeme-tokeni en küçük birimi / 1 tam MIYA.
+- Binance-Peg USDT'nin USD/USDT değerinden sapabileceği ve bu fiyatın itfa/market değeri garantisi olmadığı kullanıcı arayüzünde ve satış şartlarında açıkça belirtilmeli. BSC'deki bu temsil doğrudan Tether tarafından çıkarılmamıştır.
 
 **Henüz karara bağlanmayanlar**
 - Alıcı başına üst sınır: **BEKLEMEDE**
