@@ -2,6 +2,7 @@
 pragma solidity 0.8.24;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
@@ -64,6 +65,8 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(miya != address(0) && usdt != address(0), "MIYA: zero token");
         require(treasuryAddress != address(0), "MIYA: zero treasury");
         require(miya != usdt, "MIYA: tokens must differ");
+        require(IERC20Metadata(miya).decimals() == 8, "MIYA: token decimals must be 8");
+        require(IERC20Metadata(usdt).decimals() == 18, "MIYA: USDT decimals must be 18");
         require(price > 0, "MIYA: zero price");
         require(allocation > 0, "MIYA: zero allocation");
         require(perBuyerCap > 0, "MIYA: zero buyer cap");
