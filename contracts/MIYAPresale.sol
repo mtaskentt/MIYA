@@ -9,8 +9,8 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 
 /**
  * @title MIYAPresale
- * @notice Draft fixed-price MIYA sale with escrowed USDT and pull-based claims.
- * @dev Intended for BNB Smart Chain and an 18-decimal USDT token.
+ * @notice Draft fixed-price MIYA sale with escrowed payment and pull-based claims.
+ * @dev Intended for BNB Smart Chain and an 18-decimal payment token.
  *      This contract is not audited and must not be deployed or funded before
  *      independent review, final sale terms, legal review and explicit approval.
  */
@@ -22,13 +22,14 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     IERC20 public immutable miyaToken;
     IERC20 public immutable usdtToken;
     address public immutable treasury;
-    uint256 public immutable priceUsdtPerMiya; // USDT smallest units per 1 whole MIYA
+    uint256 public immutable priceUsdtPerMiya; // payment token smallest units per 1 whole MIYA
     uint256 public immutable saleAllocation;   // MIYA smallest units
     uint256 public immutable buyerCap;         // MIYA smallest units; must be > 0
     uint256 public immutable saleStart;
     uint256 public immutable saleEnd;
 
     uint256 public totalMiyaCommitted;
+    uint256 public totalMiyaClaimed;
     uint256 public totalUsdtEscrowed;
     bool public saleStarted;
     bool public salePaused;
@@ -66,7 +67,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(treasuryAddress != address(0), "MIYA: zero treasury");
         require(miya != usdt, "MIYA: tokens must differ");
         require(IERC20Metadata(miya).decimals() == 8, "MIYA: token decimals must be 8");
-        require(IERC20Metadata(usdt).decimals() == 18, "MIYA: USDT decimals must be 18");
+        require(IERC20Metadata(usdt).decimals() == 18, "MIYA: payment decimals must be 18");
         require(price > 0, "MIYA: zero price");
         require(allocation > 0, "MIYA: zero allocation");
         require(perBuyerCap > 0, "MIYA: zero buyer cap");
@@ -145,6 +146,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         uint256 amount = purchased[msg.sender];
         require(amount > 0 && !tokensClaimed[msg.sender], "MIYA: nothing to claim");
         tokensClaimed[msg.sender] = true;
+        totalMiyaClaimed += amount;
         miyaToken.safeTransfer(msg.sender, amount);
         emit TokensClaimed(msg.sender, amount);
     }
@@ -172,9 +174,11 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(saleFinalized || saleCancelled, "MIYA: sale not resolved");
         require(recipient != address(0), "MIYA: zero recipient");
         uint256 balance = miyaToken.balanceOf(address(this));
-        // After finalization, committed tokens remain reserved for buyers
-        // until they claim. Only the true unsold balance may be withdrawn.
-        uint256 remaining = saleCancelled ? balance : balance - totalMiyaCommitted;
+        // Keep every unclaimed buyer allocation reserved. Claimed tokens are
+        // no longer reserved, so this remains safe across repeated withdrawals.
+        uint256 reservedForBuyers = saleCancelled ? 0 : totalMiyaCommitted - totalMiyaClaimed;
+        require(balance >= reservedForBuyers, "MIYA: buyer inventory deficit");
+        uint256 remaining = balance - reservedForBuyers;
         require(remaining > 0, "MIYA: no unsold tokens");
         miyaToken.safeTransfer(recipient, remaining);
         emit UnsoldTokensWithdrawn(recipient, remaining);
