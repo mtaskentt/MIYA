@@ -43,8 +43,8 @@ describe("MIYAPresale draft", function () {
     return { project, buyer, treasury, other, miya, usdt, sale, start, end };
   }
 
-  async function moveToSaleStart(start) {
-    await ethers.provider.send("evm_setNextBlockTimestamp", [Number(start)]);
+  async function moveTo(timestamp) {
+    await ethers.provider.send("evm_setNextBlockTimestamp", [Number(timestamp)]);
     await ethers.provider.send("evm_mine", []);
   }
 
@@ -58,25 +58,36 @@ describe("MIYAPresale draft", function () {
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
-  it("transfers the exact USDT amount to treasury and MIYA to buyer", async function () {
-    const { project, buyer, treasury, miya, usdt, sale, start } = await fixture();
+  it("escrows USDT and reserves MIYA until the sale is finalized", async function () {
+    const { project, buyer, treasury, miya, usdt, sale, start, end } = await fixture();
     await (await sale.connect(project).openSale()).wait();
-    await moveToSaleStart(start);
+    await moveTo(start);
 
     const miyaOut = 100_000n * MIYA_UNIT;
     await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
 
-    assert.equal(await usdt.balanceOf(treasury.address), USDT_UNIT);
-    assert.equal(await miya.balanceOf(buyer.address), miyaOut);
+    assert.equal(await usdt.balanceOf(await sale.getAddress()), USDT_UNIT);
+    assert.equal(await usdt.balanceOf(treasury.address), 0n);
+    assert.equal(await miya.balanceOf(buyer.address), 0n);
     assert.equal(await sale.purchased(buyer.address), miyaOut);
-    assert.equal(await sale.totalMiyaSold(), miyaOut);
-    assert.equal(await sale.totalUsdtRaised(), USDT_UNIT);
+    assert.equal(await sale.contributions(buyer.address), USDT_UNIT);
+    assert.equal(await sale.totalMiyaCommitted(), miyaOut);
+    assert.equal(await sale.totalUsdtEscrowed(), USDT_UNIT);
+
+    await moveTo(end + 1n);
+    await (await sale.connect(project).finalizeSale()).wait();
+    await (await sale.connect(buyer).claimTokens()).wait();
+    await (await sale.connect(project).withdrawProceeds()).wait();
+
+    assert.equal(await miya.balanceOf(buyer.address), miyaOut);
+    assert.equal(await usdt.balanceOf(treasury.address), USDT_UNIT);
+    assert.equal(await usdt.balanceOf(await sale.getAddress()), 0n);
   });
 
   it("enforces the per-buyer cap", async function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
-    await moveToSaleStart(start);
+    await moveTo(start);
 
     await (await sale.connect(buyer).buy(2n * USDT_UNIT)).wait();
     await assert.rejects(sale.connect(buyer).buy(1n * USDT_UNIT), /buyer cap exceeded/);
@@ -86,14 +97,28 @@ describe("MIYAPresale draft", function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
     await (await sale.connect(project).pauseSale()).wait();
-    await moveToSaleStart(start);
+    await moveTo(start);
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
+  });
+
+  it("allows a buyer to reclaim escrowed USDT if the owner cancels", async function () {
+    const { project, buyer, usdt, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+    await (await sale.connect(project).cancelSale()).wait();
+    await (await sale.connect(buyer).claimRefund()).wait();
+
+    assert.equal(await usdt.balanceOf(buyer.address), 10n * USDT_UNIT);
+    assert.equal(await usdt.balanceOf(await sale.getAddress()), 0n);
+    assert.equal(await sale.refunded(buyer.address), true);
+    await assert.rejects(sale.connect(buyer).claimRefund(), /nothing to refund/);
   });
 
   it("closes permanently and lets owner withdraw unsold inventory", async function () {
     const { project, other, miya, sale } = await fixture();
     await (await sale.connect(project).openSale()).wait();
-    await (await sale.connect(project).closeSale()).wait();
+    await (await sale.connect(project).cancelSale()).wait();
     const before = await miya.balanceOf(other.address);
     await (await sale.connect(project).withdrawUnsold(other.address)).wait();
     assert.equal((await miya.balanceOf(other.address)) - before, ALLOCATION);
