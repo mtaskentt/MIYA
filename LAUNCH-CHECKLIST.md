@@ -1,20 +1,20 @@
-# MIYA — Dağıtım Öncesi Kontrol Listesi
+# MIYA — Lansman Hazırlık Kontrol Listesi
 
-Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlanıp kanıtı kontrol edilene kadar işaretlenmemelidir. Hiçbir madde token dağıtımına veya satışın açılmasına otomatik izin vermez.
+Bu kontrol listesi mevcut durumu ve satış öncesi kalan işleri izler. Kutular yalnızca tamamlandığı kanıtlanan işler için işaretlenir. Sözleşmenin dağıtılmış olması token transferine, satışa veya likidite işlemlerine otomatik izin vermez.
 
 ## A. Proje bilgileri ve token parametreleri
-- [ ] Token adı MIYA ve sembolü MIYA son kez doğrulandı.
-- [ ] BNB Smart Chain ağı ve kullanılacak ağ/chain ID bilgisi doğrulandı.
+- [x] Token adı MIYA ve sembolü MIYA doğrulandı.
+- [x] BNB Smart Chain ağı ve ana ağ bilgisi doğrulandı.
 - [x] Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirildi ve taslak sözleşmeye uygulandı; derleme kontrolü başarılı.
-- [ ] 100.000.000.000 MIYA toplam arzı ve mint bulunmaması şartı teknik tasarıma işlendi.
-- [ ] İki cüzdanlı plan (25B kurucu + 75B genel proje) yazılı olarak doğrulandı.
-- [ ] Genel proje cüzdanındaki 10B / 15B / 50B alt tahsislerin tek bir 75B proje tahsisinin parçaları olduğu teyit edildi.
+- [x] 100.000.000.000 MIYA sabit toplam arzı ve dağıtım sonrası mint fonksiyonu bulunmaması doğrulanmış sözleşmede yer alıyor.
+- [x] İki cüzdanlı tahsis yapısı (25B kurucu + 75B genel proje) proje planında tanımlandı; güncel zincir bakiyeleri ayrıca doğrulanmalı.
+- [x] 10B / 15B / 50B alt tahsislerinin tek 75B genel proje payının parçaları olduğu belgelendi.
 - [ ] Cüzdan adresleri güvenli biçimde oluşturuldu ve sahiplikleri bağımsız şekilde doğrulandı.
 - [ ] Özel anahtarların paylaşılmadığı ve güvenli saklama/kurtarma yöntemi belgelendi.
 
 ## B. Akıllı sözleşme — geliştirme ve test
 - [ ] Güvenlik tehdit modeli ve test planındaki tüm maddeler geliştirici ve bağımsız incelemeci tarafından ele alındı.
-- [ ] İlk sözleşme kaynak kodu taslağı depoya eklendi ve derlendi; nihai kaynak kod incelemesi bekleniyor.
+- [x] Token sözleşmesi kaynak kodu dağıtıldı ve BscScan üzerinde doğrulandı; bağımsız güvenlik incelemesi hâlâ bekleniyor.
 - [x] Toplam arz ve 25B/75B ilk tahsisleri için yerel otomatik test yazıldı ve CI'da başarılı oldu.
 - [x] ABI kontrolü, sonradan token basma (mint) fonksiyonunun dışa açık bir fonksiyon olmadığını doğruladı; bağımsız kaynak incelemesi hâlâ gerekli.
 - [ ] Gizli vergi, kara liste, beklenmeyen yönetici veya sınırsız harcama fonksiyonu bulunmadığı incelendi.
@@ -22,7 +22,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [x] Bakiye, allowance ve transferFrom dahil genişletilmiş standart uyumluluk testleri CI'da başarılı.
 - [ ] Test ağı denemeleri tamamlandı ve sonuçları kaydedildi.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı; bulgular giderildi veya açıkça belgelendi.
-- [ ] Kaynak kod doğrulama adımları hazırlandı.
+- [x] Sözleşme kaynak kodu BscScan üzerinde doğrulandı; bu işlem bağımsız güvenlik denetimi değildir.
 - [x] Sabitlenmiş derleyici/kütüphane yapılandırmasıyla otomatik derleme başarıyla tamamlandı (GitHub Actions runs 50542614277 ve 50542813079).
 - [x] Toplam 12 yerel otomatik test (kurucu/proje cüzdan adres kontrolleri ve sonsuz allowance dahil) GitHub Actions run 50544621340 üzerinde başarılı.
 
@@ -37,7 +37,7 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 - [ ] Gerekli hukuki, vergi, tüketici ve veri koruma incelemeleri tamamlandı.
 
 ## D. Kullanıcı bilgilendirmesi ve güven
-- [ ] Resmî sözleşme adresi ve ağ bilgisi birlikte yayımlandı (yalnızca dağıtımdan sonra).
+- [x] Resmî sözleşme adresi ve ağ bilgisi resmî web sitesinde birlikte yayımlandı.
 - [ ] Sahte hesap, sahte sözleşme ve sahte ödeme talebi uyarısı yayımlandı.
 - [ ] Trust Wallet ve diğer uyumlu cüzdanlarda token görüntüleme yönergesi hazırlandı.
 - [ ] Web sitesindeki tüm bilgiler gerçek durumla eşleşiyor.
@@ -46,9 +46,9 @@ Bu kontrol listesi hazırlık içindir. Kutular, ilgili iş gerçekten tamamlan�
 ## E. Ayrı onay kapıları
 - [ ] Teknik rapor ve güvenlik incelemesi kurucu tarafından incelendi.
 - [ ] Tüm adresler, ağ bilgileri ve işlem tutarları bağımsız olarak tekrar kontrol edildi.
-- [ ] Ana ağ sözleşme dağıtımı için ayrıca açık yazılı onay verildi.
+- [x] BNB Smart Chain ana ağ sözleşme dağıtımı tamamlandı ve kaynak kodu doğrulandı.
 - [ ] Token dağıtımı/transferi için ayrıca açık yazılı onay verildi.
 - [ ] Satışın açılması ve ödeme kabulü için ayrıca açık yazılı onay verildi.
 - [ ] Likidite oluşturma veya swap işlemlerine geçmek için ayrıca açık yazılı onay verildi.
 
-**Önemli:** Bu liste bir hazırlık aracıdır. Teknik raporun incelenmesi, güvenlik incelemesinin tamamlanması ve ilgili işlem için ayrı açık yazılı onay alınması olmadan ana ağ dağıtımı yapılmamalıdır. Satış, token transferi, ödeme kabulü, likidite ve takas işlemleri birbirinden ayrı onay gerektirir.
+**Önemli:** MIYA sözleşmesi BNB Smart Chain ana ağında zaten dağıtılmış ve kaynak kodu BscScan üzerinde doğrulanmıştır. Bu, bağımsız güvenlik denetimi değildir. İlave token transferi, erken satış, ödeme kabulü, likidite ve takas işlemleri ayrı ayrı incelenmeli ve her biri için önceden açık yazılı kurucu onayı alınmalıdır.
