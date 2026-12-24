@@ -49,7 +49,7 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 - Buyer claims are pull-based and protected against duplicate claims.
 - Refunds are pull-based after cancellation.
 - Proceeds are unavailable until finalization.
-- Unsold-token withdrawal preserves unclaimed buyer allocations.
+- Unsold MIYA is now returned automatically to the immutable treasury during finalization; unclaimed buyer allocations remain reserved. On cancellation, the complete MIYA inventory is returned automatically to treasury.
 - Purchase actions are absent/disabled in the current preparation page.
 
 ## Founder decisions recorded after latest review
@@ -57,6 +57,10 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 - Buyer cap is now explicitly approved: **1,000,000,000 MIYA cumulatively per buyer wallet**.
 - The read-only deployment preflight now rejects any buyer-cap value other than exactly 1,000,000,000 MIYA.
 - This does not settle the sale start/end times, final allocation, owner/treasury addresses, cancellation policy, or independent review requirement.
+
+## Automatic return of unsold MIYA (draft change)
+
+On successful finalization, the contract transfers `inventory balance - unclaimed buyer reservations` directly to the immutable treasury in the same transaction. On cancellation, it transfers the entire MIYA inventory to treasury because buyers receive USDT refunds instead of MIYA. There is no owner-selected recipient and no separate withdrawal call. If the token transfer fails, the finalization/cancellation transaction reverts atomically. Buyer claim balances remain in the contract after normal finalization.
 
 ## Latest automated verification
 
