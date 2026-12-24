@@ -211,6 +211,15 @@ describe("MIYAPresale draft", function () {
     await assert.rejects(sale.connect(other).withdrawUnsold(buyer.address));
   });
 
+  it("allows any account to finalize after the sale deadline", async function () {
+    const { project, other, sale, start, end } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await moveTo(start);
+    await moveTo(end + 1n);
+    await (await sale.connect(other).finalizeSale()).wait();
+    assert.equal(await sale.saleFinalized(), true);
+  });
+
   it("cannot finalize early unless the full allocation is sold", async function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
