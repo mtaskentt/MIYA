@@ -171,7 +171,10 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     function withdrawUnsold(address recipient) external onlyOwner nonReentrant {
         require(saleFinalized || saleCancelled, "MIYA: sale not resolved");
         require(recipient != address(0), "MIYA: zero recipient");
-        uint256 remaining = miyaToken.balanceOf(address(this));
+        uint256 balance = miyaToken.balanceOf(address(this));
+        // After finalization, committed tokens remain reserved for buyers
+        // until they claim. Only the true unsold balance may be withdrawn.
+        uint256 remaining = saleCancelled ? balance : balance - totalMiyaCommitted;
         require(remaining > 0, "MIYA: no unsold tokens");
         miyaToken.safeTransfer(recipient, remaining);
         emit UnsoldTokensWithdrawn(recipient, remaining);
