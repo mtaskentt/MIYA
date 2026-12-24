@@ -31,7 +31,8 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [x] Satış sözleşmesi sahibi: kurucunun onayıyla genel proje cüzdanı `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
 - [x] Hazine/USDT ödeme alıcısı: aynı genel proje cüzdanı `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
 - [x] Kurucu cüzdanı `0x73bd0b58020fa9ae0cd01057e7b8125621fe691d` satış yönetimi ve hazine alıcısı değildir; şahsi 25 milyar MIYA tahsisi/yatırımı için ayrı tutulur.
-- [ ] Satış MIYA tahsisi ve fiyat yazılı olarak kesinleştirildi; fiyat hesabı/yuvarlama bağımsız olarak yeniden hesaplandı.
+- [x] Erken satış tahsisi kurucu tarafından onaylandı: **15.000.000.000 MIYA**; bu miktar genel proje cüzdanındaki 75 milyar MIYA'dan ayrılır, toplam arza ek değildir.
+- [ ] Satış fiyatı ve tahsis için zincir üstü parametreler bağımsız olarak yeniden hesaplandı/doğrulandı.
 - [x] Alıcı başına kümülatif üst sınır kurucu tarafından onaylandı: **1.000.000.000 MIYA**.
 - [ ] Satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
 - [ ] Satış sözleşmesinin tam tahsis kadar MIYA alacağı cüzdan bakiyesi ve allowance doğrulandı.
@@ -69,6 +70,12 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - Her alıcı için toplam (tek işlem değil, tüm alımların kümülatif toplamı): **1.000.000.000 MIYA**.
 - Sözleşme `buyerCap` parametresiyle bu kümülatif limiti uygular; dağıtım ön kontrolü de yalnızca 1 milyar MIYA değerini kabul eder.
 
+**Kesinleşen erken satış tahsisi**
+- Erken satışa ayrılan miktar: **15.000.000.000 MIYA (15 milyar)**.
+- Bu miktar genel proje cüzdanındaki 75 milyar MIYA'nın içindedir; yeni token basımı veya toplam arza ek değildir.
+- Genel proje cüzdanındaki planlanan kalan dağılım: 10 milyar MIYA ödül/reklam/kampanyalar, 50 milyar MIYA halka satış/piyasa tahsisi.
+- Kurucunun ayrı 25 milyar MIYA tahsisi erken satış envanterine dahil değildir.
+
 **Henüz karara bağlanmayanlar**
 - Satış başlangıç zamanı: **BEKLEMEDE**
 - Satış bitiş zamanı: **BEKLEMEDE**
@@ -80,7 +87,7 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 1. Dağıtım için kurucudan ayrı ve açık yazılı onay gerekir.
 2. Dağıtım sonrası kontroller tamamlanınca satışın açılması için ikinci, ayrı ve açık yazılı onay gerekir.
 
-**Sonuç:** Fiyat kararı kesinleşti; diğer eksikler tamamlanmadan dağıtım veya satış yapılmaz. Bu belge tek başına dağıtım ya da satış yetkisi vermez.
+**Sonuç:** Fiyat, alıcı limiti ve 15 milyar MIYA erken satış tahsisi kesinleşti; tarihler, bağımsız inceleme ve diğer eksikler tamamlanmadan dağıtım veya satış yapılmaz. Bu belge tek başına dağıtım ya da satış yetkisi vermez.
 
 ## 6. Salt-okunur otomatik ön kontrol
 
@@ -96,4 +103,4 @@ Gerekli ortam değişkenleri:
 - `PRESALE_START_UNIX`
 - `PRESALE_END_UNIX`
 
-Komut chain ID 56'yı, MIYA ve ödeme tokeni sözleşme kodunu, decimals değerlerini, MIYA toplam arzını ve girilen adres/tarih/limit biçimlerini denetler. Ön satış tahsisini mevcut erken satış planındaki 15 milyar MIYA olarak varsayar; bu tahsis de dağıtım öncesi kurucu tarafından yeniden onaylanmalıdır. Bu komutun başarılı olması dağıtım yetkisi vermez ve bağımsız güvenlik incelemesinin yerini tutmaz.
+Komut chain ID 56'yı, MIYA ve ödeme tokeni sözleşme kodunu, decimals değerlerini, MIYA toplam arzını ve girilen adres/tarih/limit biçimlerini denetler. Erken satış tahsisi kurucu tarafından onaylanmıştır ve 15 milyar MIYA olarak sabitlenmiştir. Bu komutun başarılı olması dağıtım yetkisi vermez ve bağımsız güvenlik incelemesinin yerini tutmaz.
