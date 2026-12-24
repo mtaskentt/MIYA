@@ -9,9 +9,9 @@ describe("MIYAPresale draft", function () {
   const BUYER_CAP = 200_000n * MIYA_UNIT;
 
   async function fixture() {
-    const [owner, buyer, treasury, other] = await ethers.getSigners();
+    const [owner, project, buyer, treasury, other] = await ethers.getSigners();
     const Token = await ethers.getContractFactory("MIYA");
-    const miya = await Token.deploy(owner.address, owner.address);
+    const miya = await Token.deploy(owner.address, project.address);
     await miya.waitForDeployment();
 
     const MockUSDT = await ethers.getContractFactory("MockUSDT");
@@ -24,7 +24,7 @@ describe("MIYAPresale draft", function () {
 
     const Sale = await ethers.getContractFactory("MIYAPresale");
     const sale = await Sale.deploy(
-      owner.address,
+      project.address,
       await miya.getAddress(),
       await usdt.getAddress(),
       treasury.address,
@@ -36,11 +36,11 @@ describe("MIYAPresale draft", function () {
     );
     await sale.waitForDeployment();
 
-    await (await miya.transfer(await sale.getAddress(), ALLOCATION)).wait();
+    await (await miya.connect(project).transfer(await sale.getAddress(), ALLOCATION)).wait();
     await (await usdt.mint(buyer.address, 10n * USDT_UNIT)).wait();
     await (await usdt.connect(buyer).approve(await sale.getAddress(), 10n * USDT_UNIT)).wait();
 
-    return { owner, buyer, treasury, other, miya, usdt, sale, start, end };
+    return { project, buyer, treasury, other, miya, usdt, sale, start, end };
   }
 
   async function moveToSaleStart(start) {
@@ -59,8 +59,8 @@ describe("MIYAPresale draft", function () {
   });
 
   it("transfers the exact USDT amount to treasury and MIYA to buyer", async function () {
-    const { owner, buyer, treasury, miya, usdt, sale, start } = await fixture();
-    await (await sale.connect(owner).openSale()).wait();
+    const { project, buyer, treasury, miya, usdt, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
     await moveToSaleStart(start);
 
     const miyaOut = 100_000n * MIYA_UNIT;
@@ -74,8 +74,8 @@ describe("MIYAPresale draft", function () {
   });
 
   it("enforces the per-buyer cap", async function () {
-    const { owner, buyer, sale, start } = await fixture();
-    await (await sale.connect(owner).openSale()).wait();
+    const { project, buyer, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
     await moveToSaleStart(start);
 
     await (await sale.connect(buyer).buy(2n * USDT_UNIT)).wait();
@@ -83,23 +83,20 @@ describe("MIYAPresale draft", function () {
   });
 
   it("blocks purchases while paused", async function () {
-    const { owner, buyer, sale, start } = await fixture();
-    await (await sale.connect(owner).openSale()).wait();
-    await (await sale.connect(owner).pauseSale()).wait();
+    const { project, buyer, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await (await sale.connect(project).pauseSale()).wait();
     await moveToSaleStart(start);
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
   it("closes permanently and lets owner withdraw unsold inventory", async function () {
-    const { owner, other, miya, sale } = await fixture();
-    await (await sale.connect(owner).openSale()).wait();
-    await (await sale.connect(owner).closeSale()).wait();
+    const { project, other, miya, sale } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await (await sale.connect(project).closeSale()).wait();
     const before = await miya.balanceOf(other.address);
-    await (await sale.connect(owner).withdrawUnsold(other.address)).wait();
-    assert.equal(
-      (await miya.balanceOf(other.address)) - before,
-      ALLOCATION
-    );
-    await assert.rejects(sale.connect(owner).openSale(), /cannot open/);
+    await (await sale.connect(project).withdrawUnsold(other.address)).wait();
+    assert.equal((await miya.balanceOf(other.address)) - before, ALLOCATION);
+    await assert.rejects(sale.connect(project).openSale(), /cannot open/);
   });
 });
