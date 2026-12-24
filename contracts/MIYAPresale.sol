@@ -128,7 +128,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(block.timestamp >= saleStart && block.timestamp <= saleEnd, "MIYA: outside sale");
         uint256 miyaAmount = quote(usdtAmount);
         require(totalMiyaCommitted + miyaAmount <= saleAllocation, "MIYA: allocation exceeded");
-        require(purchased[msg.sender] + miyaAmount <= buyerCap, "MIYA: buyer cap exceeded");
+        require(miyaAmount <= buyerCap, "MIYA: per-transaction cap exceeded");
         require(miyaToken.balanceOf(address(this)) >= saleAllocation - totalMiyaCommitted,
             "MIYA: inventory not funded");
 
