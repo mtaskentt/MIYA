@@ -55,6 +55,6 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 ## Decision
 
 **Do not merge as production-ready, deploy, fund, approve, or open the sale yet.**
-The successful local CI run is useful evidence for compilation and unit tests only. It is not a security audit, live-token integration test, legal review, or launch approval.
+The successful local CI run is useful evidence for compilation and unit tests only. It is not a security audit, live-token integration test, legal review, or launch approval. Constructor enforcement is a newly added mitigation, not a substitute for independent review.
 
 Before deployment: resolve all HIGH findings, finish MEDIUM actions, finalize buyer cap and dates, independently review the complete source and deployment configuration, and obtain separate written founder approvals for deployment and later sale opening.
