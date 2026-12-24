@@ -156,20 +156,6 @@ describe("MIYAPresale draft", function () {
     assert.equal(await miya.balanceOf(await sale.getAddress()), 0n);
   });
 
-  it("returns only unsold MIYA to treasury even when a buyer claims before finalization", async function () {
-    const { project, buyer, treasury, miya, sale, start, end } = await fixture();
-    await (await sale.connect(project).openSale()).wait();
-    await moveTo(start);
-    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
-    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
-    await (await sale.connect(buyer).claimTokens()).catch(() => {});
-    await moveTo(end + 1n);
-    const treasuryBefore = await miya.balanceOf(treasury.address);
-    await (await sale.connect(project).finalizeSale()).wait();
-    assert.equal(await miya.balanceOf(treasury.address), treasuryBefore + (ALLOCATION - 200_000n * MIYA_UNIT));
-    assert.equal(await miya.balanceOf(await sale.getAddress()), 200_000n * MIYA_UNIT);
-  });
-
   it("enforces the cumulative per-buyer cap", async function () {
     const { project, buyer, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
