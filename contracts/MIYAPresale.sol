@@ -19,7 +19,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     uint256 private constant MIYA_UNIT = 1e8;
     uint256 private constant BNB_CHAIN_ID = 56;
-    address private constant APPROVED_BEP20_USDT = address(uint160(0x55d398326f99059ff775485246999027b3197955));
+    address private constant APPROVED_BEP20_USDT = 0x55d398326f99059fF775485246999027B3197955;
 
     IERC20 public immutable miyaToken;
     IERC20 public immutable usdtToken;
@@ -110,9 +110,6 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     function finalizeSale() external {
         require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot finalize");
-        // Anyone may finalize after the deadline so buyers are not trapped if
-        // the owner becomes unavailable. Early sell-out finalization remains
-        // owner-controlled.
         if (block.timestamp <= saleEnd) {
             require(msg.sender == owner(), "MIYA: only owner before end");
             require(totalMiyaCommitted == saleAllocation, "MIYA: sale not complete");
@@ -194,8 +191,6 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(saleFinalized || saleCancelled, "MIYA: sale not resolved");
         require(recipient != address(0), "MIYA: zero recipient");
         uint256 balance = miyaToken.balanceOf(address(this));
-        // Keep every unclaimed buyer allocation reserved. Claimed tokens are
-        // no longer reserved, so this remains safe across repeated withdrawals.
         uint256 reservedForBuyers = saleCancelled ? 0 : totalMiyaCommitted - totalMiyaClaimed;
         require(balance >= reservedForBuyers, "MIYA: buyer inventory deficit");
         uint256 remaining = balance - reservedForBuyers;
