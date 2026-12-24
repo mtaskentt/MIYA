@@ -1,0 +1,69 @@
+# MIYA Presale — Dağıtım Öncesi Teknik Kontrol
+
+**Durum: TASLAK / DAĞITILMADI / SATIŞ KAPALI**
+
+Bu belge bir dağıtım talimatı değildir. Kontroller tamamlanmadan, bağımsız inceleme yapılmadan ve kurucudan ayrı yazılı onay alınmadan ana ağa dağıtım yapılmayacaktır.
+
+## 1. Sabit ağ ve token adresleri
+
+| Alan | Beklenen değer |
+|---|---|
+| Ağ | BNB Smart Chain Mainnet |
+| Chain ID | 56 |
+| MIYA sözleşmesi | `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC` |
+| MIYA decimals | 8 |
+| Ödeme varlığı | Binance-Peg BSC-USD (USD₮ olarak tanıtılmamalı) |
+| BSC-USD sözleşmesi | `0x55d398326f99059fF775485246999027B3197955` |
+| BSC-USD decimals | 18 |
+| Kurucu cüzdanı (mevcut) | `0x73bd0b58020fa9ae0cd01057e7b8125621fe691d` |
+| Proje cüzdanı (mevcut) | `0x0e3336559279168e6942bc44783cd137f64b5f9b` |
+
+Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode`, `decimals()` kontrolleriyle yeniden doğrulanmalıdır. Sadece bu belgedeki metne güvenilmemelidir.
+
+## 2. Dağıtım öncesi zorunlu durdurma kontrolleri
+
+- [ ] RPC'nin chain ID değeri tam olarak 56.
+- [ ] MIYA adresinde sözleşme kodu mevcut ve decimals() tam olarak 8.
+- [ ] Ödeme token adresinde sözleşme kodu mevcut ve decimals() tam olarak 18.
+- [ ] Ödeme token adresi yukarıdaki BSC-USD adresiyle karakter karakter aynı.
+- [ ] MIYA sözleşmesinin dağıtım sonrası mint yeteneği olmadığı tekrar doğrulandı.
+- [ ] Satış sözleşmesi kaynak kodu ve derleyici ayarları bağımsız incelemeci tarafından onaylandı.
+- [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
+- [ ] Hazine/ödeme alıcısı adresi kurucu tarafından açıkça seçildi ve doğrulandı.
+- [ ] Satış MIYA tahsisi, alıcı üst sınırı, birim fiyat ve başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
+- [ ] Fiyat hesabı, küsurat/yuvarlama ve en küçük ödeme tutarı bağımsız olarak yeniden hesaplandı.
+- [ ] Satış sözleşmesinin tam tahsis kadar MIYA alacağı cüzdan bakiyesi ve allowance doğrulandı.
+- [ ] Dağıtım cüzdanında yalnızca gerekli gas tutarı var; özel anahtar veya seed phrase hiçbir dosyaya, sohbete ya da CI değişkenine açık metin olarak eklenmedi.
+- [ ] Bağımsız güvenlik incelemesi ve gerekli hukuki/vergi/operasyonel değerlendirme tamamlandı.
+- [ ] Kurucu, sözleşmenin ana ağa dağıtımı için ayrı ve açık yazılı onay verdi.
+
+## 3. Dağıtım sonrası, satış açılmadan önce
+
+- [ ] Dağıtılan satış sözleşmesi adresi ve constructor parametreleri ikinci kişi tarafından doğrulandı.
+- [ ] BscScan kaynak kodu aynı compiler, optimizer ve constructor argümanlarıyla doğrulandı.
+- [ ] Owner, treasury, token adresleri, decimals, fiyat, tahsis, buyer cap ve zamanlar zincirden tekrar okundu.
+- [ ] MIYA tahsisi satış sözleşmesine aktarıldı; bakiye ve allowance değil, gerçek sözleşme bakiyesi kontrol edildi.
+- [ ] MetaMask bağlantısı, yanlış ağ uyarısı, fiyat teklifi ve salt-okunur ekranlar test edildi.
+- [ ] Küçük tutarlı testler yalnızca ayrı test ağında ve test tokenlarıyla tamamlandı.
+- [ ] Satışın açılması için kurucudan ikinci, ayrı ve açık yazılı onay alındı.
+
+## 4. Kesinlikle yapılmayacaklar
+
+- Ana ağda bu taslak dosyadan otomatik dağıtım yapılmaz.
+- Bu belge özel anahtar, seed phrase veya RPC gizli anahtarı içermez.
+- Kullanıcıdan onay gelmeden token transferi, allowance, ödeme kabulü veya satış açma işlemi yapılmaz.
+- Testlerin başarılı olması bağımsız güvenlik denetimi veya hukuki uygunluk anlamına gelmez.
+- BSC-USD, doğrudan Tether tarafından BNB Chain'de çıkarılmış USD₮ gibi pazarlanmaz.
+
+## 5. Henüz kesinleşmemiş kurucu kararları
+
+Aşağıdaki değerler bilerek boş bırakılmıştır; eski konuşmalardaki hedefler nihai satış şartı kabul edilmez.
+
+- Nihai fiyat: **BEKLEMEDE**
+- Alıcı başına üst sınır: **BEKLEMEDE**
+- Satış başlangıç zamanı: **BEKLEMEDE**
+- Satış bitiş zamanı: **BEKLEMEDE**
+- Satış sözleşmesi sahibi: **KURUCUNUN ONAYI BEKLENİYOR**
+- Hazine/ödeme alıcısı: **KURUCUNUN ONAYI BEKLENİYOR**
+
+**Sonuç:** Bu kontrol dosyası hazırlık ve hata önleme içindir. Tek başına dağıtım veya satış yetkisi vermez.
