@@ -1,11 +1,6 @@
 name: Prepare MetaMask logo
 run-name: Optimize original MIYA mascot for MetaMask
-on:
-  push:
-    paths:
-      - 'file_00000000a67c81f49ade29f87597103f.png'
-      - '.github/workflows/prepare-metamask-logo.yml'
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 permissions:
   contents: write
 jobs:
