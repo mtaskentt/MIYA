@@ -2,11 +2,12 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token contract build and local test configuration",
+  "description": "MIYA BEP-20 token build, tests, and presale deployment",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "presale:preflight": "node scripts/presale-preflight.js"
+    "presale:preflight": "node scripts/presale-preflight.js",
+    "presale:deploy": "hardhat run scripts/deploy-presale.js --network bsc"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
