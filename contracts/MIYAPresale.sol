@@ -69,6 +69,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     function openSale() external onlyOwner {
         require(!saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot open");
+        require(miyaToken.balanceOf(address(this)) >= saleAllocation, "MIYA: inventory not funded");
         saleStarted = true;
         emit SaleOpened();
     }
