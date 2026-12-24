@@ -6,8 +6,8 @@ describe("MIYAPresale instant delivery", function () {
   const USDT_UNIT = 10n ** 18n;
   const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
   const PRICE = 10n ** 13n;
-  const ALLOCATION = 1_000_000n * MIYA_UNIT;
-  const BUYER_CAP = 200_000n * MIYA_UNIT;
+  const ALLOCATION = 15_000_000_000n * MIYA_UNIT;
+  const BUYER_CAP = 1_000_000_000n * MIYA_UNIT;
 
   async function fixture({ fundInventory = true } = {}) {
     await ethers.provider.send("hardhat_reset", []);
@@ -24,14 +24,14 @@ describe("MIYAPresale instant delivery", function () {
     const usdt = await ethers.getContractAt("MockUSDT", USDT_ADDRESS);
     const latest = await ethers.provider.getBlock("latest");
     const start = BigInt(latest.timestamp + 100);
-    const end = start + 3600n;
+    const end = start + 365n * 24n * 60n * 60n;
     const Sale = await ethers.getContractFactory("MIYAPresale");
     const sale = await Sale.deploy(project.address, await miya.getAddress(), USDT_ADDRESS,
       treasury.address, PRICE, ALLOCATION, BUYER_CAP, start, end);
     await sale.waitForDeployment();
     if (fundInventory) await (await miya.connect(project).transfer(await sale.getAddress(), ALLOCATION)).wait();
-    await (await usdt.mint(buyer.address, 10n * USDT_UNIT)).wait();
-    await (await usdt.connect(buyer).approve(await sale.getAddress(), 10n * USDT_UNIT)).wait();
+    await (await usdt.mint(buyer.address, 20_000n * USDT_UNIT)).wait();
+    await (await usdt.connect(buyer).approve(await sale.getAddress(), 20_000n * USDT_UNIT)).wait();
     return { owner, project, buyer, treasury, other, miya, usdt, sale, start, end };
   }
 
@@ -55,7 +55,7 @@ describe("MIYAPresale instant delivery", function () {
     const start = BigInt(latest.timestamp + 100);
     const Sale = await ethers.getContractFactory("MIYAPresale");
     await assert.rejects(Sale.deploy(project.address, await miya.getAddress(), await wrong.getAddress(),
-      treasury.address, PRICE, ALLOCATION, BUYER_CAP, start, start + 3600n), /payment token address not approved/);
+      treasury.address, PRICE, ALLOCATION, BUYER_CAP, start, start + 365n * 24n * 60n * 60n), /payment token address not approved/);
   });
 
   it("requires the same approved wallet to own the sale and receive USDT", async function () {
