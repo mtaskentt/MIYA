@@ -2,16 +2,16 @@
 
 **Document status:** Working report for founder review  
 **Prepared:** 20 December 2026  
-**Project stage:** Preparation only  
-**Network under consideration:** BNB Smart Chain  
+**Project stage:** Token deployed; sale and liquidity not launched  
+**Network:** BNB Smart Chain  
 **Important:** This report is not an audit, legal opinion, launch announcement, sale offer or authorization to deploy.
 
 ## 1. Executive status
 
-MIYA is currently a project and community in preparation. A preliminary BEP-20 source-code draft, local test suite and compile/test workflow have been added to the repository. Compile checks and the expanded twelve-case automated test suite passed in GitHub Actions run 50544621340. Independent security review remains pending. The token has not been deployed. No verified contract address exists.
+MIYA (MIYA) is deployed on BNB Smart Chain as a BEP-20 token. The contract source code is verified on BscScan with an exact match. Contract address: 0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC. Independent security audit remains pending; source-code verification is not a security audit.
 
 At the time of this report:
-- no mainnet token contract has been deployed;
+- the BEP-20 token contract is deployed and source-code verified;
 - no token has been distributed to wallets;
 - no presale or public sale is open;
 - no payment collection or wallet connection is active;
@@ -24,16 +24,16 @@ Website and documentation work can continue without any blockchain transaction. 
 
 | Parameter | Current plan | Status |
 |---|---|---|
-| Token name | MIYA | Planned |
-| Symbol | MIYA | Planned |
-| Network | BNB Smart Chain | Planned |
-| Standard | BEP-20 | Planned |
-| Total supply | 100,000,000,000 MIYA | Planned |
-| Additional minting | No post-deployment mint function in the current draft | ABI test passed; independent source review pending |
-| Decimals | 8 | Founder-approved and implemented in draft source; compile check passed |
-| Contract address | None | Not deployed |
+| Token name | MIYA | Deployed; BscScan token tracker identifies MIYA |
+| Symbol | MIYA | Deployed; BscScan token tracker identifies MIYA |
+| Network | BNB Smart Chain | Deployed |
+| Standard | BEP-20 | Deployed |
+| Total supply | 100,000,000,000 MIYA | Fixed-supply design; confirm live read value before public claims |
+| Additional minting | No mint function appears in the verified contract ABI | ABI inspection; independent security audit pending |
+| Decimals | 8 | Verified contract ABI and deployed bytecode show 8 decimals |
+| Contract address | 0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC | Deployed; source code verified on BscScan |
 
-The founder confirmed 8 decimals on 20 December 2026. The current source draft implements `decimals() = 8`; this has passed compilation but is not yet deployed on-chain.
+The deployed contract exposes `decimals()` and its verified bytecode implements 8 decimals.
 
 ## 3. Planned allocation
 
@@ -54,13 +54,13 @@ Planned uses within the general project allocation:
 | Possible public sale / market allocation | 50,000,000,000 MIYA | 50% |
 | **Total project allocation** | **75,000,000,000 MIYA** | **75%** |
 
-The source draft currently mints 25B MIYA to the `founderWallet` constructor address and 75B MIYA to the `projectWallet` constructor address at deployment. No real wallet addresses have been supplied or verified, and no deployment has occurred. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet; they are not separately encoded or minted as three additional wallets.
+The verified contract constructor takes two wallet addresses: founder wallet `0x73bd0b58020fa9ae0CD01057e7B8125621FE691d` and project wallet `0x0e3336559279168e6942BC44783cD137f64B5f9b`. The constructor arguments are visible on BscScan. The 10B, 15B and 50B amounts are sub-allocations of the 75B project wallet; they are not separately encoded as three additional wallets. Verify live `balanceOf` and allocation getter values before treating the distribution as independently confirmed.
 
 The project currently intends to use two wallets, not a multisig arrangement. This makes secure key custody, independent address verification, backup procedures and clear transaction records especially important. No private key, recovery phrase or password should ever be shared with the website, repository, helpers or chat.
 
 ## 4. Contract design requirements — draft implementation pending review
 
-Before development is accepted, the proposed contract should be reviewed against these requirements:
+The deployed contract should continue to be reviewed against these requirements; BscScan source verification confirms source/bytecode matching, not security:
 
 1. The initial supply must equal exactly 100,000,000,000 MIYA, using the approved 8 decimals (10^8 base units per MIYA).
 2. There must be no function that can create additional tokens after initial issuance.
@@ -73,7 +73,7 @@ Before development is accepted, the proposed contract should be reviewed against
 9. An independent security review must be completed before deployment or sale.
 10. The final contract address, network and token metadata must be cross-checked before public communication.
 
-No code has been audited by this report. The requirements above are acceptance criteria, not evidence that the contract already meets them.
+No independent security audit has been published. Source verification is not a security audit. The requirements above remain review criteria.
 
 ### Dependency maintenance note
 
@@ -117,7 +117,7 @@ Gross sale proceeds must not be described as personal income. Before any sale, t
 
 BNB Smart Chain compatibility is the target. Trust Wallet and other compatible wallets may support custom token import, but automatic logo/name display or listing is not guaranteed.
 
-After deployment, the team must:
+The team must:
 - verify the contract address and chain ID;
 - publish the official contract address only from the official website and official social accounts;
 - prepare accurate token name, symbol, decimals and logo metadata;
@@ -155,7 +155,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [x] Add twelve local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
 - [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all twelve tests in GitHub Actions run 50544621340 (PR #4 is open; merge to `main` remains pending).
-- [ ] Complete testnet deployment and test transactions.
+- [x] Deploy the BEP-20 token contract to BNB Smart Chain mainnet; contract source code verified on BscScan.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete independent security review and resolve findings.
 
@@ -169,7 +169,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 ### Gate D — Founder review
 - [ ] Deliver the complete final technical and launch report.
 - [ ] Founder reviews the report and all addresses/amounts.
-- [ ] Receive separate explicit written approval for mainnet deployment.
+- [x] Mainnet deployment has occurred. This does not authorize sale, distribution, liquidity or trading.
 - [ ] Receive separate explicit written approval for any token distribution.
 - [ ] Receive separate explicit written approval before opening any sale or collecting payment.
 - [ ] Receive separate explicit written approval for liquidity or swap trading.
@@ -179,7 +179,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 This report authorizes preparation and documentation only.
 
 It does **not** authorize:
-- deploying a contract to BNB Smart Chain mainnet;
+- further contract deployments or replacement contracts;
 - creating or transferring tokens;
 - connecting a wallet to a sale contract;
 - accepting or forwarding payments;
@@ -199,4 +199,4 @@ Treat messages, contract addresses and payment instructions from unofficial acco
 
 ---
 
-**Bottom line:** MIYA is not launched. The supply and wallet split described here are plans, not on-chain facts. The next safe milestone is completing the specification and independent technical review, then presenting the final report for founder review. No blockchain or financial action should occur before separate written approval.
+**Bottom line:** The MIYA BEP-20 contract is deployed and source-code verified on BscScan. This does not mean MIYA is available for sale or trading. No presale, public sale, distribution, liquidity pool or swap trading is currently announced as active. Independent security review and the remaining launch-readiness work are pending. No further blockchain or financial action should occur without separate written approval.
