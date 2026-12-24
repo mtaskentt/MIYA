@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Add MIYA to MetaMask</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#090909;color:#f5f5f5;font:16px/1.5 Arial,sans-serif;display:grid;place-items:center;padding:24px}.card{width:min(100%,440px);text-align:center;background:#151515;border:1px solid #333;border-radius:22px;padding:30px 24px;box-shadow:0 18px 60px #0008}.logo{width:112px;height:112px;object-fit:contain;border-radius:18px;margin:4px auto 16px}.eyebrow{color:#f5a623;letter-spacing:.16em;font-size:12px;font-weight:700}h1{font-size:32px;margin:8px 0}p{color:#bbb}.details{background:#0c0c0c;border-radius:12px;padding:14px;text-align:left;font-size:14px;overflow-wrap:anywhere;margin:22px 0}.details b{color:#eee}.btn{width:100%;border:0;border-radius:12px;background:#f59e0b;color:#17100a;font-size:16px;font-weight:700;padding:16px;cursor:pointer}.btn:disabled{opacity:.6}.status{min-height:28px;margin-top:16px;font-size:14px;color:#f7c56c}.note{font-size:12px;color:#888;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="https://raw.githubusercontent.com/mtaskentt/MIYA/main/miya-token-logo-32.svg" alt="MIYA logo">
+<div class="eyebrow">BNB SMART CHAIN</div>
+<h1>MIYA</h1>
+<p>Add the official MIYA token to your MetaMask wallet.</p>
+<section class="details">
+<div><b>Token:</b> MIYA (MIYA)</div>
+<div><b>Network:</b> BNB Smart Chain</div>
+<div><b>Decimals:</b> 8</div>
+<div><b>Contract:</b> 0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</div>
+</section>
+<button class="btn" id="add">Add MIYA to MetaMask</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="note">Open this page in the MetaMask mobile browser. MetaMask will ask you to approve the token request.</div>
+</main>
+<script>
+const TOKEN={address:"0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC",symbol:"MIYA",decimals:8,image:"https://raw.githubusercontent.com/mtaskentt/MIYA/main/miya-token-logo-32.svg"};
+const button=document.getElementById("add"),status=document.getElementById("status");
+button.addEventListener("click",async()=>{
+ if(!window.ethereum){status.textContent="MetaMask not detected. Open this page in the MetaMask app browser.";return;}
+ button.disabled=true;status.textContent="Connecting to MetaMask…";
+ try{
+  const chain=await window.ethereum.request({method:"eth_chainId"});
+  if(chain!=="0x38"){
+   try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x38"}]});}
+   catch(e){if(e.code===4902){status.textContent="BNB Smart Chain is not available in this wallet. Add the network, then try again.";return;}throw e;}
+  }
+  status.textContent="Waiting for MetaMask approval…";
+  const added=await window.ethereum.request({method:"wallet_watchAsset",params:{type:"ERC20",options:TOKEN}});
+  status.textContent=added?"MetaMask accepted the MIYA token request. Check the token list in your wallet.":"The request was not approved.";
+ }catch(e){status.textContent=e&&e.message?e.message:"The request could not be completed.";}
+ finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>
