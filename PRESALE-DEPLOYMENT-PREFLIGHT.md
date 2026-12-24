@@ -15,7 +15,7 @@ Bu belge dağıtım talimatı değildir. Bağımsız güvenlik incelemesi ve kur
 - 1 MIYA = 0.00001 USD referans fiyatı.
 - USDT 1:1 USD referansıyla 1 USDT = 100,000 MIYA.
 - Erken satış envanteri 15 milyar MIYA; genel proje cüzdanındaki 75 milyarın içinden.
-- Alıcı başına kümülatif limit 1 milyar MIYA.
+- Tek bir satın alma işlemi için üst limit 1 milyar MIYA; aynı cüzdan daha sonra yeni işlemler yapabilir, kalan satış tahsisi içinde.
 - Ödenen USDT doğrudan genel proje cüzdanına, MIYA aynı satın alma işlemi içinde alıcının cüzdanına aktarılır.
 - İki transfer atomiktir; biri başarısızsa işlem bütünüyle geri alınır.
 - Alıcı önce satın alma tutarı kadar USDT approve işlemi, sonra satın alma işlemi imzalar. İki ayrı cüzdan onayı vardır; satın alma işlemi içinde ödeme ve token teslimi birlikte gerçekleşir.
@@ -26,8 +26,8 @@ Bu belge dağıtım talimatı değildir. Bağımsız güvenlik incelemesi ve kur
 - [ ] Chain ID 56, token adresleri ve decimals zincirden doğrulandı.
 - [ ] MIYA toplam arzı 100 milyar ve mint yetkisi olmadığı doğrulandı.
 - [ ] Owner ve treasury genel proje cüzdanı olarak doğrulandı.
-- [ ] 15 milyar MIYA envanteri, fiyat ve 1 milyar alıcı limiti doğrulandı.
-- [ ] Satış tarihleri kesinleştirildi.
+- [ ] 15 milyar MIYA envanteri, fiyat ve işlem başına 1 milyar MIYA limiti doğrulandı.
+- [ ] Satış başlangıcı belirlendi; bitiş zamanı başlangıçtan tam 365 gün sonrası olarak ayarlandı.
 - [ ] Anında MIYA teslimi ve doğrudan USDT hazine transferi testleri geçti.
 - [ ] İlk alımdan sonra iptal engeli doğrulandı.
 - [ ] Bağımsız güvenlik incelemesi tamamlandı.
