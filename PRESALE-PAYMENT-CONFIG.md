@@ -28,7 +28,7 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 
 ## Integration rules
 
-1. The presale constructor's payment-token argument must be exactly the address above on chain ID 56.
+1. The presale constructor now enforces chain ID 56 and the exact payment-token address above. Tests must continue to cover rejection of other addresses.
 2. The UI must verify chain ID 56 and the payment-token address before offering an approval or purchase flow.
 3. The UI must display **USDT (BEP-20, Binance-Peg)** and the full token contract address before any wallet approval.
 4. Do not accept BNB, arbitrary BEP-20 tokens, or a token with a matching symbol but a different contract address.
