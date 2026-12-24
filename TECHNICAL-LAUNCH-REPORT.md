@@ -154,7 +154,7 @@ The following gates are sequential. Passing a checklist does not itself authoriz
 - [x] Deployed fixed-supply contract source confirms 8 decimals and 25B/75B constructor allocations.
 - [x] Compile-only GitHub Actions checks succeeded (runs 50542614277 and 50542813079).
 - [x] Add twelve local automated tests covering identity/decimals, exact supply and allocations, transfers, approvals, transferFrom, insufficient balance, insufficient allowance, supply invariance, zero-value transfer, invalid initial wallet addresses, zero project-wallet rejection, infinite-allowance behavior and absence of a mint function.
-- [x] Generate npm v3 `package-lock.json`; verify `npm ci`, compilation and all twelve tests in GitHub Actions run 50544621340 (PR #4 is open; merge to `main` remains pending).
+- [x] Generate and merge npm v3 `package-lock.json` through PR #4 (merged into `main` on 19 December 2026); `npm ci`, compilation and all twelve local tests passed in GitHub Actions run 50544621340.
 - [x] Deploy the BEP-20 token contract to BNB Smart Chain mainnet; contract source code verified on BscScan.
 - [ ] Verify no minting or unexpected privileged functions remain.
 - [ ] Complete independent security review and resolve findings.
