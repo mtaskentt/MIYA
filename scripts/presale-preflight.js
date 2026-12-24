@@ -6,6 +6,7 @@ const PAYMENT_TOKEN = "0x55d398326f99059fF775485246999027B3197955";
 const EXPECTED_MIYA_SUPPLY = 100_000_000_000n * 10n ** 8n;
 const PRICE_PAYMENT_UNITS_PER_WHOLE_MIYA = 10n ** 13n;
 const APPROVED_BUYER_CAP_WHOLE_MIYA = 1_000_000_000n;
+const APPROVED_PROJECT_WALLET = "0x0e3336559279168e6942bc44783cd137f64b5f9b";
 
 const required = [
   "BSC_RPC_URL",
@@ -73,6 +74,12 @@ async function main() {
   const owner = requiredAddress("PRESALE_OWNER");
   const treasury = requiredAddress("PRESALE_TREASURY");
   const buyerCapWholeMiya = requiredPositiveBigInt("PRESALE_BUYER_CAP_MIYA");
+  if (owner !== ethers.getAddress(APPROVED_PROJECT_WALLET)) {
+    fail("PRESALE_OWNER must be the founder-approved general project wallet.");
+  }
+  if (treasury !== ethers.getAddress(APPROVED_PROJECT_WALLET)) {
+    fail("PRESALE_TREASURY must be the founder-approved general project wallet.");
+  }
   const start = requiredPositiveBigInt("PRESALE_START_UNIX");
   const end = requiredPositiveBigInt("PRESALE_END_UNIX");
   const now = BigInt(Math.floor(Date.now() / 1000));
@@ -81,7 +88,7 @@ async function main() {
   }
   if (start <= now) fail("PRESALE_START_UNIX must be in the future.");
   if (end <= start) fail("PRESALE_END_UNIX must be later than the start.");
-  if (owner === treasury) console.warn("WARNING: owner and treasury are the same address; confirm this intentionally.");
+  if (owner === treasury) console.log("Owner and treasury: same founder-approved general project wallet ✓");
 
   // The currently planned early-sale allocation is 15 billion MIYA.
   // This remains a separate founder decision before deployment.
@@ -102,6 +109,7 @@ async function main() {
   console.log("Founder-approved buyer cap: " + buyerCapWholeMiya.toString() + " MIYA");
   console.log("Owner: " + owner);
   console.log("Treasury: " + treasury);
+  console.log("Founder wallet remains separate for personal allocation/investment.");
   console.log("Sale start (Unix): " + start.toString());
   console.log("Sale end (Unix): " + end.toString());
   console.log("\nPASS: read-only checks completed. This script does not deploy, approve, transfer, or open the sale.");
