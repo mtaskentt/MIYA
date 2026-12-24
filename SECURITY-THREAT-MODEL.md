@@ -1,21 +1,22 @@
 # MIYA — Smart Contract Threat Model & Test Plan
 
-**Status:** Draft source exists; security planning and review still pending  
-**Network target:** BNB Smart Chain  
-**Token standard target:** BEP-20  
-**Scope:** Planned MIYA token contract and the operational process around it  
-**Not an audit:** No deployed contract or source code has been assessed by this document.
+**Status:** MIYA BEP-20 contract deployed on BNB Smart Chain; BscScan source verification completed. Independent security review remains pending.  
+**Network:** BNB Smart Chain  
+**Token standard:** BEP-20  
+**Contract:** `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC`  
+**Scope:** Threat model and operational controls for the deployed MIYA token and any separately proposed sale process.  
+**Not an audit:** This document is a threat model and test plan, not an independent security audit.
 
 ## 1. Purpose and current boundary
 
-This document defines security questions and acceptance tests to be addressed before any MIYA mainnet deployment.
+This document defines security questions and acceptance tests for the already-deployed MIYA token and for any future, separately approved sale or financial operation. It does not authorize new deployment or blockchain activity.
 
 Current project status:
-- No mainnet token contract is deployed.
-- No verified contract address exists.
-- No token has been distributed.
-- No sale, payment collection, liquidity pool or swap trading is active.
-- No independent smart-contract audit has been completed. The preliminary source draft compiled and the expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340. Independent audit remains pending.
+- The MIYA BEP-20 token contract is deployed on BNB Smart Chain; its source code is verified on BscScan.
+- Contract address: `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC`.
+- The constructor created the initial token allocations to the two wallet addresses. Verify current `balanceOf` values before asserting exact live balances.
+- No early sale, public sale, payment collection, liquidity pool or swap trading is active.
+- No independent smart-contract audit has been completed. The expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340; this is not an independent audit.
 
 This threat model is preparation only. It does not authorize contract deployment, token transfers, sale, payment collection, liquidity or trading.
 
@@ -170,7 +171,7 @@ The previously discussed 1B MIYA per-buyer cap is not final and must not be code
 
 ## 7. Independent review deliverables
 
-Before mainnet consideration, request a written review that identifies:
+Before any sale, payment collection, additional token distribution, liquidity or trading decision, request a written review that identifies:
 - exact source commit and source files reviewed;
 - compiler version and build settings;
 - dependency versions;
@@ -185,15 +186,14 @@ A checklist or automated test run is not a substitute for an independent securit
 
 ## 8. Go / no-go gates
 
-A mainnet decision must remain **NO-GO** until all applicable items are evidenced:
-- final token parameters and decimals approved;
-- two wallet addresses independently verified;
-- source code completed and reviewed;
+Further financial or token activity must remain **NO-GO** until all applicable items are evidenced:
+- live token parameters, decimals, total supply and source verification rechecked;
+- the two initial wallet addresses and current balances independently verified;
+- source code, privileged functions and allocation logic independently reviewed;
 - tests pass and results retained;
 - independent security review completed and findings addressed;
-- deployment transaction parameters independently checked;
 - final written technical/launch report reviewed by the founder;
-- separate explicit written approval for mainnet deployment.
+- separate explicit written approval for the specific proposed action (sale, transfer, payment collection, liquidity or trading).
 
 A sale, distribution, liquidity pool and swap trading each require their own separate readiness review and explicit written approval. Approval for one action does not authorize the others.
 
@@ -209,6 +209,6 @@ Before any launch:
 
 ## 10. Current conclusion
 
-MIYA remains in preparation. There is no live contract to audit and no sale to test today. The immediate safe work is to finalize requirements, obtain a qualified developer's implementation proposal, and require independent review before any mainnet or financial action.
+The MIYA BEP-20 contract is deployed and its source code is verified on BscScan. This is not an independent audit. No early sale, public sale, payment collection, liquidity pool or swap trading is currently active. The immediate safe work is to complete independent security review, verify live wallet balances and prepare the separately reviewed early-sale process. No further blockchain or financial action should occur without separate written approval.
 
 **This document is a threat model and test plan, not a completed audit, legal opinion, guarantee of security or launch authorization.**
