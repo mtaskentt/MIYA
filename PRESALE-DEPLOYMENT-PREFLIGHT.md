@@ -28,8 +28,9 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [ ] Ödeme token adresi yukarıdaki USDT (BEP-20) adresiyle karakter karakter aynı (sözleşme constructor'ı bu adresi kod içinde de zorunlu tutar).
 - [ ] MIYA sözleşmesinin dağıtım sonrası mint yeteneği olmadığı tekrar doğrulandı.
 - [ ] Satış sözleşmesi kaynak kodu ve derleyici ayarları bağımsız incelemeci tarafından onaylandı.
-- [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
-- [ ] Hazine/ödeme alıcısı adresi kurucu tarafından açıkça seçildi ve doğrulandı.
+- [x] Satış sözleşmesi sahibi: kurucunun onayıyla genel proje cüzdanı `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
+- [x] Hazine/USDT ödeme alıcısı: aynı genel proje cüzdanı `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
+- [x] Kurucu cüzdanı `0x73bd0b58020fa9ae0cd01057e7b8125621fe691d` satış yönetimi ve hazine alıcısı değildir; şahsi 25 milyar MIYA tahsisi/yatırımı için ayrı tutulur.
 - [ ] Satış MIYA tahsisi ve fiyat yazılı olarak kesinleştirildi; fiyat hesabı/yuvarlama bağımsız olarak yeniden hesaplandı.
 - [x] Alıcı başına kümülatif üst sınır kurucu tarafından onaylandı: **1.000.000.000 MIYA**.
 - [ ] Satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
@@ -71,8 +72,9 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 **Henüz karara bağlanmayanlar**
 - Satış başlangıç zamanı: **BEKLEMEDE**
 - Satış bitiş zamanı: **BEKLEMEDE**
-- Satış sözleşmesi sahibi: **KURUCUNUN ONAYI BEKLENİYOR**
-- Hazine/ödeme alıcısı: **KURUCUNUN ONAYI BEKLENİYOR**
+- Satış sözleşmesi sahibi: **ONAYLANDI — GENEL PROJE CÜZDANI** (`0x0e3336559279168e6942bc44783cd137f64b5f9b`)
+- Hazine/ödeme alıcısı: **ONAYLANDI — AYNI GENEL PROJE CÜZDANI** (`0x0e3336559279168e6942bc44783cd137f64b5f9b`)
+- Kurucu cüzdanı: **ŞAHSİ 25 MİLYAR MIYA TAHSİSİ/YATIRIMI İÇİN AYRI** (`0x73bd0b58020fa9ae0cd01057e7b8125621fe691d`)
 
 **Ayrı onay kapıları**
 1. Dağıtım için kurucudan ayrı ve açık yazılı onay gerekir.
