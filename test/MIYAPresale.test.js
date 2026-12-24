@@ -16,12 +16,12 @@ describe("MIYAPresale instant delivery", function () {
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
     await miya.waitForDeployment();
-    const MockUSDT = await ethers.getContractFactory("MockUSDT");
+    const MockUSDT = await ethers.getContractFactory("contracts/mocks/MockUSDT.sol:MockUSDT");
     const implementation = await MockUSDT.deploy();
     await implementation.waitForDeployment();
     const runtime = await ethers.provider.getCode(await implementation.getAddress());
     await ethers.provider.send("hardhat_setCode", [USDT_ADDRESS, runtime]);
-    const usdt = await ethers.getContractAt("MockUSDT", USDT_ADDRESS);
+    const usdt = await ethers.getContractAt("contracts/mocks/MockUSDT.sol:MockUSDT", USDT_ADDRESS);
     const latest = await ethers.provider.getBlock("latest");
     const start = BigInt(latest.timestamp + 100);
     const end = start + 365n * 24n * 60n * 60n;
@@ -49,7 +49,7 @@ describe("MIYAPresale instant delivery", function () {
     const treasury = project;
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
-    const MockUSDT = await ethers.getContractFactory("MockUSDT");
+    const MockUSDT = await ethers.getContractFactory("contracts/mocks/MockUSDT.sol:MockUSDT");
     const wrong = await MockUSDT.deploy();
     const latest = await ethers.provider.getBlock("latest");
     const start = BigInt(latest.timestamp + 100);
