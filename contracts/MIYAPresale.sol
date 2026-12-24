@@ -104,9 +104,15 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         emit SaleResumed();
     }
 
-    function finalizeSale() external onlyOwner {
+    function finalizeSale() external {
         require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot finalize");
-        require(block.timestamp > saleEnd || totalMiyaCommitted == saleAllocation, "MIYA: sale not complete");
+        // Anyone may finalize after the deadline so buyers are not trapped if
+        // the owner becomes unavailable. Early sell-out finalization remains
+        // owner-controlled.
+        if (block.timestamp <= saleEnd) {
+            require(msg.sender == owner(), "MIYA: only owner before end");
+            require(totalMiyaCommitted == saleAllocation, "MIYA: sale not complete");
+        }
         saleFinalized = true;
         salePaused = true;
         emit SaleFinalized();
