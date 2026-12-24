@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32">
-<defs><clipPath id="c"><circle cx="16" cy="16" r="15.5"/></clipPath></defs>
-<circle cx="16" cy="16" r="16" fill="#111111"/>
-<image x="0" y="0" width="32" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#c)" href="https://raw.githubusercontent.com/mtaskentt/MIYA/main/a_close_up_studio_style_highly_detailed_realist.png" xlink:href="https://raw.githubusercontent.com/mtaskentt/MIYA/main/a_close_up_studio_style_highly_detailed_realist.png"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<circle cx="16" cy="16" r="16" fill="#17110d"/>
+<path d="M5.2 13.2C3.3 7.7 5.9 3.8 10 5.1c2.2.7 3.1 2.7 3.5 4.2h5c.5-1.6 1.5-3.5 3.7-4.2 4.1-1.3 6.5 2.8 4.5 8.2l-1.1 7.1c-.7 5.1-4.2 8.1-9.6 8.1-5.4 0-9-3-9.7-8.1z" fill="#bd8758" stroke="#e6bd8e" stroke-width=".8"/>
+<path d="M7.1 9.1C6.3 6.3 8.2 5 10 6.1c1.3.8 1.8 2.4 2 4.1-1.7 1.4-3.2 2.5-4.9 3.1zM24.9 9.1c.8-2.8-1.1-4.1-2.9-3-1.3.8-1.8 2.4-2 4.1 1.7 1.4 3.2 2.5 4.9 3.1z" fill="#875333"/>
+<ellipse cx="11.8" cy="16.1" rx="1.25" ry="1.65" fill="#211712"/><ellipse cx="20.2" cy="16.1" rx="1.25" ry="1.65" fill="#211712"/>
+<path d="M12.2 20.1c1.1-1.6 6.5-1.6 7.6 0 .1 1.9-1.5 3.4-3.8 3.4s-3.9-1.5-3.8-3.4z" fill="#e8c49d"/>
+<path d="M14.2 19.7c.5-1.4 3.1-1.4 3.6 0-.1 1.1-.8 1.7-1.8 1.7s-1.7-.6-1.8-1.7z" fill="#211712"/>
+<path d="M8.2 25.1c2.2 1.6 4.8 2.3 7.8 2.3s5.6-.7 7.8-2.3" fill="none" stroke="#f39a28" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 26.2l1.6 1.6-1.6 2-1.6-2z" fill="#f39a28" stroke="#ffcf75" stroke-width=".45"/>
 </svg>
