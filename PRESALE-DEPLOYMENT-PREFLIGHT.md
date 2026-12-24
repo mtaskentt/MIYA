@@ -22,10 +22,10 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 
 ## 2. Dağıtım öncesi zorunlu durdurma kontrolleri
 
-- [ ] RPC'nin chain ID değeri tam olarak 56.
+- [ ] RPC'nin chain ID değeri tam olarak 56 (sözleşme constructor'ı da chain ID 56'yı zorunlu tutar).
 - [ ] MIYA adresinde sözleşme kodu mevcut ve decimals() tam olarak 8.
 - [ ] Ödeme token adresinde sözleşme kodu mevcut ve decimals() tam olarak 18.
-- [ ] Ödeme token adresi yukarıdaki USDT (BEP-20) adresiyle karakter karakter aynı.
+- [ ] Ödeme token adresi yukarıdaki USDT (BEP-20) adresiyle karakter karakter aynı (sözleşme constructor'ı bu adresi kod içinde de zorunlu tutar).
 - [ ] MIYA sözleşmesinin dağıtım sonrası mint yeteneği olmadığı tekrar doğrulandı.
 - [ ] Satış sözleşmesi kaynak kodu ve derleyici ayarları bağımsız incelemeci tarafından onaylandı.
 - [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
