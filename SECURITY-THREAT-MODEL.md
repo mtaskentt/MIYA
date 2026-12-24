@@ -53,7 +53,7 @@ A website, social account, repository collaborator or community moderator must n
 - No post-deployment mint function.
 - Initial supply created exactly once.
 - Independent source-code review and tests proving the absence of minting paths.
-- Verify total supply and allocation immediately after deployment, if ever authorized.
+- Reconcile live `totalSupply`, allocation constants and current `balanceOf` values against the intended allocations; retain transaction and explorer evidence.
 
 ### T2 — Hidden privileged transfer or balance manipulation
 **Risk:** Owner-only functions can seize balances, block selected holders, change transfer behavior or apply undisclosed fees.
@@ -80,7 +80,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Users are directed to a counterfeit token address, fake sale page or fraudulent support account.
 
 **Required controls:**
-- Publish a contract address only after deployment, verification and cross-checking.
+- Keep the deployed contract address, network and verified-source link consistent across the official website and official channels.
 - Publish the same canonical address on the official website and official social channels.
 - Never announce a contract address through unsolicited direct messages.
 - Maintain a prominent warning that token name/logo can be copied.
@@ -110,7 +110,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Risk:** Malicious or vulnerable dependencies, compiler settings or build artifacts introduce unsafe behavior.
 
 **Current maintenance note (20 December 2026):**
-- The draft pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. However, OpenZeppelin's security center lists 5.6.1 as the latest release and states security updates are provided to the latest minor. Reassess and test an upgrade to a current maintained 5.x release before any testnet or mainnet decision; do not update versions without rerunning the full test suite and reviewing build changes.
+- The current repository pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. However, OpenZeppelin's security center lists 5.6.1 as the latest release and states security updates are provided to the latest minor. Reassess and test an upgrade to a current maintained 5.x release before any testnet or mainnet decision; do not update versions without rerunning the full test suite and reviewing build changes.
 - The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan a reviewed migration to Hardhat 3 or confirm the supported Hardhat 2 path before production use.
 
 **Required controls:**
@@ -131,7 +131,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-A preliminary implementation is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. An npm v3 `package-lock.json` has been generated on the isolated review branch. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. PR #4 contains the lockfile and CI update but is not yet merged into `main`; after merge, the committed lockfile will pin the transitive dependency tree for `npm ci` installs. This is not an independent audit. Tests should include at least:
+The deployed contract source is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. The npm v3 `package-lock.json` was merged into `main` through PR #4 on 19 December 2026. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. The lockfile pins the transitive dependency tree for reproducible `npm ci` installs. This is not an independent audit. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
@@ -180,7 +180,7 @@ Before any sale, payment collection, additional token distribution, liquidity or
 - test suite and results;
 - vulnerabilities found, severity and remediation;
 - unresolved risks and explicit limitations;
-- deployed-source verification method, if deployment is later approved.
+- deployed-source verification method, compiler version and build settings; recheck the match against BscScan before any future financial operation.
 
 A checklist or automated test run is not a substitute for an independent security review.
 
