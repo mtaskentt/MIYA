@@ -163,6 +163,21 @@ describe("MIYAPresale draft", function () {
     await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
   });
 
+  it("allows the owner to resume a paused sale before its end", async function () {
+    const { project, buyer, sale, start } = await fixture();
+    await (await sale.connect(project).openSale()).wait();
+    await (await sale.connect(project).pauseSale()).wait();
+    await (await sale.connect(project).unpauseSale()).wait();
+    await moveTo(start);
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+    assert.equal(await sale.purchased(buyer.address), 100_000n * MIYA_UNIT);
+  });
+
+  it("rejects payment amounts that would round down the buyer's MIYA allocation", async function () {
+    const { sale } = await fixture();
+    await assert.rejects(sale.quote(USDT_UNIT + 1n), /payment amount not exact/);
+  });
+
   it("allows a buyer to reclaim escrowed payment if the owner cancels", async function () {
     const { project, buyer, usdt, sale, start } = await fixture();
     await (await sale.connect(project).openSale()).wait();
