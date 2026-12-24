@@ -87,7 +87,7 @@ async function main() {
     fail("PRESALE_BUYER_CAP_MIYA must equal the founder-approved 1,000,000,000 MIYA.");
   }
   if (start <= now) fail("PRESALE_START_UNIX must be in the future.");
-  if (end <= start) fail("PRESALE_END_UNIX must be later than the start.");
+  if (end !== start + 365n * 24n * 60n * 60n) fail("PRESALE_END_UNIX must be exactly 365 days after PRESALE_START_UNIX.");
   if (owner === treasury) console.log("Owner and treasury: same founder-approved general project wallet ✓");
 
   // The currently planned early-sale allocation is 15 billion MIYA.
@@ -106,7 +106,7 @@ async function main() {
   console.log("Price parameter: " + PRICE_PAYMENT_UNITS_PER_WHOLE_MIYA.toString() + " payment base units per whole MIYA");
   console.log("Indicative ratio: 1 USDT = 100,000 MIYA when the peg is 1:1");
   console.log("Presale allocation (provisional): " + allocationWholeMiya.toString() + " MIYA");
-  console.log("Founder-approved buyer cap: " + buyerCapWholeMiya.toString() + " MIYA");
+  console.log("Founder-approved per-transaction purchase cap: " + buyerCapWholeMiya.toString() + " MIYA");
   console.log("Owner: " + owner);
   console.log("Treasury: " + treasury);
   console.log("Founder wallet remains separate for personal allocation/investment.");
