@@ -32,6 +32,13 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 - This is a cumulative cap across all purchases made by the same wallet, not a per-transaction allowance.
 - The presale preflight script rejects any buyer-cap input other than exactly `1000000000` MIYA.
 
+## Founder-approved early-sale allocation
+
+- Early-sale allocation: **15,000,000,000 MIYA (15 billion)**.
+- This is part of the general project wallet's 75-billion-MIYA allocation, not additional supply.
+- Remaining planned allocation within the general project wallet: 10 billion MIYA for rewards/advertising/campaigns and 50 billion MIYA for public sale/market allocation.
+- The founder's separate 25-billion-MIYA allocation is not part of the presale inventory.
+- The sale contract must be funded only with the approved 15-billion-MIYA early-sale inventory; the amount and actual balance must be verified on-chain before launch.
 
 ## Approved wallet roles
 
@@ -52,7 +59,7 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 
 ## Important status
 
-The payment asset, price, and 1-billion-MIYA cumulative buyer cap are configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Sale start/end times and final sale allocation remain unresolved. The owner and treasury roles are assigned to the general project wallet as documented above. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
+The payment asset, price, 1-billion-MIYA cumulative buyer cap, and 15-billion-MIYA early-sale allocation are founder-approved configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Sale start/end times remain unresolved. The owner and treasury roles are assigned to the general project wallet as documented above. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
 
 ## Sources checked
 
