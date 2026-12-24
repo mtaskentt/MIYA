@@ -22,7 +22,7 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 
 - Price decision: **1 MIYA = 0.00001 USD** (the agreed nominal USD quote).
 - Payment denomination in the contract/UI: USDT (BEP-20, Binance-Peg).
-- At a 1:1 USDT (BEP-20) / Binance-Peg USDT/USD reference, this corresponds to **100,000 MIYA per 1 USDT (BEP-20) / Binance-Peg BSC-USD**.
+- At a 1:1 USDT/USD reference, this corresponds to **100,000 MIYA per 1 USDT (BEP-20)**.
 - With 8 MIYA decimals and 18 payment-token decimals, the contract's `priceUsdtPerMiya` constructor value for this quote is **10,000,000,000,000 (1e13)** payment-token base units per whole MIYA.
 - The Binance-Peg representation targets the value of USDT but may deviate; this quote is not a guarantee of redemption or market value. It is not directly issued by Tether on BSC.
 
