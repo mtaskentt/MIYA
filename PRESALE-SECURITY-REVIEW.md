@@ -52,6 +52,12 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 - Unsold-token withdrawal preserves unclaimed buyer allocations.
 - Purchase actions are absent/disabled in the current preparation page.
 
+## Founder decisions recorded after latest review
+
+- Buyer cap is now explicitly approved: **1,000,000,000 MIYA cumulatively per buyer wallet**.
+- The read-only deployment preflight now rejects any buyer-cap value other than exactly 1,000,000,000 MIYA.
+- This does not settle the sale start/end times, final allocation, owner/treasury addresses, cancellation policy, or independent review requirement.
+
 ## Latest automated verification
 
 - GitHub Actions run: https://github.com/mtaskentt/MIYA/actions/runs/51674930481
@@ -66,4 +72,4 @@ The Solidity contract and test variable names include `usdtToken`, `priceUsdtPer
 **Do not merge as production-ready, deploy, fund, approve, or open the sale yet.**
 The successful local CI run is evidence for compilation and local unit tests only. It is not a security audit, live-token integration test, legal review, or launch approval. The payment-token/chain enforcement is a useful mitigation, not a substitute for independent review.
 
-Before deployment: resolve remaining HIGH findings (especially owner cancellation authority and reviewed production deployment procedure), finish MEDIUM actions, finalize buyer cap and dates, independently review the complete source and deployment configuration, and obtain separate written founder approvals for deployment and later sale opening.
+Before deployment: resolve remaining HIGH findings (especially owner cancellation authority and reviewed production deployment procedure), finish MEDIUM actions, finalize dates, independently review the complete source and deployment configuration, and obtain separate written founder approvals for deployment and later sale opening.
