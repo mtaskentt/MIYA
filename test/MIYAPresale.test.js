@@ -10,6 +10,9 @@ describe("MIYAPresale draft", function () {
   const BUYER_CAP = 200_000n * MIYA_UNIT;
 
   async function fixture({ fundInventory = true } = {}) {
+    // Reset the local chain before reusing the fixed BSC token address; hardhat_setCode
+    // replaces bytecode but does not clear storage from prior test cases.
+    await ethers.provider.send("hardhat_reset", []);
     const [owner, project, buyer, treasury, other] = await ethers.getSigners();
     const Token = await ethers.getContractFactory("MIYA");
     const miya = await Token.deploy(owner.address, project.address);
