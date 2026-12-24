@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>MIYA — Cüzdan Bağlantı Testi</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151517;--line:#ffffff20;--text:#f8f5ef;--muted:#b4aca2;--orange:#e58a45;--gold:#f0c18e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0%,#e58a4518,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
+main{width:min(100%,520px);padding:30px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#19191b,#111113);box-shadow:0 24px 80px #0008}
+.brand{font-weight:950;letter-spacing:.24em;color:var(--gold);font-size:13px}.eyebrow{margin-top:28px;color:var(--orange);font-size:10px;font-weight:900;letter-spacing:.2em}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05;letter-spacing:-.06em;margin:10px 0 14px}p{color:var(--muted);font-size:14px}
+.notice{padding:14px 16px;margin:22px 0;border-left:3px solid var(--orange);background:#e58a450d;color:#d9d0c5;font-size:13px}
+button,.back{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border:0;border-radius:5px;background:var(--orange);color:#17100b;font-weight:900;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.secondary{background:transparent;border:1px solid #e58a4570;color:var(--gold);margin-left:8px}
+.status{min-height:28px;margin-top:16px;color:var(--gold);font-size:13px;overflow-wrap:anywhere}.result{display:none;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:7px;background:#ffffff06}.result.show{display:block}.result b{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em;margin-bottom:5px}.address{font-size:12px;overflow-wrap:anywhere;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.actions button{flex:1}.foot{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:#938b82}.foot a{color:var(--gold)}
+@media(max-width:480px){main{padding:23px}.secondary{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">MIYA</div>
+<div class="eyebrow">BNB SMART CHAIN · GÜVENLİ TEST</div>
+<h1>Cüzdan bağlantısını dene.</h1>
+<p>Bu sayfa yalnızca MetaMask bağlantısını ve ağ bilgisini kontrol eder. Satış, ödeme veya token transferi yapmaz.</p>
+<div class="notice"><strong>Güvenlik:</strong> Kurtarma kelimeni, özel anahtarını veya şifreni hiçbir yere girme. Bu testte işlem imzalaman veya para göndermen istenmeyecek.</div>
+<div class="actions">
+<button id="connect" type="button">MetaMask'i bağla</button>
+<a class="back secondary" id="openMetaMask" href="https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/wallet-check.html">MetaMask içinde aç</a>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">Henüz cüzdan bağlanmadı.</div>
+<section class="result" id="result">
+<b>BAĞLI CÜZDAN</b><div class="address" id="address"></div>
+<b style="margin-top:14px">AĞ</b><div id="network"></div>
+</section>
+<div class="foot">Bağlantı bilgisi bu sayfada görüntülenir; MIYA sunucusuna gönderilmez veya kaydedilmez. <a href="index.html">MIYA ana sayfasına dön</a>.</div>
+</main>
+<script>
+(()=> {
+ const BSC="0x38";
+ const connectButton=document.getElementById("connect");
+ const status=document.getElementById("status");
+ const result=document.getElementById("result");
+ const addressEl=document.getElementById("address");
+ const networkEl=document.getElementById("network");
+ let provider=null;
+ function show(message){status.textContent=message;}
+ function render(address,chain){
+   if(!address){result.classList.remove("show");show("Cüzdan bağlantısı kaldırıldı.");return;}
+   addressEl.textContent=address;
+   networkEl.textContent=chain===BSC?"BNB Smart Chain (Ana ağ)":"Yanlış ağ — BNB Smart Chain seçili değil.";
+   result.classList.add("show");
+   show(chain===BSC?"Bağlantı başarılı. Ağ doğru; herhangi bir işlem yapılmadı.":"Cüzdan bağlandı ancak ağ BNB Smart Chain değil.");
+ }
+ async function connect(){
+   if(!window.ethereum){show("MetaMask bulunamadı. 'MetaMask içinde aç' bağlantısını kullan.");return;}
+   provider=window.ethereum;
+   connectButton.disabled=true;
+   try{
+     const accounts=await provider.request({method:"eth_requestAccounts"});
+     if(!accounts||!accounts.length){show("Cüzdan hesabı seçilmedi.");return;}
+     let chain=await provider.request({method:"eth_chainId"});
+     if(chain!==BSC){
+       try{await provider.request({method:"wallet_switchEthereumChain",params:[{chainId:BSC}]});chain=await provider.request({method:"eth_chainId"});}
+       catch(error){render(accounts[0],chain);if(error&&error.code===4902)show("BNB Smart Chain bu cüzdanda ekli değil. Ağı MetaMask'ten ekleyip tekrar dene.");else if(error&&error.code===4001)show("Ağ değiştirme isteği reddedildi. Cüzdanın mevcut ağıyla bağlantı kuruldu.");else show("Ağ değiştirilemedi. Cüzdan ayarlarını kontrol et.");return;}
+     }
+     render(accounts[0],chain);
+   }catch(error){if(error&&error.code===4001)show("Bağlantı isteği reddedildi.");else show("Bağlantı kurulamadı. MetaMask'i kontrol edip tekrar dene.");}
+   finally{connectButton.disabled=false;}
+ }
+ connectButton.addEventListener("click",connect);
+ if(window.ethereum&&typeof window.ethereum.on==="function"){
+   window.ethereum.on("accountsChanged",accounts=>{if(accounts&&accounts.length)window.ethereum.request({method:"eth_chainId"}).then(chain=>render(accounts[0],chain)).catch(()=>render(accounts[0],""));else render(null,"");});
+   window.ethereum.on("chainChanged",chain=>{if(addressEl.textContent)render(addressEl.textContent,chain);});
+ }
+})();
+</script>
+</body>
+</html>
