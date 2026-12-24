@@ -1,4 +1,5 @@
 name: Prepare MetaMask logo
+run-name: Optimize original MIYA mascot for MetaMask
 on:
   push:
     paths:
