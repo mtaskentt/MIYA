@@ -12,6 +12,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
     uint256 private constant MIYA_UNIT = 1e8;
     uint256 private constant BNB_CHAIN_ID = 56;
+    uint256 public constant SALE_DURATION = 365 days;
     address private constant APPROVED_BEP20_USDT = 0x55d398326f99059fF775485246999027B3197955;
 
     IERC20 public immutable miyaToken;
@@ -55,7 +56,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         require(allocation > 0, "MIYA: zero allocation");
         require(perBuyerCap > 0, "MIYA: zero buyer cap");
         require(startTime > block.timestamp, "MIYA: start must be future");
-        require(endTime > startTime, "MIYA: invalid sale period");
+        require(endTime == startTime + SALE_DURATION, "MIYA: sale must last 365 days");
         miyaToken = IERC20(miya);
         usdtToken = IERC20(usdt);
         treasury = treasuryAddress;
