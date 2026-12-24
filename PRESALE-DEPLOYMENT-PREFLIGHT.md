@@ -30,8 +30,8 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [ ] Satış sözleşmesi kaynak kodu ve derleyici ayarları bağımsız incelemeci tarafından onaylandı.
 - [ ] Satış sözleşmesinin sahibi olacak adres kurucu tarafından açıkça seçildi ve doğrulandı.
 - [ ] Hazine/ödeme alıcısı adresi kurucu tarafından açıkça seçildi ve doğrulandı.
-- [ ] Satış MIYA tahsisi, alıcı üst sınırı, birim fiyat ve başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
-- [ ] Fiyat hesabı, küsurat/yuvarlama ve en küçük ödeme tutarı bağımsız olarak yeniden hesaplandı.
+- [ ] Satış MIYA tahsisi ve fiyat yazılı olarak kesinleştirildi; fiyat hesabı/yuvarlama bağımsız olarak yeniden hesaplandı.
+- [ ] Alıcı başına üst sınır ve satış başlangıç/bitiş zamanları yazılı olarak kesinleştirildi.
 - [ ] Satış sözleşmesinin tam tahsis kadar MIYA alacağı cüzdan bakiyesi ve allowance doğrulandı.
 - [ ] Dağıtım cüzdanında yalnızca gerekli gas tutarı var; özel anahtar veya seed phrase hiçbir dosyaya, sohbete ya da CI değişkenine açık metin olarak eklenmedi.
 - [ ] Bağımsız güvenlik incelemesi ve gerekli hukuki/vergi/operasyonel değerlendirme tamamlandı.
@@ -42,7 +42,7 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - [ ] Dağıtılan satış sözleşmesi adresi ve constructor parametreleri ikinci kişi tarafından doğrulandı.
 - [ ] BscScan kaynak kodu aynı compiler, optimizer ve constructor argümanlarıyla doğrulandı.
 - [ ] Owner, treasury, token adresleri, decimals, fiyat, tahsis, buyer cap ve zamanlar zincirden tekrar okundu.
-- [ ] MIYA tahsisi satış sözleşmesine aktarıldı; bakiye ve allowance değil, gerçek sözleşme bakiyesi kontrol edildi.
+- [ ] MIYA tahsisi satış sözleşmesine aktarıldı; gerçek sözleşme bakiyesi kontrol edildi.
 - [ ] MetaMask bağlantısı, yanlış ağ uyarısı, fiyat teklifi ve salt-okunur ekranlar test edildi.
 - [ ] Küçük tutarlı testler yalnızca ayrı test ağında ve test tokenlarıyla tamamlandı.
 - [ ] Satışın açılması için kurucudan ikinci, ayrı ve açık yazılı onay alındı.
@@ -55,15 +55,23 @@ Adresler dağıtım anında BscScan ve zincir üstü `eth_chainId`, `eth_getCode
 - Testlerin başarılı olması bağımsız güvenlik denetimi veya hukuki uygunluk anlamına gelmez.
 - BSC-USD, doğrudan Tether tarafından BNB Chain'de çıkarılmış USD₮ gibi pazarlanmaz.
 
-## 5. Henüz kesinleşmemiş kurucu kararları
+## 5. Kurucu kararları ve kalan bilgiler
 
-Aşağıdaki değerler bilerek boş bırakılmıştır; eski konuşmalardaki hedefler nihai satış şartı kabul edilmez.
+**Kesinleşen fiyat kararı**
+- 1 MIYA = 0,00001 USD.
+- BSC-USD 1:1 USD referansıyla hesaplandığında 1 BSC-USD = 100.000 MIYA.
+- 8 MIYA ondalığı ve 18 BSC-USD ondalığıyla sözleşme fiyat parametresi: `10^13` ödeme-tokeni en küçük birimi / 1 tam MIYA.
+- BSC-USD'nin USD'den sapabileceği ve bu fiyatın itfa/market değeri garantisi olmadığı kullanıcı arayüzünde ve satış şartlarında açıkça belirtilmeli.
 
-- Nihai fiyat: **BEKLEMEDE**
+**Henüz karara bağlanmayanlar**
 - Alıcı başına üst sınır: **BEKLEMEDE**
 - Satış başlangıç zamanı: **BEKLEMEDE**
 - Satış bitiş zamanı: **BEKLEMEDE**
 - Satış sözleşmesi sahibi: **KURUCUNUN ONAYI BEKLENİYOR**
 - Hazine/ödeme alıcısı: **KURUCUNUN ONAYI BEKLENİYOR**
 
-**Sonuç:** Bu kontrol dosyası hazırlık ve hata önleme içindir. Tek başına dağıtım veya satış yetkisi vermez.
+**Ayrı onay kapıları**
+1. Dağıtım için kurucudan ayrı ve açık yazılı onay gerekir.
+2. Dağıtım sonrası kontroller tamamlanınca satışın açılması için ikinci, ayrı ve açık yazılı onay gerekir.
+
+**Sonuç:** Fiyat kararı kesinleşti; diğer eksikler tamamlanmadan dağıtım veya satış yapılmaz. Bu belge tek başına dağıtım ya da satış yetkisi vermez.
