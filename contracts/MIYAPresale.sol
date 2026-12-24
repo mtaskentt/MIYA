@@ -8,8 +8,8 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 
 /**
  * @title MIYAPresale
- * @notice Draft fixed-price MIYA sale for BNB Smart Chain.
- * @dev Accepts only the configured 18-decimal BEP-20 USDT token.
+ * @notice Draft fixed-price MIYA sale with escrowed USDT and pull-based claims.
+ * @dev Intended for BNB Smart Chain and an 18-decimal USDT token.
  *      This contract is not audited and must not be deployed or funded before
  *      independent review, final sale terms, legal review and explicit approval.
  */
@@ -17,7 +17,6 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     uint256 private constant MIYA_UNIT = 1e8;
-    uint256 private constant USDT_UNIT = 1e18;
 
     IERC20 public immutable miyaToken;
     IERC20 public immutable usdtToken;
@@ -28,18 +27,26 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     uint256 public immutable saleStart;
     uint256 public immutable saleEnd;
 
-    uint256 public totalMiyaSold;
-    uint256 public totalUsdtRaised;
+    uint256 public totalMiyaCommitted;
+    uint256 public totalUsdtEscrowed;
     bool public saleStarted;
     bool public salePaused;
-    bool public saleClosed;
+    bool public saleFinalized;
+    bool public saleCancelled;
+    bool public proceedsWithdrawn;
 
     mapping(address => uint256) public purchased;
+    mapping(address => bool) public tokensClaimed;
+    mapping(address => bool) public refunded;
 
     event SaleOpened();
     event SalePaused();
-    event SaleClosed();
-    event Purchased(address indexed buyer, uint256 usdtPaid, uint256 miyaReceived);
+    event SaleFinalized();
+    event SaleCancelled();
+    event Purchased(address indexed buyer, uint256 usdtPaid, uint256 miyaReserved);
+    event TokensClaimed(address indexed buyer, uint256 miyaAmount);
+    event RefundClaimed(address indexed buyer, uint256 usdtAmount);
+    event ProceedsWithdrawn(address indexed treasury, uint256 usdtAmount);
     event UnsoldTokensWithdrawn(address indexed recipient, uint256 amount);
 
     constructor(
@@ -73,22 +80,30 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     }
 
     function openSale() external onlyOwner {
-        require(!saleStarted && !saleClosed, "MIYA: cannot open");
+        require(!saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot open");
         saleStarted = true;
         emit SaleOpened();
     }
 
     function pauseSale() external onlyOwner {
-        require(saleStarted && !saleClosed && !salePaused, "MIYA: cannot pause");
+        require(saleStarted && !saleFinalized && !saleCancelled && !salePaused, "MIYA: cannot pause");
         salePaused = true;
         emit SalePaused();
     }
 
-    function closeSale() external onlyOwner {
-        require(saleStarted && !saleClosed, "MIYA: cannot close");
-        saleClosed = true;
+    function finalizeSale() external onlyOwner {
+        require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot finalize");
+        require(block.timestamp > saleEnd || totalMiyaCommitted == saleAllocation, "MIYA: sale not complete");
+        saleFinalized = true;
         salePaused = true;
-        emit SaleClosed();
+        emit SaleFinalized();
+    }
+
+    function cancelSale() external onlyOwner {
+        require(saleStarted && !saleFinalized && !saleCancelled, "MIYA: cannot cancel");
+        saleCancelled = true;
+        salePaused = true;
+        emit SaleCancelled();
     }
 
     function quote(uint256 usdtAmount) public view returns (uint256 miyaAmount) {
@@ -98,31 +113,62 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     }
 
     function buy(uint256 usdtAmount) external nonReentrant {
-        require(saleStarted && !salePaused && !saleClosed, "MIYA: sale inactive");
+        require(saleStarted && !salePaused && !saleFinalized && !saleCancelled, "MIYA: sale inactive");
         require(block.timestamp >= saleStart && block.timestamp <= saleEnd, "MIYA: outside sale");
         uint256 miyaAmount = quote(usdtAmount);
 
-        require(totalMiyaSold + miyaAmount <= saleAllocation, "MIYA: allocation exceeded");
+        require(totalMiyaCommitted + miyaAmount <= saleAllocation, "MIYA: allocation exceeded");
         require(purchased[msg.sender] + miyaAmount <= buyerCap, "MIYA: buyer cap exceeded");
-        require(miyaToken.balanceOf(address(this)) >= miyaAmount, "MIYA: insufficient inventory");
+        require(miyaToken.balanceOf(address(this)) >= saleAllocation, "MIYA: inventory not funded");
 
-        uint256 treasuryBefore = usdtToken.balanceOf(treasury);
-        usdtToken.safeTransferFrom(msg.sender, treasury, usdtAmount);
+        uint256 balanceBefore = usdtToken.balanceOf(address(this));
+        usdtToken.safeTransferFrom(msg.sender, address(this), usdtAmount);
         require(
-            usdtToken.balanceOf(treasury) - treasuryBefore == usdtAmount,
+            usdtToken.balanceOf(address(this)) - balanceBefore == usdtAmount,
             "MIYA: unsupported payment token"
         );
 
-        miyaToken.safeTransfer(msg.sender, miyaAmount);
         purchased[msg.sender] += miyaAmount;
-        totalMiyaSold += miyaAmount;
-        totalUsdtRaised += usdtAmount;
+        totalMiyaCommitted += miyaAmount;
+        totalUsdtEscrowed += usdtAmount;
 
         emit Purchased(msg.sender, usdtAmount, miyaAmount);
     }
 
+    function claimTokens() external nonReentrant {
+        require(saleFinalized && !saleCancelled, "MIYA: sale not finalized");
+        uint256 amount = purchased[msg.sender];
+        require(amount > 0 && !tokensClaimed[msg.sender], "MIYA: nothing to claim");
+        tokensClaimed[msg.sender] = true;
+        miyaToken.safeTransfer(msg.sender, amount);
+        emit TokensClaimed(msg.sender, amount);
+    }
+
+    function claimRefund() external nonReentrant {
+        require(saleCancelled && !saleFinalized, "MIYA: sale not cancelled");
+        uint256 amount = usdtToken.balanceOf(address(this));
+        // Refund is tracked per buyer in the dedicated contribution mapping below.
+        amount = contributions[msg.sender];
+        require(amount > 0 && !refunded[msg.sender], "MIYA: nothing to refund");
+        refunded[msg.sender] = true;
+        contributions[msg.sender] = 0;
+        usdtToken.safeTransfer(msg.sender, amount);
+        emit RefundClaimed(msg.sender, amount);
+    }
+
+    mapping(address => uint256) public contributions;
+
+    function withdrawProceeds() external onlyOwner nonReentrant {
+        require(saleFinalized && !saleCancelled && !proceedsWithdrawn, "MIYA: proceeds unavailable");
+        proceedsWithdrawn = true;
+        uint256 amount = usdtToken.balanceOf(address(this));
+        require(amount > 0, "MIYA: no proceeds");
+        usdtToken.safeTransfer(treasury, amount);
+        emit ProceedsWithdrawn(treasury, amount);
+    }
+
     function withdrawUnsold(address recipient) external onlyOwner nonReentrant {
-        require(saleClosed || block.timestamp > saleEnd, "MIYA: sale not ended");
+        require(saleFinalized || saleCancelled, "MIYA: sale not resolved");
         require(recipient != address(0), "MIYA: zero recipient");
         uint256 remaining = miyaToken.balanceOf(address(this));
         require(remaining > 0, "MIYA: no unsold tokens");
