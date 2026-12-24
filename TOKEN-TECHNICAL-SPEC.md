@@ -1,71 +1,72 @@
-# MIYA — Teknik Token Taslağı
+# MIYA — Teknik Token Bilgi Belgesi
 
-**Durum:** Taslak / geliştirme öncesi belge  
-**Ağ:** BNB Smart Chain  
+**Durum:** BNB Smart Chain üzerinde dağıtıldı; BscScan kaynak kodu doğrulaması tamamlandı.  
+**Ağ:** BNB Smart Chain (BSC)  
 **Standart:** BEP-20  
-**Token adı:** MIYA  
-**Sembol:** MIYA  
-**Planlanan toplam arz:** 100.000.000.000 MIYA  
-**Ondalık basamak:** 8 (kurucu tarafından onaylandı)  
-**Arz modeli:** İlk oluşturma sonrasında yeni token üretme (mint) fonksiyonu bulunmaması hedeflenir.
+**Token adı / sembolü:** MIYA / MIYA  
+**Sözleşme adresi:** `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC`  
+**Toplam arz:** 100.000.000.000 MIYA (sabit)  
+**Ondalık basamak:** 8  
+**Mint:** Dağıtım sonrası yeni token basma fonksiyonu bulunmuyor.  
+**Kaynak kodu:** BscScan üzerinde doğrulanmış / tam eşleşme.  
+**Bağımsız güvenlik denetimi:** Tamamlanmış olarak beyan edilmemiştir; ayrıca yapılmalıdır.
 
-> Bu belge teknik taslaktır. Henüz dağıtılmış bir sözleşme, canlı token veya doğrulanmış sözleşme adresi değildir. 8 ondalık basamak ve 25B/75B ilk tahsis modeli mevcut Solidity taslağında uygulanmıştır ve derleme kontrolünden geçmiştir; blockchain üzerinde henüz uygulanmış değildir.
+> Bu belge canlı sözleşme durumunu açıklar. Kaynak kodunun BscScan’de doğrulanması bağımsız güvenlik denetimi anlamına gelmez. Cüzdan bakiyeleri ve ilk tahsislerin zincir üzerindeki güncel durumu, ilgili adreslerin `balanceOf` okumalarıyla ayrıca doğrulanmalıdır.
 
-## 1. Planlanan cüzdan yapısı
+## 1. Canlı sözleşme bilgileri
 
-İki ayrı cüzdan hedeflenmektedir:
+- BscScan sözleşme sayfası: https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC
+- Kaynak kodu: https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC#code
+- Ağ: BNB Smart Chain.
+- Token standardı: BEP-20.
+- Ondalık basamak: 8.
+- Toplam arz: 100.000.000.000 MIYA.
+- Sözleşme kaynak kodu BscScan’de doğrulanmıştır.
+- Sözleşme ABI’sinde mint fonksiyonu bulunmamaktadır; dağıtım sonrası yeni arz oluşturma işlevi yoktur.
 
-- Kurucu cüzdanı: 25.000.000.000 MIYA (%25).
-- Genel proje cüzdanı: 75.000.000.000 MIYA (%75).
+## 2. Onaylanan tahsis yapısı
 
-Genel proje cüzdanı için planlanan kullanım:
+Proje için belirlenen tahsis yapısı iki ana cüzdandan oluşur:
 
-| Kullanım | MIYA | Toplam arz içindeki pay |
+- Kurucu tahsisi: 25.000.000.000 MIYA (%25).
+- Genel proje tahsisi: 75.000.000.000 MIYA (%75).
+
+Genel proje tahsisinin planlanan kullanım dağılımı:
+
+| Kullanım | MIYA | Toplam arz payı |
 |---|---:|---:|
 | Ödül, tanıtım ve kampanyalar | 10.000.000.000 | %10 |
-| Olası erken satış | 15.000.000.000 | %15 |
-| Olası kamuya açık satış / piyasa tahsisi | 50.000.000.000 | %50 |
-| **Toplam proje cüzdanı** | **75.000.000.000** | **%75** |
+| Erken satış tahsisi | 15.000.000.000 | %15 |
+| Kademeli kamuya açık satış / piyasa tahsisi | 50.000.000.000 | %50 |
+| **Genel proje tahsisi toplamı** | **75.000.000.000** | **%75** |
 
-Önemli açıklama:
-- Yukarıdaki üç kullanım, 75B MIYA genel proje cüzdanının alt tahsisleridir; kurucu cüzdanına ek üç ayrı cüzdan anlamına gelmez.
-- Planlanan cüzdan sayısı ikidir: kurucu için 25B ve genel proje için 75B.
-- 25B/75B ilk tahsisleri mevcut sözleşme taslağında kurucu ve proje cüzdanı constructor adreslerine mint edilecek şekilde kodlanmıştır. Gerçek cüzdan adresleri henüz belirlenmemiş/doğrulanmamış ve sözleşme dağıtılmamıştır.
-- 10B / 15B / 50B alt tahsisleri yalnızca 75B proje cüzdanının kullanım planıdır; sözleşmede ayrı cüzdanlar veya otomatik kilitli alt bakiyeler olarak kodlanmamıştır.
-- Erken satış fiyatı, tarihleri, ödeme yöntemi ve katılım şartları kesinleştirilmemiştir. Daha önce konuşulan rakamlar kesin satış teklifi değildir.
-- Alıcı başına 1B MIYA sınırı değerlendirilmiş bir öneridir; kesin satış kuralı değildir.
+Açıklamalar:
+- 10B / 15B / 50B kalemleri, 75B genel proje tahsisinin kullanım alt dağılımıdır; ilave arz veya üç ayrı cüzdan değildir.
+- Plan iki ana cüzdandır: kurucu ve genel proje cüzdanı.
+- Bu dokümandaki tahsis tablosu proje tarafından onaylanan tahsis planını gösterir. Zincirdeki gerçek bakiyeler, cüzdan adresleri üzerinden ayrıca kontrol edilmeden kesinleşmiş bakiye olarak sunulmamalıdır.
 
-## 2. Sözleşme davranışı için hedefler
+## 3. Satış ve işlem durumu
 
-- İlk dağıtımda toplam arz tam olarak 100.000.000.000 MIYA olmalıdır.
-- Ondalık basamak sayısı 8 olarak kurucu tarafından kesinleştirilmiştir ve mevcut Solidity taslağında uygulanmıştır; henüz blockchain üzerinde dağıtılmamıştır.
-- İlk arz oluşturulduktan sonra yeni token basmaya yarayan mint fonksiyonu bulunmamalıdır.
-- Alım-satım vergisi, kara liste, gizli yönetici bakiyesi veya sınırsız harcama yetkisi gibi beklenmedik mekanizmalar eklenmemelidir.
-- Token transferleri standart BEP-20 davranışını izlemelidir.
-- Yönetici yetkileri, varsa sahiplikten vazgeçme veya yetki devri davranışı kaynak kodda açıkça belirtilmelidir.
-- Sözleşme, dağıtımdan önce testlerden ve bağımsız güvenlik incelemesinden geçmelidir.
-
-## 3. Dağıtım öncesi karara bağlanacak noktalar
-
-- 8 ondalık basamağın mevcut kaynak kodundaki uygulamasının test ve bağımsız incelemeyle doğrulanması.
-- Dağıtım sırasında constructor'a verilecek iki cüzdan adresinin güvenli biçimde doğrulanması.
-- İki cüzdan için anahtar güvenliği, yedekleme ve kurtarma planı.
-- Sahiplik/yönetici yetkilerinin gerekip gerekmediği.
-- Kaynak kod doğrulama ve bağımsız güvenlik incelemesi yöntemi.
-- Erken satış sözleşmesinin token sözleşmesinden ayrı olup olmayacağı.
-- Satış koşulları, varsa alıcı başına üst sınır ve iade/iptal kuralları.
-- Kullanılacak ağın doğru BNB Smart Chain ağı olduğunun son kontrolü.
+- Şu anda erken satış / ön satış açık değildir.
+- Kamuya açık satış başlamamıştır.
+- DEX likidite havuzu veya swap işlemi aktif olarak duyurulmamıştır.
+- Token dağıtımı, satış, ödeme toplama, likidite ve alım-satım süreçleri ayrı karar ve onay gerektirir.
+- Satış veya fiyat artışı garantisi verilmez.
 
 ## 4. Güvenlik ve kullanıcı koruması
 
-- Özel anahtarlar, kurtarma kelimeleri veya cüzdan şifreleri web sitesine, depoya ya da sohbet mesajlarına yazılmamalıdır.
-- Hiç kimseye cüzdan kurtarma kelimeleri veya özel anahtar gönderilmemelidir.
-- Dağıtım öncesi testler test ağında yapılmalıdır.
-- Sözleşme kaynak kodu doğrulanmadan kullanıcıya canlı adres duyurulmamalıdır.
-- Token adresi, ağ bilgisi ve cüzdan görüntüleme adımları resmî duyuruda birlikte verilmelidir.
-- Token adı veya logosu tek başına bir sözleşmenin gerçekliğini kanıtlamaz; kullanıcılar resmî adresten doğrulama yapmalıdır.
+- BscScan kaynak kodu doğrulaması, bağımsız güvenlik denetiminin yerine geçmez.
+- Bağımsız güvenlik incelemesi tamamlanmadan sözleşmenin denetlendiği iddia edilmemelidir.
+- Özel anahtar, kurtarma kelimesi veya cüzdan şifresi web sitesine, depoya ya da sohbet mesajlarına yazılmamalıdır.
+- Token adresi ve ağ bilgisi yalnızca resmî kaynaklardan doğrulanmalıdır.
 - Hiçbir fiyat, kazanç veya değer artışı garanti edilmemelidir.
 
-## 5. Yayın durumu
+## 5. Sonraki kontrol listesi
 
-MIYA token henüz dağıtılmamıştır. Canlı sözleşme adresi yoktur. Token satışı, takas veya likidite işlemi başlamamıştır. Bu belge teknik hazırlık içindir; denetim raporu, satış teklifi veya dağıtım onayı değildir.
+1. `TOTAL_SUPPLY`, `decimals`, tahsis getter'ları ve ilgili cüzdanların `balanceOf` değerlerini BscScan / zincir üzerinden tekrar kontrol etmek.
+2. Kaynak kodu ve derleme ayarlarıyla dağıtılmış bytecode eşleşmesini kayıt altına almak.
+3. Bağımsız güvenlik denetimi yaptırmak ve bulguları belgelemek.
+4. Erken satış, ödeme toplama, likidite veya swap açılmadan önce her biri için ayrı teknik inceleme ve açık kurucu onayı almak.
+5. BscScan token bilgi güncelleme başvurusunun sonucunu beklemek; aynı token için mükerrer başvuru oluşturmamak.
+
+**Bu belge bağımsız denetim raporu, yatırım tavsiyesi veya satış teklifi değildir.**
