@@ -26,10 +26,10 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 - With 8 MIYA decimals and 18 payment-token decimals, the contract's `priceUsdtPerMiya` constructor value for this quote is **10,000,000,000,000 (1e13)** payment-token base units per whole MIYA.
 - The Binance-Peg representation targets the value of USDT but may deviate; this quote is not a guarantee of redemption or market value. It is not directly issued by Tether on BSC.
 
-## Founder-approved buyer cap
+## Founder-approved per-transaction purchase cap
 
-- Maximum cumulative purchase per wallet: **1,000,000,000 MIYA**.
-- This is a cumulative cap across all purchases made by the same wallet, not a per-transaction allowance.
+- Maximum purchase per single transaction: **1,000,000,000 MIYA**.
+- A wallet may make later purchases in separate transactions, subject to the remaining 15-billion-MIYA sale allocation. The contract does not impose a cumulative wallet cap.
 - The presale preflight script rejects any buyer-cap input other than exactly `1000000000` MIYA.
 
 ## Founder-approved early-sale allocation
@@ -59,7 +59,7 @@ The commonly used BEP-20 USDT representation on BNB Smart Chain is this Binance-
 
 ## Important status
 
-The payment asset, price, 1-billion-MIYA cumulative buyer cap, and 15-billion-MIYA early-sale allocation are founder-approved configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Sale start/end times remain unresolved. The owner and treasury roles are assigned to the general project wallet as documented above. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
+The payment asset, price, 1-billion-MIYA per-transaction purchase cap, and 15-billion-MIYA early-sale allocation are founder-approved configuration decisions for the draft only. The MIYA presale contract remains a draft in pull request #10. It has not been deployed, funded, or opened. Sale start/end times remain unresolved. The owner and treasury roles are assigned to the general project wallet as documented above. Passing automated tests is not an independent security audit and does not establish legal or operational readiness.
 
 ## Sources checked
 
