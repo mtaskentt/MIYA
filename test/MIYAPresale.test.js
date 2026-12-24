@@ -58,6 +58,16 @@ describe("MIYAPresale instant delivery", function () {
       treasury.address, PRICE, ALLOCATION, BUYER_CAP, start, start + 3600n), /payment token address not approved/);
   });
 
+  it("requires the same approved wallet to own the sale and receive USDT", async function () {
+    const { project, buyer, miya, start } = await fixture();
+    const Sale = await ethers.getContractFactory("MIYAPresale");
+    await assert.rejects(
+      Sale.deploy(project.address, await miya.getAddress(), USDT_ADDRESS, buyer.address,
+        PRICE, ALLOCATION, BUYER_CAP, start, start + 3600n),
+      /owner and treasury must match/
+    );
+  });
+
   it("quotes 1 payment token as 100,000 MIYA", async function () {
     const { sale } = await fixture();
     assert.equal(await sale.quote(USDT_UNIT), 100_000n * MIYA_UNIT);
