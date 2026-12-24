@@ -36,6 +36,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
     bool public proceedsWithdrawn;
 
     mapping(address => uint256) public purchased;
+    mapping(address => uint256) public contributions;
     mapping(address => bool) public tokensClaimed;
     mapping(address => bool) public refunded;
 
@@ -129,6 +130,7 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
         );
 
         purchased[msg.sender] += miyaAmount;
+        contributions[msg.sender] += usdtAmount;
         totalMiyaCommitted += miyaAmount;
         totalUsdtEscrowed += usdtAmount;
 
@@ -146,17 +148,13 @@ contract MIYAPresale is Ownable, ReentrancyGuard {
 
     function claimRefund() external nonReentrant {
         require(saleCancelled && !saleFinalized, "MIYA: sale not cancelled");
-        uint256 amount = usdtToken.balanceOf(address(this));
-        // Refund is tracked per buyer in the dedicated contribution mapping below.
-        amount = contributions[msg.sender];
+        uint256 amount = contributions[msg.sender];
         require(amount > 0 && !refunded[msg.sender], "MIYA: nothing to refund");
         refunded[msg.sender] = true;
         contributions[msg.sender] = 0;
         usdtToken.safeTransfer(msg.sender, amount);
         emit RefundClaimed(msg.sender, amount);
     }
-
-    mapping(address => uint256) public contributions;
 
     function withdrawProceeds() external onlyOwner nonReentrant {
         require(saleFinalized && !saleCancelled && !proceedsWithdrawn, "MIYA: proceeds unavailable");
