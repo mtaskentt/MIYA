@@ -1,0 +1,105 @@
+const assert = require("node:assert/strict");
+const { ethers } = require("hardhat");
+
+describe("MIYAPresale draft", function () {
+  const MIYA_UNIT = 10n ** 8n;
+  const USDT_UNIT = 10n ** 18n;
+  const PRICE = 10n ** 13n; // 0.00001 USDT per whole MIYA, with 18-decimal USDT
+  const ALLOCATION = 1_000_000n * MIYA_UNIT;
+  const BUYER_CAP = 200_000n * MIYA_UNIT;
+
+  async function fixture() {
+    const [owner, buyer, treasury, other] = await ethers.getSigners();
+    const Token = await ethers.getContractFactory("MIYA");
+    const miya = await Token.deploy(owner.address, owner.address);
+    await miya.waitForDeployment();
+
+    const MockUSDT = await ethers.getContractFactory("MockUSDT");
+    const usdt = await MockUSDT.deploy();
+    await usdt.waitForDeployment();
+
+    const latest = await ethers.provider.getBlock("latest");
+    const start = BigInt(latest.timestamp + 100);
+    const end = start + 3600n;
+
+    const Sale = await ethers.getContractFactory("MIYAPresale");
+    const sale = await Sale.deploy(
+      owner.address,
+      await miya.getAddress(),
+      await usdt.getAddress(),
+      treasury.address,
+      PRICE,
+      ALLOCATION,
+      BUYER_CAP,
+      start,
+      end
+    );
+    await sale.waitForDeployment();
+
+    await (await miya.transfer(await sale.getAddress(), ALLOCATION)).wait();
+    await (await usdt.mint(buyer.address, 10n * USDT_UNIT)).wait();
+    await (await usdt.connect(buyer).approve(await sale.getAddress(), 10n * USDT_UNIT)).wait();
+
+    return { owner, buyer, treasury, other, miya, usdt, sale, start, end };
+  }
+
+  async function moveToSaleStart(start) {
+    await ethers.provider.send("evm_setNextBlockTimestamp", [Number(start)]);
+    await ethers.provider.send("evm_mine", []);
+  }
+
+  it("quotes 1 USDT as 100,000 MIYA at the configured indicative price", async function () {
+    const { sale } = await fixture();
+    assert.equal(await sale.quote(USDT_UNIT), 100_000n * MIYA_UNIT);
+  });
+
+  it("does not accept payments before the owner opens the sale", async function () {
+    const { buyer, sale } = await fixture();
+    await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
+  });
+
+  it("transfers the exact USDT amount to treasury and MIYA to buyer", async function () {
+    const { owner, buyer, treasury, miya, usdt, sale, start } = await fixture();
+    await (await sale.connect(owner).openSale()).wait();
+    await moveToSaleStart(start);
+
+    const miyaOut = 100_000n * MIYA_UNIT;
+    await (await sale.connect(buyer).buy(USDT_UNIT)).wait();
+
+    assert.equal(await usdt.balanceOf(treasury.address), USDT_UNIT);
+    assert.equal(await miya.balanceOf(buyer.address), miyaOut);
+    assert.equal(await sale.purchased(buyer.address), miyaOut);
+    assert.equal(await sale.totalMiyaSold(), miyaOut);
+    assert.equal(await sale.totalUsdtRaised(), USDT_UNIT);
+  });
+
+  it("enforces the per-buyer cap", async function () {
+    const { owner, buyer, sale, start } = await fixture();
+    await (await sale.connect(owner).openSale()).wait();
+    await moveToSaleStart(start);
+
+    await (await sale.connect(buyer).buy(2n * USDT_UNIT)).wait();
+    await assert.rejects(sale.connect(buyer).buy(1n * USDT_UNIT), /buyer cap exceeded/);
+  });
+
+  it("blocks purchases while paused", async function () {
+    const { owner, buyer, sale, start } = await fixture();
+    await (await sale.connect(owner).openSale()).wait();
+    await (await sale.connect(owner).pauseSale()).wait();
+    await moveToSaleStart(start);
+    await assert.rejects(sale.connect(buyer).buy(USDT_UNIT), /sale inactive/);
+  });
+
+  it("closes permanently and lets owner withdraw unsold inventory", async function () {
+    const { owner, other, miya, sale } = await fixture();
+    await (await sale.connect(owner).openSale()).wait();
+    await (await sale.connect(owner).closeSale()).wait();
+    const before = await miya.balanceOf(other.address);
+    await (await sale.connect(owner).withdrawUnsold(other.address)).wait();
+    assert.equal(
+      (await miya.balanceOf(other.address)) - before,
+      ALLOCATION
+    );
+    await assert.rejects(sale.connect(owner).openSale(), /cannot open/);
+  });
+});
