@@ -1,0 +1,43 @@
+name: Prepare MetaMask logo
+on:
+  push:
+    paths:
+      - 'file_00000000a67c81f49ade29f87597103f.png'
+      - '.github/workflows/prepare-metamask-logo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install pillow
+      - name: Resize original MIYA mascot and optimize
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from io import BytesIO
+          src = Image.open("file_00000000a67c81f49ade29f87597103f.png").convert("RGB")
+          src = src.resize((512, 512), Image.Resampling.LANCZOS)
+          for quality in (88, 84, 80, 76, 72, 68, 64, 60):
+              out = BytesIO()
+              src.save(out, format="JPEG", quality=quality, optimize=True, progressive=True)
+              data = out.getvalue()
+              if len(data) <= 240 * 1024:
+                  open("miya-metamask.jpg", "wb").write(data)
+                  print(f"Created 512x512 JPEG: {len(data)} bytes at quality {quality}")
+                  break
+          else:
+              raise SystemExit("Could not compress MIYA logo below 240 KB")
+          PY
+      - name: Commit optimized logo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add miya-metamask.jpg
+          git commit -m "Add optimized original MIYA mascot for MetaMask" || echo "No changes"
+          git push
