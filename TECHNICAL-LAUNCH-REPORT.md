@@ -6,6 +6,18 @@
 **Network:** BNB Smart Chain  
 **Important:** This report is not an audit, legal opinion, launch announcement, sale offer or authorization to deploy.
 
+## Current status update — 25 December 2026
+
+This update supersedes the pre-purchase status snapshot in the original report below.
+
+- MIYA token contract and direct-purchase contract are deployed on BNB Smart Chain and source-verified on BscScan.
+- The official website's direct-purchase interface is live. It accepts the configured BNB Smart Chain payment token and sends MIYA from the project treasury to the buyer through the deployed purchase contract.
+- A founder-wallet self-test completed successfully, including the separate token approval and purchase transactions. This does not establish third-party device compatibility or an independent audit.
+- The current project-wallet allocation is 60B MIYA for ongoing direct purchases and 15B MIYA reserved for rewards.
+- No DEX liquidity pool or open-market swap trading is active.
+- No independent security audit has been completed.
+- The current internal hardening findings and remaining risks are tracked in [SECURITY-REVIEW-STATUS.md](SECURITY-REVIEW-STATUS.md).
+
 ## 1. Executive status
 
 MIYA (MIYA) is deployed on BNB Smart Chain as a BEP-20 token. The contract source code is verified on BscScan with an exact match. Contract address: 0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC. Independent security audit remains pending; source-code verification is not a security audit.
