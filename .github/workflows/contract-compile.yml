@@ -1,4 +1,4 @@
-name: MIYA contract compile and security checks
+name: MIYA contract compile, dependency and live-chain security checks
 
 on:
   push:
