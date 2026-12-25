@@ -10,7 +10,7 @@
 
 The deployed MIYA token and direct-purchase source are available in the repository. The purchase contract uses immutable token/payment/treasury addresses, an explicit reentrancy lock, exact balance-delta checks, a cumulative inventory ceiling and a minimum-output parameter. The website checks the BNB Smart Chain network and several live contract parameters before enabling purchases. A founder-wallet mainnet self-test purchase was previously completed successfully.
 
-No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. The repository now has an active default-branch ruleset requiring pull requests and blocking deletion/force-push; required CI status checks and review-thread resolution still need configuration. The MetaMask SDK CDN/license and independent audit remain open.
+No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. The repository has an active default-branch ruleset requiring pull requests, blocking deletion/force-push, requiring `compile-and-test` and `live-bsc-smoke`, and requiring review-thread resolution. No bypass actors are configured. The ruleset does not require an approving review. The MetaMask SDK CDN/license and independent audit remain open.
 
 ## Automated validation evidence
 
@@ -76,11 +76,11 @@ The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import 
 **Severity:** High (repository governance / change-integrity control)  
 **Status:** Partially remediated; required CI checks and review-thread resolution remain open.
 
-The repository owner created the active `MIYA-ANA-KORUMA` ruleset targeting the default branch (`main`). GitHub's ruleset API confirms pull requests are required, deletion is blocked, force-pushes are blocked, and there are no bypass actors. The ruleset currently has zero required approving reviews, does not require review-thread resolution, and does not yet list required status checks.
+The repository owner created the active `MIYA-ANA-KORUMA` ruleset targeting the default branch (`main`). The latest GitHub API read confirms pull requests are required, deletion is blocked, force-pushes are blocked, `compile-and-test` and `live-bsc-smoke` are required status checks, review-thread resolution is required, and there are no bypass actors. The ruleset has zero required approving reviews; this is a remaining governance limitation if independent reviewer approval is desired.
 
 The latest workflow exposes `compile-and-test`, `live-bsc-smoke`, and `bsc-fork-integration`. The first two are meaningful mandatory checks. The fork job currently reports a successful job result even when the archive RPC secret is absent and the test suite is skipped; logs explicitly show `RUN_BSC_FORK_TEST: false` and `1 pending`. Do not configure `bsc-fork-integration` as a required check until the archive-backed test actually executes.
 
-**Remediation required:** Configure `compile-and-test` and `live-bsc-smoke` as required status checks in the ruleset; require review-thread resolution. Keep the fork integration job optional until `BSC_ARCHIVE_RPC_URL` is securely configured and the test actually runs.
+**Completed:** `compile-and-test` and `live-bsc-smoke` are now required status checks, and review-thread resolution is enabled. Keep the fork integration job optional until `BSC_ARCHIVE_RPC_URL` is securely configured and the test actually runs.
 
 ### F-06 — GitHub Actions used mutable action tags and broad workflow permissions
 **Severity:** Medium (CI supply-chain control)  
@@ -257,6 +257,6 @@ The security-branch `early-access.html` was inspected to map the currently visib
 
 ## Remaining governance and release blockers
 
-The active main-branch ruleset was read from GitHub. It requires pull requests and blocks deletion and force-pushes, but still has zero required approving reviews, does not require review-thread resolution, and has no required status checks. Configure `compile-and-test` and `live-bsc-smoke` as required checks and enable review-thread resolution before relying on the ruleset as a complete CI gate. Do not require `bsc-fork-integration` until an archive-backed fork test actually executes.
+The active main-branch ruleset was re-read from GitHub on 25 December 2026. It requires pull requests, blocks deletion and force-pushes, requires `compile-and-test` and `live-bsc-smoke`, and requires review-thread resolution. No bypass actors are configured. It has zero required approving reviews, so a separate human approval is not enforced by the ruleset. Do not require `bsc-fork-integration` until an archive-backed fork test actually executes.
 
 The MetaMask Connect EVM license/use conditions remain unresolved. A written license inquiry was sent by the MIYA team to legal@consensys.com on 25 December 2026 after the previously identified metamask.license@consensys.net address was reported as unavailable. A reply has not yet been received. The exact published npm tarball still needs independent comparison with the package-scoped repository LICENSE. Obtain written clarification from ConsenSys or legal review before making commercial-use assumptions, redistributing the SDK or self-hosting it. The independent smart-contract and dApp audit remains outstanding.
