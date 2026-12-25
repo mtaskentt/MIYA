@@ -109,7 +109,10 @@ async function initMetaMaskConnect(){
  });
  walletProvider=evmClient.getProvider();
  walletProvider.on?.("chainChanged",()=>location.reload());
- walletProvider.on?.("accountsChanged",()=>location.reload());
+ walletProvider.on?.("accountsChanged",accounts=>{
+  if(!accounts||!accounts.length){clearWalletUI();}
+  else if(account&&accounts[0].toLowerCase()!==account.toLowerCase())location.reload();
+ });
  return evmClient;
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
@@ -152,6 +155,26 @@ async function refresh(){
   else{disable(false);say("Sözleşme ve bakiye kontrolleri başarılı. Satın almaya hazırsın.","Contract and balance checks passed. You are ready to buy.","good");}
  }catch(e){say(failText(e),failText(e),"bad");}
 }
+function clearWalletUI(){
+ account=null;provider=null;signer=null;sale=null;payment=null;miya=null;verified=false;
+ $("wallet-status").textContent=lang==="tr"?"Cüzdan bağlı değil":"Wallet not connected";
+ $("connect-wallet").textContent=lang==="tr"?"Cüzdanı bağla":"Connect wallet";
+ $("buy-miya").disabled=true;
+ $("quote-output").textContent="— adet MIYA";
+ $("network-status").textContent="";
+ $("inventory-status").textContent="";
+ $("transaction-link").hidden=true;
+}
+async function disconnect(){
+ try{
+  $("connect-wallet").disabled=true;
+  say("Cüzdan bağlantısı kapatılıyor…","Disconnecting wallet…");
+  if(evmClient)await evmClient.disconnect();
+  clearWalletUI();
+  say("Cüzdan bağlantısı kapatıldı.","Wallet disconnected.","good");
+ }catch(e){say(failText(e),failText(e),"bad");}
+ finally{$("connect-wallet").disabled=false;}
+}
 async function connect(){
  try{
   $("connect-wallet").disabled=true;
@@ -171,10 +194,13 @@ async function connect(){
   payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
   miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
   $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-  $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlı ✓":"Wallet connected ✓";
+  $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlantısını kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
  finally{$("connect-wallet").disabled=false;}
+}
+async function toggleWallet(){
+ if(account){await disconnect();}else{await connect();}
 }
 async function approve(){
  try{
@@ -218,7 +244,7 @@ async function buy(){
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
 }
-$("connect-wallet").addEventListener("click",connect);
+$("connect-wallet").addEventListener("click",toggleWallet);
 $("buy-miya").addEventListener("click",buy);
 $("purchase-amount").addEventListener("input",()=>{if(account)refresh();});
 $("langToggle").addEventListener("click",()=>{
@@ -239,7 +265,7 @@ initMetaMaskConnect().then(async()=>{
    payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
    miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
    $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-   $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlı ✓":"Wallet connected ✓";
+   $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlantısını kes":"Disconnect wallet";
    await refresh();
   }
  }catch(e){/* User can still connect manually from the button. */}
