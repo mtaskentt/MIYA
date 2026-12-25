@@ -63,9 +63,9 @@ jobs:
   bsc-fork-integration:
     runs-on: ubuntu-latest
     env:
-      # Set BSC_RPC_URL to an archive-capable BSC endpoint in repository Actions secrets.
-      # Without it, the fork test is skipped rather than failing on a rate-limited public RPC.
-      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+      # Mainnet-fork testing is opt-in and requires a dedicated archive RPC secret.
+      RUN_BSC_FORK_TEST: ${{ secrets.BSC_ARCHIVE_RPC_URL != '' && 'true' || 'false' }}
+      BSC_RPC_URL: ${{ secrets.BSC_ARCHIVE_RPC_URL }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
