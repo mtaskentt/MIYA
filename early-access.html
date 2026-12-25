@@ -147,7 +147,10 @@ async function refresh(){
   const remaining=await verifyContracts();
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   
+  const inputSnapshot=$("purchase-amount").value.trim();
+  if(!inputSnapshot){$("quote-output").textContent="0 adet";return;}
   const a=amount(),quote=await sale.quoteMiyaOut(a);
+  if($("purchase-amount").value.trim()!==inputSnapshot)return;
   $("quote-output").textContent=formatMiya(quote);
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
   if(bal<a){say("Cüzdanındaki USDT bakiyesi bu alım için yetersiz.","Your USDT balance is too low for this purchase.");return;}
@@ -246,7 +249,7 @@ async function buy(){
 }
 $("connect-wallet").addEventListener("click",toggleWallet);
 $("buy-miya").addEventListener("click",buy);
-$("purchase-amount").addEventListener("input",()=>{if(account)refresh();});
+$("purchase-amount").addEventListener("input",()=>{if(!$("purchase-amount").value.trim()||Number($("purchase-amount").value)<=0){$("quote-output").textContent="0 adet";disable(true);return;}if(account)refresh();});
 $("langToggle").addEventListener("click",()=>{
  lang=lang==="tr"?"en":"tr";document.documentElement.lang=lang;
  document.querySelectorAll("[data-en][data-tr]").forEach(el=>{el.textContent=el.getAttribute("data-"+lang);});
