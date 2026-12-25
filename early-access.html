@@ -16,7 +16,7 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{width:min(960px,calc(100% - 36px));margin:auto}
 header{height:70px;border-bottom:1px solid var(--line);background:#0d1420ed;display:flex;align-items:center}
 .nav{display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:21px;font-weight:950;letter-spacing:.22em;color:var(--text)}.brand span{color:var(--orange)}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:950;letter-spacing:.22em;color:var(--text);white-space:nowrap}.brand span{color:var(--orange)}.brand-mascot{width:34px;height:34px;object-fit:cover;border-radius:50%;display:block;flex:0 0 34px;border:1px solid #e8a66b55}
 .navright{display:flex;gap:18px;align-items:center;font-size:12px}
 button{font:inherit;cursor:pointer}
 #langToggle,.quiet-link{background:transparent;border:1px solid #e8a66b66;color:var(--gold);border-radius:5px;padding:8px 12px;font-weight:800}
@@ -54,11 +54,11 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="index.html" aria-label="MIYA ana sayfa">MI<span>Y</span>A</a>
+<a class="brand" href="index.html" aria-label="MIYA ana sayfa"><img class="brand-mascot" src="/MIYA/a_close_up_studio_style_highly_detailed_realist.png" alt="MIYA"><span>MIYA</span></a>
 <nav class="navright"><button id="langToggle" type="button">EN</button></nav>
 </div></header>
 <main>
-<section class="hero wrap" style="padding:42px 0 24px"><div class="eyebrow">BNB SMART CHAIN · BEP-20</div><h1 style="font-size:clamp(32px,5vw,48px)" data-en="MIYA, simply." data-tr="MIYA. Sade ve doğrudan.">MIYA. Sade ve doğrudan.</h1><p class="lead" data-en="Choose your USDT amount. Review the MIYA you receive and confirm securely in your wallet." data-tr="USDT tutarını gir. Alacağın MIYA miktarını gör ve işlemi cüzdanından güvenle onayla.">USDT tutarını gir. Alacağın MIYA miktarını gör ve işlemi cüzdanından güvenle onayla.</p><div class="price">1 MIYA = 0.00001 USDT</div></section>
+<section class="hero wrap" style="padding:42px 0 24px"><div class="eyebrow">BNB SMART CHAIN · BEP-20</div><h1 style="font-size:clamp(32px,5vw,48px)" data-en="MIYA. Transparent, simple and direct." data-tr="MIYA. Şeffaf, kolay ve doğrudan.">MIYA. Şeffaf, kolay ve doğrudan.</h1><p class="lead" data-en="Choose your USDT amount. Review the MIYA you will receive before purchase, then confirm the transaction through your MetaMask wallet." data-tr="Satın almak istediğin USDT tutarını belirle. Alacağın MIYA miktarını işlem öncesinde görüntüle ve işlemini MetaMask cüzdanın üzerinden onayla.">Satın almak istediğin USDT tutarını belirle. Alacağın MIYA miktarını işlem öncesinde görüntüle ve işlemini MetaMask cüzdanın üzerinden onayla.</p><div class="price">1 MIYA = 0.00001 USDT</div></section>
 <section class="panel wrap" aria-label="MIYA satın alma">
 <h2 style="display:none">MIYA</h2>
 <div class="small" id="wallet-status" style="text-align:center;margin-bottom:10px">Cüzdan bağlı değil</div><span id="network-status" hidden></span><span id="inventory-status" hidden></span>
