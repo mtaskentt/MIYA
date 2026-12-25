@@ -22,7 +22,16 @@ assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI mus
 assert.match(html, /independent security audit/i, "Missing independent audit must be disclosed");
 assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
-assert.match(html, /id="approve-usdt"[^>]*disabled/, "Payment approval must start disabled");
 assert.match(html, /id="buy-miya"[^>]*disabled/, "Purchase must start disabled");
+assert.match(html, /Important risk information/i, "Risk heading must be visible on the purchase page");
+assert.match(html, /has not received an independent security audit/i, "Missing independent audit must be disclosed to buyers");
+assert.match(html, /no DEX liquidity pool/i, "Lack of DEX liquidity must be disclosed to buyers");
+assert.match(html, /resale and profit are not guaranteed/i, "No resale or profit guarantee must be disclosed");
+assert.match(html, /payment\.approve\(SALE,a\)/, "Buyer approval must be limited to the exact entered payment amount");
+assert.match(html, /await approval\.wait\(\)/, "Purchase flow must wait for on-chain approval confirmation");
+assert.match(html, /sale\.buy\(a,quote\)/, "Purchase must use the current on-chain quote as minimum output");
+assert.match(html, /if\(allow>0n\)/, "Existing allowance must be reset before requesting a new exact allowance");
+assert.match(html, /rel="noopener noreferrer"/, "External links opened in a new tab must be isolated");
+assert.doesNotMatch(html, /id="approve-usdt"/, "The current UI must not expose an obsolete separate approval button");
 
 console.log("MIYA live purchase UI checks passed.");
