@@ -38,3 +38,13 @@ A subsequent source inspection of `early-access.html` found that the MetaMask fo
 `https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg`
 
 This origin was missing from the initial page-origin inventory. Include `https://commons.wikimedia.org` in the image-origin review, verify the specific asset's reuse/license terms, and preferably serve a properly licensed local copy to reduce third-party runtime dependency. This is a source-level observation; actual browser requests and redirect destinations still need runtime confirmation. No CSP policy or application code was changed.
+
+## Wikimedia artwork license and current official asset source — 25 December 2026
+
+The Wikimedia Commons description page for [MetaMask Fox.svg](https://commons.wikimedia.org/wiki/File:MetaMask_Fox.svg) identifies MetaMask as the author and links the work to the MetaMask brand-resources repository. The page displays the Expat/MIT license and a 2018 copyright notice. This supports the copyright-license status of that specific artwork; it does not grant trademark rights, imply MetaMask endorsement, or establish that this older design is the preferred current logo.
+
+MetaMask's current official brand-assets page is https://metamask.com/assets and presents the official logos and symbol. The current source page should be preferred as the starting point for any replacement asset, but detailed trademark/brand-use conditions still need to be checked before adopting the artwork. Do not infer commercial endorsement or permission solely from an image's MIT copyright license.
+
+The MIYA page currently hotlinks the older Wikimedia file through a redirect endpoint. Before changing it, confirm the final media URL and browser request in a real runtime session, choose an approved current asset, and retain any required license/attribution notice. No source-code or CSP change was made during this review.
+
+Evidence: Wikimedia file page https://commons.wikimedia.org/wiki/File:MetaMask_Fox.svg ; official MetaMask assets https://metamask.com/assets .
