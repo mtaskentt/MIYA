@@ -1,6 +1,5 @@
 name: MIYA experimental toolchain compatibility (no production changes)
-# This workflow is exercised only by the dedicated draft experiment PR.
-# Push trigger runs CI on the isolated experiment branch without changing main.
+# Isolated draft-PR experiment. No main-branch or production changes.
 
 on:
   push:
@@ -40,26 +39,31 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-          cache: npm
 
-      - name: Install the unchanged baseline lockfile
+      - name: Install baseline dependencies
         run: npm ci --ignore-scripts --no-fund
 
-      - name: Apply temporary experiment-only dependency overrides
+      - name: Create a fresh disposable lockfile with candidate overrides
         run: |
           npm pkg set 'overrides.mocha=12.0.3'
           npm pkg set 'overrides.diff=9.0.0'
           npm pkg set 'overrides.glob=14.0.3'
           npm pkg set 'overrides.minimatch=11.0.8'
-          npm install --ignore-scripts --no-save --package-lock=false --no-fund mocha@12.0.3 diff@9.0.0 glob@14.0.3 minimatch@11.0.8
-          npm install --package-lock-only --ignore-scripts --no-save --no-fund
+          rm -f package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-fund
+          npm ci --ignore-scripts --no-fund
 
-      - name: Print exact experimental dependency tree
+      - name: Print exact resolved dependency tree
         run: |
           npm ls mocha diff glob minimatch --all
-          node -e "for (const p of ['mocha','diff','glob','minimatch']) console.log(p + ': ' + require(p + '/package.json').version)"
+          node - <<'NODE'
+          for (const name of ["mocha", "diff", "glob", "minimatch"]) {
+            const p = require(name + "/package.json");
+            console.log(name + ": " + p.version);
+          }
+          NODE
 
-      - name: Verify patched packages in the temporary lockfile
+      - name: Verify targeted advisories against the fresh lockfile
         run: |
           npm audit --json > npm-audit-experiment.json || true
           node - <<'NODE'
@@ -71,18 +75,16 @@ jobs:
             for (const name of affected) {
               const item = report.vulnerabilities[name];
               console.error(name + " remains vulnerable: " + JSON.stringify({
-                severity: item.severity,
-                range: item.range,
-                nodes: item.nodes,
-                via: item.via
+                severity: item.severity, range: item.range, nodes: item.nodes, via: item.via
               }));
             }
             process.exit(1);
           }
           const remaining = Object.keys(report.vulnerabilities || {});
-          console.log("No npm audit advisories reported for diff, glob or minimatch in the regenerated temporary lockfile.");
-          console.log("Other package advisories remain for separate triage: " + (remaining.join(", ") || "none"));
+          console.log("No advisories for diff, glob or minimatch in the freshly resolved lockfile.");
+          console.log("Other advisories for separate triage: " + (remaining.join(", ") || "none"));
           NODE
+
       - name: Check for high and critical advisories
         run: npm audit --audit-level=high
 
