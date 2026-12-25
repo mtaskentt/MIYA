@@ -18,8 +18,8 @@ contract MIYADirectPurchase is ReentrancyGuard {
     uint256 public constant MIYA_SCALE = 1e8;
     // 0.00001 USDT expressed in 18-decimal payment-token base units.
     uint256 public constant PRICE_PER_MIYA_USDT = 1e13;
-    // Reuses the previously disclosed 15B MIYA project allocation, without a time limit.
-    uint256 public constant MAX_INVENTORY = 15_000_000_000 * MIYA_SCALE;
+    // Uses the full 60B direct-public-purchase allocation from the general project wallet; the separate 15B reward allocation is excluded.
+    uint256 public constant MAX_INVENTORY = 60_000_000_000 * MIYA_SCALE;
 
     uint256 public totalSold;
 
