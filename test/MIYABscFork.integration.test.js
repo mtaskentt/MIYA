@@ -1,5 +1,6 @@
 const { expect } = require("chai");
 const { ethers, network } = require("hardhat");
+const allocation = require("../miya-allocation.json");
 
 const SALE_ADDRESS = "0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e";
 const MIYA_ADDRESS = "0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC";
@@ -9,10 +10,20 @@ const TREASURY_ADDRESS = "0x0e3336559279168e6942bc44783cd137f64b5f9b";
 const FUNDED_BUYER_ADDRESS = "0xb720ea2a201c03578cca05191e8b4ab859704cfe";
 const MIYA_UNIT = 10n ** 8n;
 const USD_UNIT = 10n ** 18n;
-const PURCHASE_ALLOCATION = 60_000_000_000n * MIYA_UNIT;
-const REWARDS_RESERVE = 15_000_000_000n * MIYA_UNIT;
+const PURCHASE_ALLOCATION = BigInt(allocation.purchaseInventory) * MIYA_UNIT;
+const REWARDS_RESERVE = BigInt(allocation.rewardsReserve) * MIYA_UNIT;
 
 const forkDescribe = process.env.RUN_BSC_FORK_TEST === "true" && process.env.BSC_RPC_URL ? describe : describe.skip;
+
+describe("MIYA allocation configuration", function () {
+  it("pins the approved 14B rewards reserve and reconciles the original 75B project allocation", function () {
+    expect(allocation.rewardsReserve).to.equal("14000000000");
+    expect(allocation.purchaseInventory).to.equal("60000000000");
+    expect(allocation.rewardsDistributed).to.equal("1000000000");
+    expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve)).to.equal(74_000_000_000n);
+    expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve) + BigInt(allocation.rewardsDistributed)).to.equal(75_000_000_000n);
+  });
+});
 
 forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
   it("checks the deployed contract, exact treasury allowance and a simulated atomic purchase", async function () {

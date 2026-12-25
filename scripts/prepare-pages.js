@@ -8,6 +8,7 @@ const output = path.join(root, "dist");
 const publicFiles = [
   "index.html",
   "early-access.html",
+  "miya-allocation.json",
   "roadmap.html",
   "add-to-metamask.html",
   "wallet-check.html",
