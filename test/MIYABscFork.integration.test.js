@@ -11,7 +11,9 @@ const USD_UNIT = 10n ** 18n;
 const PURCHASE_ALLOCATION = 60_000_000_000n * MIYA_UNIT;
 const REWARDS_RESERVE = 15_000_000_000n * MIYA_UNIT;
 
-describe("MIYA BSC mainnet-fork integration", function () {
+const forkDescribe = process.env.BSC_RPC_URL ? describe : describe.skip;
+
+forkDescribe("MIYA BSC mainnet-fork integration", function () {
   it("checks live token addresses, treasury inventory, exact allowance and a small atomic purchase", async function () {
     const chain = await ethers.provider.getNetwork();
     expect(chain.chainId).to.equal(56n);
