@@ -145,7 +145,7 @@ const $=id=>document.getElementById(id);
 let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,walletProvider;
 async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
- const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm");
+ const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
  evmClient=await createEVMClient({
   dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
   api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
