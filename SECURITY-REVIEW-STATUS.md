@@ -12,6 +12,29 @@ The deployed MIYA token and direct-purchase source are available in the reposito
 
 No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. Main-branch protection remains disabled; the MetaMask SDK CDN/license and independent audit remain open.
 
+## Automated validation evidence
+
+**Successful PR CI run:** [#51751322655](https://github.com/mtaskentt/MIYA/actions/runs/51751322655)  
+**Reviewed PR head:** `25661573cf40481643b833dfc6d783bd19ec7b02`
+
+The following jobs completed successfully:
+- Dependency install and `npm audit --audit-level=high` (no high-severity advisories; 13 low/moderate findings remain).
+- Solidity compilation and local contract tests.
+- Purchase-page security assertions and JavaScript syntax checks.
+- Allow-listed GitHub Pages artifact build.
+- Read-only live BNB Chain deployment smoke test.
+
+The live-chain check passed at block **141,372,573** and confirmed:
+- Chain ID 56; deployed MIYA, purchase and payment-token bytecode present.
+- MIYA total supply: **100,000,000,000**.
+- Cumulative purchases recorded by the sale contract: **19,800 MIYA**.
+- Remaining purchase inventory: **59,999,980,200 MIYA**.
+- Rewards reserve: **15,000,000,000 MIYA**.
+- Project treasury MIYA balance: **74,999,980,200 MIYA**.
+- Treasury allowance to the purchase contract: **59,999,980,200 MIYA**.
+
+The optional archive-backed fork test was **skipped**, not passed, because no `BSC_ARCHIVE_RPC_URL` secret is configured. Public BNB RPC endpoints used by the live smoke test do not provide the historical state required by Hardhat's fork simulation. The live smoke test is read-only and does not send transactions.
+
 ## Findings
 
 ### F-01 — Purchase page lacked material risk disclosures
