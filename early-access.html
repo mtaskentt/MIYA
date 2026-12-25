@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
 <title>MIYA — Doğrudan Satın Al</title>
-<meta name="description" content="MIYA'yı BNB Smart Chain üzerinde BSC-USD ile doğrudan satın al. MIYA aynı işlemde cüzdanına gönderilir.">
+<meta name="description" content="MIYA'yı BNB Smart Chain üzerinde USDT ile doğrudan satın al. MIYA aynı işlemde cüzdanına gönderilir.">
 <link rel="canonical" href="https://mtaskentt.github.io/MIYA/early-access.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
@@ -55,40 +55,28 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="MIYA ana sayfa">MI<span>Y</span>A</a>
-<nav class="navright"><a href="https://bscscan.com/address/0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e" target="_blank" rel="noopener noreferrer" data-en="Sale contract" data-tr="Satış sözleşmesi">Satış sözleşmesi</a><button id="langToggle" type="button">EN</button></nav>
+<nav class="navright"><button id="langToggle" type="button">EN</button></nav>
 </div></header>
 <main>
-<section class="hero wrap">
-<div class="eyebrow">MIYA · BUY &amp; HOLD</div>
-<h1 data-en="Buy MIYA. Hold it in your own wallet." data-tr="MIYA satın al. Kendi cüzdanında tut.">MIYA satın al. Kendi cüzdanında tut.</h1>
-<p class="lead" data-en="Buy directly on BNB Smart Chain. Your BSC-USD payment goes to the project treasury and MIYA is delivered to your wallet in the same transaction." data-tr="BNB Smart Chain üzerinde doğrudan satın al. BSC-USD ödemen proje cüzdanına gider ve MIYA aynı işlemde kendi cüzdanına gönderilir.">BNB Smart Chain üzerinde doğrudan satın al. BSC-USD ödemen proje cüzdanına gider ve MIYA aynı işlemde kendi cüzdanına gönderilir.</p>
-<div class="price">1 MIYA = 0.00001 BSC-USD</div>
-</section>
+<section class="hero wrap" style="padding:30px 0 18px"><div class="eyebrow">MIYA</div><h1 style="font-size:clamp(30px,5vw,44px)" data-en="Buy MIYA" data-tr="MIYA Satın Al">MIYA Satın Al</h1><div class="price">1 MIYA = 0.00001 USDT</div></section>
 <section class="panel wrap" aria-label="MIYA satın alma">
-<h2 data-en="Direct purchase" data-tr="Doğrudan satın alma">Doğrudan satın alma</h2>
-<div class="status-grid">
-<div class="status-card"><strong id="wallet-status">Bağlı değil</strong><span data-en="Wallet" data-tr="Cüzdan">Cüzdan</span></div>
-<div class="status-card"><strong id="network-status">BNB Smart Chain</strong><span data-en="Required network" data-tr="Gerekli ağ">Gerekli ağ</span></div>
-<div class="status-card"><strong id="inventory-status">Kontrol bekleniyor</strong><span data-en="Purchase inventory" data-tr="Satış bakiyesi">Satış bakiyesi</span></div>
-</div>
-<label class="field-label" for="purchase-amount" data-en="Payment amount (BSC-USD)" data-tr="Ödeme miktarı (BSC-USD)">Ödeme miktarı (BSC-USD)</label>
-<input id="purchase-amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Örn. 20">
+<h2 style="display:none">MIYA</h2>
+<div class="small" id="wallet-status" style="text-align:center;margin-bottom:10px">Cüzdan bağlı değil</div><span id="network-status" hidden></span><span id="inventory-status" hidden></span>
+<label class="field-label" for="purchase-amount" data-en="MIYA amount" data-tr="Almak istediğin MIYA miktarı">Almak istediğin MIYA miktarı</label>
+<input id="purchase-amount" type="number" inputmode="decimal" min="1" step="1" placeholder="Örn. 1.000.000">
 <div class="details">
-<div class="detail"><strong id="quote-output">— MIYA</strong><span data-en="Estimated amount you receive" data-tr="Alacağın tahmini MIYA miktarı">Alacağın tahmini MIYA miktarı</span></div>
-<div class="detail"><strong id="payment-balance">— BSC-USD</strong><span data-en="Your available payment balance" data-tr="Kullanılabilir ödeme bakiyen">Kullanılabilir ödeme bakiyen</span></div>
+<div class="detail"><strong id="quote-output">— USDT</strong><span data-en="You pay (USDT · BEP-20)" data-tr="Ödeyeceğin tutar (USDT · BEP-20)">Ödeyeceğin tutar (USDT · BEP-20)</span></div>
+<div class="detail"><strong id="payment-balance">— USDT</strong><span data-en="Available USDT balance" data-tr="Kullanılabilir USDT bakiyen">Kullanılabilir USDT bakiyen</span></div>
 </div>
 <div class="actions">
 <button class="action secondary" id="connect-wallet" type="button" data-en="Connect wallet" data-tr="Cüzdanı bağla">Cüzdanı bağla</button>
-<button class="action secondary" id="approve-usdt" type="button" disabled data-en="Approve BSC-USD" data-tr="BSC-USD harcama izni ver">BSC-USD harcama izni ver</button>
+<button class="action secondary" id="approve-usdt" type="button" disabled data-en="Approve USDT" data-tr="USDT harcama izni ver">USDT harcama izni ver</button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
 </div>
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
 <a id="transaction-link" class="small" hidden target="_blank" rel="noopener noreferrer"></a>
 </section>
-<section class="notice wrap">
-<strong data-en="Important risk notice:" data-tr="Önemli risk uyarısı:">Önemli risk uyarısı:</strong>
-<span data-en="MIYA currently has no DEX liquidity pool. You may not be able to resell your tokens on an open market. Future liquidity, market value, price increases or profits are not guaranteed. The purchase contract has not received an independent security audit." data-tr="MIYA için şu anda DEX likidite havuzu bulunmuyor. Tokenlerini açık piyasada yeniden satamayabilirsin. Gelecekte likidite, piyasa değeri, fiyat artışı veya kazanç garantisi yoktur. Satın alma sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.">MIYA için şu anda DEX likidite havuzu bulunmuyor. Tokenlerini açık piyasada yeniden satamayabilirsin. Gelecekte likidite, piyasa değeri, fiyat artışı veya kazanç garantisi yoktur. Satın alma sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.</span>
-</section>
+<section class="wrap" style="max-width:760px;margin:0 auto 22px"><details class="small"><summary style="cursor:pointer;color:var(--muted)" data-en="Important information" data-tr="Önemli bilgiler">Önemli bilgiler</summary><p>MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.</p></details></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 MIYA</span><a href="index.html" data-en="MIYA homepage" data-tr="MIYA ana sayfası">MIYA ana sayfası</a></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -116,7 +104,7 @@ const $=id=>document.getElementById(id);
 let provider,signer,account,sale,payment,miya,lang="tr",verified=false;
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
-const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<0.01)throw new Error(lang==="tr"?"En az 0,01 BSC-USD gir.":"Enter at least 0.01 BSC-USD.");return ethers.parseUnits(v,18);};
+const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Almak istediğin MIYA miktarını gir.":"Enter the amount of MIYA you want.");const miyaUnits=ethers.parseUnits(v,8);return miyaUnits*100000n;};
 const disable=(a,b)=>{$("approve-usdt").disabled=a;$("buy-miya").disabled=b;};
 async function verifyContracts(){
  const [chain,token,pay,treasury,max,scale,price,sold,md,pd]=await Promise.all([
@@ -144,12 +132,12 @@ async function refresh(){
   $("network-status").textContent="BNB Smart Chain ✓";
   const remaining=await verifyContracts();
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
-  $("payment-balance").textContent=ethers.formatUnits(bal,18)+" BSC-USD";
+  $("payment-balance").textContent=ethers.formatUnits(bal,18)+" USDT";
   const a=amount(),quote=await sale.quoteMiyaOut(a);
-  $("quote-output").textContent=ethers.formatUnits(quote,8)+" MIYA";
+  $("quote-output").textContent=ethers.formatUnits(quote,18)+" USDT";
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
-  if(bal<a){say("Cüzdanındaki BSC-USD bakiyesi bu alım için yetersiz.","Your BSC-USD balance is too low for this purchase.");return;}
-  if(allow<a){disable(false,true);say("Sözleşme doğrulandı. Önce yalnızca girdiğin tutar kadar BSC-USD harcama izni ver.","Contract verified. First approve only the BSC-USD amount you entered.");}
+  if(bal<a){say("Cüzdanındaki USDT bakiyesi bu alım için yetersiz.","Your USDT balance is too low for this purchase.");return;}
+  if(allow<a){disable(false,true);say("Sözleşme doğrulandı. Önce yalnızca girdiğin tutar kadar USDT harcama izni ver.","Contract verified. First approve only the USDT amount you entered.");}
   else{disable(true,false);say("Sözleşme ve bakiye kontrolleri başarılı. Satın alma işlemini başlatabilirsin.","Contract and balance checks passed. You can proceed with the purchase.","good");}
  }catch(e){say(failText(e),failText(e),"bad");}
 }
@@ -187,15 +175,15 @@ async function approve(){
  try{
   if(!verified)throw new Error("Önce sözleşme kontrolünü tamamla.");
   const a=amount(),bal=await payment.balanceOf(account);
-  if(bal<a)throw new Error("Yeterli BSC-USD bakiyen yok.");
+  if(bal<a)throw new Error("Yeterli USDT bakiyen yok.");
   let current=await payment.allowance(account,SALE);
   if(current>=a){await refresh();return;}
   if(current>0n){say("Önce eski harcama izni sıfırlanıyor…","Resetting the previous allowance first…");const reset=await payment.approve(SALE,0n);await reset.wait();}
-  say("MetaMask'ta yalnızca girdiğin BSC-USD tutarı için izni onayla.","Approve the exact BSC-USD amount in MetaMask.");
+  say("MetaMask'ta yalnızca girdiğin USDT tutarı için izni onayla.","Approve the exact USDT amount in MetaMask.");
   const tx=await payment.approve(SALE,a);
   say("İzin işlemi gönderildi. Ağ onayı bekleniyor…","Approval submitted. Waiting for confirmation…");
   await tx.wait();
-  say("BSC-USD harcama izni tamamlandı.","BSC-USD approval confirmed.","good");
+  say("USDT harcama izni tamamlandı.","USDT approval confirmed.","good");
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
 }
@@ -205,8 +193,8 @@ async function buy(){
   const chain=await window.ethereum.request({method:"eth_chainId"});
   if(chain!==CHAIN)throw new Error("İşlem için BNB Smart Chain ağı gerekli.");
   const a=amount(),[bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
-  if(bal<a)throw new Error("Yeterli BSC-USD bakiyen yok.");
-  if(allow<a)throw new Error("Önce girdiğin tutar için BSC-USD harcama izni ver.");
+  if(bal<a)throw new Error("Yeterli USDT bakiyen yok.");
+  if(allow<a)throw new Error("Önce girdiğin tutar için USDT harcama izni ver.");
   const remaining=await verifyContracts(),quote=await sale.quoteMiyaOut(a);
   if(quote>remaining)throw new Error("Satış bakiyesi yetersiz.");
   say("İşlem ayrıntılarını MetaMask'ta kontrol et ve satın almayı onayla.","Review the transaction in MetaMask and confirm the purchase.");
