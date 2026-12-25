@@ -108,7 +108,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Required controls:**
 - Independently calculate raw token units using the final decimals.
 - Reconcile the total: 25B + 75B = 100B.
-- Reconcile current project sub-allocations: 60B direct-purchase inventory + 14B current rewards reserve = 74B.
+- Reconcile the original 75B project allocation: 60B current purchase inventory + 14B current treasury rewards reserve + 1B rewards already distributed = 75B.
 - Confirm the two destination addresses and exact amounts before signing.
 - Record transaction hashes and reconcile on-chain balances after any approved transfer.
 
