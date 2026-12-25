@@ -73,9 +73,9 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     env:
-      # Fork test is enabled only when a dedicated archive RPC secret is configured.
-      RUN_BSC_FORK_TEST: ${{ secrets.BSC_ARCHIVE_RPC_URL != '' && 'true' || 'false' }}
-      BSC_RPC_URL: ${{ secrets.BSC_ARCHIVE_RPC_URL }}
+      # Official public BNB Chain endpoint; the test forks latest state and does not need archive history.
+      RUN_BSC_FORK_TEST: 'true'
+      BSC_RPC_URL: https://bsc-dataseed.bnbchain.org
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
