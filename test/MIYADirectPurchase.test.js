@@ -130,4 +130,53 @@ describe("MIYADirectPurchase", function () {
     await assert.rejects(Sale.deploy(await miya.getAddress(), ethers.ZeroAddress, treasury.address));
     await assert.rejects(Sale.deploy(await miya.getAddress(), await usdt.getAddress(), ethers.ZeroAddress));
   });
+
+  it("rejects a payment token that returns false from transferFrom", async function () {
+    const { treasury, buyer, miya } = await setup();
+    const BadToken = await ethers.getContractFactory("MockFalseReturnUSDT");
+    const badToken = await BadToken.deploy();
+    await badToken.waitForDeployment();
+    const Sale = await ethers.getContractFactory("MIYADirectPurchase");
+    const sale = await Sale.deploy(await miya.getAddress(), await badToken.getAddress(), treasury.address);
+    await sale.waitForDeployment();
+    await miya.connect(treasury).approve(await sale.getAddress(), ethers.MaxUint256);
+
+    await assert.rejects(sale.connect(buyer).buy(USDT, 0), /Payment failed/i);
+    assert.equal(await sale.totalSold(), 0n);
+  });
+
+  it("rejects a payment token that returns no data from transferFrom", async function () {
+    const { treasury, buyer, miya } = await setup();
+    const BadToken = await ethers.getContractFactory("MockNoReturnUSDT");
+    const badToken = await BadToken.deploy();
+    await badToken.waitForDeployment();
+    const Sale = await ethers.getContractFactory("MIYADirectPurchase");
+    const sale = await Sale.deploy(await miya.getAddress(), await badToken.getAddress(), treasury.address);
+    await sale.waitForDeployment();
+    await miya.connect(treasury).approve(await sale.getAddress(), ethers.MaxUint256);
+
+    await assert.rejects(sale.connect(buyer).buy(USDT, 0));
+    assert.equal(await sale.totalSold(), 0n);
+  });
+
+  it("blocks a reentrant purchase attempt from the payment token", async function () {
+    const { treasury, buyer, miya } = await setup();
+    const ReentrantToken = await ethers.getContractFactory("MockReentrantUSDT");
+    const token = await ReentrantToken.deploy();
+    await token.waitForDeployment();
+    const Sale = await ethers.getContractFactory("MIYADirectPurchase");
+    const sale = await Sale.deploy(await miya.getAddress(), await token.getAddress(), treasury.address);
+    await sale.waitForDeployment();
+
+    await miya.connect(treasury).approve(await sale.getAddress(), ethers.MaxUint256);
+    await token.mint(buyer.address, USDT);
+    await token.configureReentry(await sale.getAddress(), true);
+
+    const expected = 100_000n * MIYA;
+    await (await sale.connect(buyer).buy(USDT, expected)).wait();
+
+    assert.equal(await token.reentryBlocked(), true);
+    assert.equal(await sale.totalSold(), expected);
+    assert.equal(await miya.balanceOf(buyer.address), expected);
+  });
 });
