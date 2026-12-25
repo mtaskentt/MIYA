@@ -152,3 +152,21 @@ These are positive design properties, not proof that the contracts are free of v
 ## Safety boundary
 
 This review branch does not modify the deployed contracts, move tokens, change wallet allowances, sign transactions, or publish to the live website. The changes here are proposals for review. Do not merge or deploy until CI passes, the remaining open findings are understood, and the founder approves the specific release.
+
+
+## Latest validation update — 25 December 2026
+
+**Latest tested branch commit:** `cc590342b6efb716db3a11fafdd71650c0a4024d`  
+**CI run:** [#51760461292](https://github.com/mtaskentt/MIYA/actions/runs/51760461292)
+
+- `compile-and-test`: passed.
+- Solidity compilation: passed.
+- Local contract tests: **26 passing, 1 pending**.
+- Adversarial payment tests: false-returning token, no-return token, reentrant payment token and fee-on-transfer USDT all rejected as expected.
+- Adversarial delivery test: MIYA token that reports success without delivering the quoted amount was rejected; the purchase reverted atomically.
+- Purchase UI checks and allow-listed Pages artifact build: passed.
+- Read-only live BNB Chain smoke test: passed.
+- Archive-backed BSC fork test: **skipped**, not passed. The workflow log confirms `RUN_BSC_FORK_TEST=false`, empty `BSC_RPC_URL`, and `1 pending` because `BSC_ARCHIVE_RPC_URL` is not configured.
+- Dependency audit still reports 13 findings (10 low, 3 moderate); no `npm audit --force` migration was performed.
+
+The latest successful CI run validates the isolated security-branch code and build. It does not constitute an independent audit, does not validate a historical-state fork simulation, and does not change the live website or deployed contracts.
