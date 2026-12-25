@@ -31,9 +31,11 @@ This threat model is a security review document, not authorization to deploy or 
 5. **Official identity:** verified contract address, website, X account, Telegram community and YouTube channel.
 6. **Project reputation and user trust:** accurate public status, clear risk disclosures and resistance to impersonation.
 
-The current 75B general project wallet allocation is 60B MIYA for ongoing direct purchases and 15B MIYA reserved for rewards. Both allocations remain in the same project wallet; the 60B purchase inventory and 15B rewards reserve must never be double-counted.
+The current 75B general project wallet allocation is 60B MIYA for ongoing direct purchases and 14B MIYA currently reserved for rewards. Both allocations remain in the same project wallet; the 60B purchase inventory and 15B rewards reserve must never be double-counted.
 
 ## 3. Trust boundaries and roles
+
+**Allocation configuration:** `miya-allocation.json` is the single source of truth for the off-chain purchase inventory and current rewards reserve. The website, live-chain check, fork test and UI regression test read this same file. When an approved rewards transfer changes the reserve, update this file once; all dependent checks then use the same value. The automated UI regression test intentionally asserts the currently approved 14B reserve so an unreviewed change cannot silently pass.
 
 | Area | Intended control |
 |---|---|
@@ -106,7 +108,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 **Required controls:**
 - Independently calculate raw token units using the final decimals.
 - Reconcile the total: 25B + 75B = 100B.
-- Reconcile current project sub-allocations: 60B direct-purchase inventory + 15B rewards reserve = 75B.
+- Reconcile current project sub-allocations: 60B direct-purchase inventory + 14B current rewards reserve = 74B.
 - Confirm the two destination addresses and exact amounts before signing.
 - Record transaction hashes and reconcile on-chain balances after any approved transfer.
 
@@ -161,7 +163,7 @@ The direct-purchase contract is deployed at `0x8d53FE0318C7266B67b6026e7c8b45FDE
 
 Current encoded terms:
 - 60B MIYA maximum cumulative purchase inventory;
-- 15B MIYA reserved for rewards and excluded from the purchase inventory;
+- 14B MIYA currently reserved for rewards and excluded from the purchase inventory;
 - 8 MIYA decimals and 18 payment-token decimals;
 - encoded price: 1 MIYA = 0.00001 payment-token units;
 - no per-wallet purchase cap or sale end date is encoded;
@@ -171,7 +173,7 @@ Required regression and fork tests:
 - verify all three immutable addresses and chain ID 56;
 - verify decimals, price, maximum inventory and cumulative sold amount;
 - verify remaining treasury allowance equals remaining sale inventory;
-- verify treasury MIYA balance covers remaining sale inventory plus the 15B rewards reserve;
+- verify treasury MIYA balance covers remaining sale inventory plus the currently configured 14B rewards reserve;
 - verify exact payment amount reaches treasury and exact MIYA amount reaches buyer;
 - verify `minMiyaOut`, zero/too-small payment, rounding and inventory exhaustion;
 - verify payment-token and MIYA transfer failures revert atomically;
