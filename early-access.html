@@ -225,11 +225,15 @@ async function disconnect(){
  finally{$("connect-wallet").disabled=false;}
 }
 async function connect(){
- let connectTimeout;
+ let initTimeout,connectTimeout;
  try{
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
-  const client=await initMetaMaskConnect();
+  const client=await Promise.race([
+   initMetaMaskConnect(),
+   new Promise((_,reject)=>{initTimeout=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
+  ]);
+  clearTimeout(initTimeout);
   // Avoid leaving the button in an endless loading state if the mobile handoff/relay stalls.
   const {accounts}=await Promise.race([
    client.connect({chainIds:["0x38"]}),
@@ -251,7 +255,7 @@ async function connect(){
   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
- finally{clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
+ finally{clearTimeout(initTimeout);clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
 }
 async function toggleWallet(){
  if(account){await disconnect();}else{await connect();}
