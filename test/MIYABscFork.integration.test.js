@@ -19,7 +19,8 @@ forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
   it("uses the centrally configured 14B MIYA rewards reserve", async function () {
     expect(allocation.rewardsReserve).to.equal("14000000000");
     expect(allocation.purchaseInventory).to.equal("60000000000");
-    expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve)).to.equal(75_000_000_000n);
+    expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve)).to.equal(74_000_000_000n);
+    expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve) + BigInt(allocation.rewardsDistributed)).to.equal(75_000_000_000n);
   });
 
   it("checks the deployed contract, exact treasury allowance and a simulated atomic purchase", async function () {
