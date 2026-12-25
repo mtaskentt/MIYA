@@ -133,7 +133,7 @@ async function loadAllocationConfig(){
    if(!response.ok)throw new Error("MIYA rezerv ayarı yüklenemedi; satın alma güvenlik için kapatıldı.");
    return response.json();
   }).then(config=>{
-   if(config.schemaVersion!==1||config.miyaDecimals!==8||!/^\d+$/.test(config.purchaseInventory)||!/^\d+$/.test(config.rewardsReserve))throw new Error("MIYA rezerv ayarı geçersiz; satın alma güvenlik için kapatıldı.");
+   if(config.schemaVersion!==1||config.miyaDecimals!==8||!/^\d+$/.test(config.purchaseInventory)||!/^\d+$/.test(config.rewardsReserve)||!/^\d+$/.test(config.rewardsDistributed))throw new Error("MIYA rezerv ayarı geçersiz; satın alma güvenlik için kapatıldı.");
    MAX=BigInt(config.purchaseInventory)*SCALE;
    REWARDS=BigInt(config.rewardsReserve)*SCALE;
   }).catch(error=>{allocationConfigPromise=null;throw error;});
