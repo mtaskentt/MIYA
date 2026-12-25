@@ -20,7 +20,8 @@ assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must b
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
 assert.match(html, /@metamask\/connect-evm@2\.1\.1/, "MetaMask Connect EVM runtime package must be version-pinned");
-assert.match(html, /ethers@6\.18\.0\/dist\/ethers\.umd\.min\.js/, "Browser ethers runtime must match the patched pinned package version");
+assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
+assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
 assert.match(html, /independent security audit/i, "Missing independent audit must be disclosed");
 assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
