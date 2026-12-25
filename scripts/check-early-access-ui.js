@@ -34,6 +34,8 @@ assert.match(html, /if\(allow>0n\)/, "Existing allowance must be reset before re
 assert.match(html, /rel="noopener noreferrer"/, "External links opened in a new tab must be isolated");
 assert.doesNotMatch(html, /id="approve-usdt"/, "The current UI must not expose an obsolete separate approval button");
 
+assert.match(html, /id="open-metamask"[^>]*href="https:\/\/link\.metamask\.io\/dapp\/mtaskentt\.github\.io\/MIYA\/early-access\.html"/, "A direct official MetaMask mobile deeplink fallback must be available");
+
 console.log("MIYA live purchase UI checks passed.");
 
 assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purchase page must not show a risk notice or mandatory acknowledgement");
