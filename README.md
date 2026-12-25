@@ -48,6 +48,14 @@ A buyer approves the exact BSC-USD payment amount, then calls the purchase funct
 
 **Important limitations:** The purchase contract has no owner, pause, upgrade, or emergency-stop function. It has not received an independent security audit. The source being verified on BscScan proves source-to-bytecode matching, not that the contract is audited or risk-free. The website must show the risk disclosure before a buyer confirms a transaction.
 
+## Security and reporting
+
+- **Security policy:** [SECURITY.md](SECURITY.md)
+- **Threat model and test plan:** [SECURITY-THREAT-MODEL.md](SECURITY-THREAT-MODEL.md)
+- **Initial internal review findings:** [SECURITY-REVIEW-STATUS.md](SECURITY-REVIEW-STATUS.md)
+
+The internal review is not an independent security audit. Do not describe MIYA as audited or risk-free. The direct-purchase contract has no owner, pause, upgrade or emergency-stop function. Report suspected vulnerabilities privately using the process in `SECURITY.md`.
+
 ## Website
 
 - `index.html` — official landing page
