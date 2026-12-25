@@ -1,4 +1,5 @@
 name: MIYA experimental toolchain compatibility (no production changes)
+# This workflow is exercised only by the dedicated draft experiment PR.
 
 on:
   pull_request:
