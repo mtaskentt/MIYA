@@ -192,3 +192,16 @@ This establishes that the flagged package is in the repository's development/tes
 The GitHub-reviewed advisory GHSA-848j-6mx2-7j84 (CVE-2025-14505) lists all published `elliptic` versions through 6.6.1 as affected and lists no patched npm release. It describes a rare RFC 6979 ECDSA nonce-byte-length error; under specific conditions, exposure requires both a faulty signature and a correct signature for the same inputs. No evidence was found in this review that MIYA's deployed token or purchase contracts use this JavaScript package: deployed Solidity bytecode is separate from the Node.js development dependency tree.
 
 **Disposition:** retain Hardhat 2 for now; do not attempt a version downgrade or an unpatched package override. Keep this as an open development-toolchain advisory, avoid using production wallet keys or valuable secrets in CI/local Hardhat tasks, and reassess when upstream publishes a fixed release or when a separately tested toolchain migration removes the dependency. No source or lockfile changes were made.
+
+
+## Mocha / diff / glob / minimatch compatibility review — 25 December 2026
+
+The current lockfile was rechecked. `mocha@11.8.2` is the common parent for `diff@7.0.0`, `glob@10.5.0`, and `minimatch@9.0.9`; `glob@10.5.0` also depends on `minimatch@^9.0.4`. All four packages are marked `dev: true`.
+
+**`diff@7.0.0`:** GHSA-73rr-hh4g-fpgx / CVE-2026-24001 affects `diff >=6.0.0, <8.0.3`; the patched release is 8.0.3. Mocha 11's declared range is `diff ^7.0.0`, so a normal compatible update cannot reach the patched 8.x line. A root override to 8.0.3 would cross Mocha's declared major range and has not been compatibility-tested. Do not apply it blindly.
+
+**`glob@10.5.0`:** the reviewed GHSA-3g3m-2fjr-6pw4 advisory lists the 9.x–12.0.0 range as affected without a fix on those old lines; its maintained fixes are in newer major lines (13.0.7 and 14.0.2). Mocha 11 declares `glob ^10.4.5`, so reaching a fixed line requires a major override or a Mocha/toolchain migration. Neither has been tested against MIYA's Hardhat configuration. Do not force it in this branch.
+
+**`minimatch@9.0.9`:** the current 9.x line is included in GHSA-g3hv-75wg-m249; the advisory's fixed version is 11.0.1. A separate GHSA-c859-jr93-m5j4 affects versions through 11.0.7, so the safe floor for that second issue is 11.0.8. Mocha 11 and glob 10 both declare minimatch 9.x ranges. A root override to 11.0.8 would cross both declared ranges and could change package/API behavior; no compatibility test has been run. Do not apply it blindly.
+
+**Decision:** no `package.json` or lockfile changes in this review. The three findings are development-toolchain findings, not evidence that the static production site itself loads these packages. They remain open and must not be described as fixed. The next safe remediation route is an isolated toolchain migration experiment with a clean Node 22 install, full compile/test/UI/Pages checks, and an audit comparison; keep the existing passing baseline untouched. Until a compatible route is demonstrated, retain the current locked versions and avoid using production secrets or valuable wallet keys in local/CI development tasks.
