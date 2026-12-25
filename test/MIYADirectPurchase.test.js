@@ -179,4 +179,41 @@ describe("MIYADirectPurchase", function () {
     assert.equal(await sale.totalSold(), expected);
     assert.equal(await miya.balanceOf(buyer.address), expected);
   });
+
+  it("rejects fee-on-transfer payment tokens and rolls the payment back", async function () {
+    const { treasury, buyer, miya } = await setup();
+    const FeeToken = await ethers.getContractFactory("MockFeeOnTransferUSDT");
+    const token = await FeeToken.deploy();
+    await token.waitForDeployment();
+    const Sale = await ethers.getContractFactory("MIYADirectPurchase");
+    const sale = await Sale.deploy(await miya.getAddress(), await token.getAddress(), treasury.address);
+    await sale.waitForDeployment();
+
+    await token.mint(buyer.address, USDT);
+    const buyerBefore = await token.balanceOf(buyer.address);
+    const treasuryBefore = await token.balanceOf(treasury.address);
+    await assert.rejects(sale.connect(buyer).buy(USDT, 0), /Incorrect payment/i);
+
+    assert.equal(await token.balanceOf(buyer.address), buyerBefore);
+    assert.equal(await token.balanceOf(treasury.address), treasuryBefore);
+    assert.equal(await sale.totalSold(), 0n);
+  });
+
+  it("rejects a MIYA token that reports success without delivering the quoted amount", async function () {
+    const { treasury, buyer, usdt } = await setup();
+    const FakeMiya = await ethers.getContractFactory("MockShortDeliveryMIYA");
+    const fakeMiya = await FakeMiya.deploy();
+    await fakeMiya.waitForDeployment();
+    const Sale = await ethers.getContractFactory("MIYADirectPurchase");
+    const sale = await Sale.deploy(await fakeMiya.getAddress(), await usdt.getAddress(), treasury.address);
+    await sale.waitForDeployment();
+
+    const buyerBefore = await usdt.balanceOf(buyer.address);
+    const treasuryBefore = await usdt.balanceOf(treasury.address);
+    await assert.rejects(sale.connect(buyer).buy(USDT, 0), /Incorrect MIYA delivery/i);
+
+    assert.equal(await usdt.balanceOf(buyer.address), buyerBefore);
+    assert.equal(await usdt.balanceOf(treasury.address), treasuryBefore);
+    assert.equal(await sale.totalSold(), 0n);
+  });
 });
