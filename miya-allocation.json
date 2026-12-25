@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "miyaDecimals": 8,
+  "purchaseInventory": "60000000000",
+  "rewardsReserve": "14000000000",
+  "note": "Single source of truth for the off-chain MIYA purchase/rewards allocation. Update this file when an approved allocation transfer changes the reserve."
+}
