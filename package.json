@@ -2,7 +2,7 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token, direct-purchase build, security checks and static site staging",
+  "description": "MIYA BEP-20 token, direct-purchase build, security checks and dependency remediation",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
@@ -18,5 +18,10 @@
     "chai": "4.5.0",
     "ethers": "6.18.0",
     "hardhat": "2.30.0"
+  },
+  "overrides": {
+    "cookie": "0.7.0",
+    "tmp": "0.2.6",
+    "serialize-javascript": "7.1.6"
   }
 }
