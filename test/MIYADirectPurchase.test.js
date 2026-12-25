@@ -55,13 +55,13 @@ describe("MIYADirectPurchase", function () {
     assert.equal(await purchase.totalSold(), expected);
   });
 
-  it("has no time window or per-wallet cap while preserving the total 15B inventory", async function () {
+  it("has no time window or per-wallet cap while preserving the total 60B inventory", async function () {
     const { buyer, miya, purchase } = await setup();
     const oneBuy = 1_000n * USDT;
     await (await purchase.connect(buyer).buy(oneBuy, 0)).wait();
     await (await purchase.connect(buyer).buy(oneBuy, 0)).wait();
     assert.equal(await miya.balanceOf(buyer.address), 200_000_000n * MIYA);
-    assert.equal(await purchase.MAX_INVENTORY(), 15_000_000_000n * MIYA);
+    assert.equal(await purchase.MAX_INVENTORY(), 60_000_000_000n * MIYA);
   });
 
   it("rejects zero payment and amounts too small to produce one base unit", async function () {
@@ -87,7 +87,7 @@ describe("MIYADirectPurchase", function () {
     assert.equal(await purchase.totalSold(), 0n);
   });
 
-  it("rejects purchases after the 15B inventory has been consumed", async function () {
+  it("rejects purchases after the 60B inventory has been consumed", async function () {
     const { treasury, buyer, miya, usdt, purchase } = await setup();
     const inventory = await purchase.MAX_INVENTORY();
     await (await miya.connect(treasury).approve(await purchase.getAddress(), inventory)).wait();
