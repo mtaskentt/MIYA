@@ -9,7 +9,7 @@ const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script
 assert.ok(inlineScripts.length >= 2, "Expected the language and wallet inline scripts");
 
 for (const [index, source] of inlineScripts.entries()) {
-  assert.doesNotThrow(() => new Function(source), \`Inline script \${index + 1} must parse\`);
+  assert.doesNotThrow(() => new Function(source), "Inline script " + (index + 1) + " must parse");
 }
 
 assert.match(html, /const PURCHASE_CONTRACT_ADDRESS = ""/, "Purchase contract address must remain unset before deployment");
