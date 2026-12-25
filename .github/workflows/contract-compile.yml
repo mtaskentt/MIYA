@@ -52,8 +52,15 @@ jobs:
       - name: Check MIYA purchase page safety and JavaScript syntax
         run: npm run test:ui
 
+      - name: Upload direct-purchase deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: miya-direct-purchase-artifact
+          path: artifacts/contracts/MIYADirectPurchase.sol/MIYADirectPurchase.json
+          if-no-files-found: error
+          retention-days: 7
+
   bsc-fork-integration:
-    if: ${{ secrets.BSC_RPC_URL != '' }}
     runs-on: ubuntu-latest
     env:
       BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
@@ -70,12 +77,9 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Run BSC mainnet-fork integration test
+        if: ${{ env.BSC_RPC_URL != '' }}
         run: npm run test:bsc-fork
 
-      - name: Upload direct-purchase deployment artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: miya-direct-purchase-artifact
-          path: artifacts/contracts/MIYADirectPurchase.sol/MIYADirectPurchase.json
-          if-no-files-found: error
-          retention-days: 7
+      - name: Report missing BSC RPC configuration
+        if: ${{ env.BSC_RPC_URL == '' }}
+        run: echo "BSC fork test skipped: add the repository secret BSC_RPC_URL to enable live-state integration testing."
