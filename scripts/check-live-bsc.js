@@ -13,7 +13,8 @@ const MIYA_UNIT = 10n ** 8n;
 const PAYMENT_UNIT = 10n ** 18n;
 const TOTAL_SUPPLY = 100_000_000_000n * MIYA_UNIT;
 const PURCHASE_INVENTORY = 60_000_000_000n * MIYA_UNIT;
-const REWARDS_RESERVE = 15_000_000_000n * MIYA_UNIT;
+// Updated after the 1B MIYA rewards gift transferred to the founder's mother on 2026-12-26.
+const REWARDS_RESERVE = 14_000_000_000n * MIYA_UNIT;
 
 const tokenAbi = [
   "function decimals() view returns (uint8)",

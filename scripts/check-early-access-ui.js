@@ -20,6 +20,9 @@ assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must b
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
 assert.match(html, /@metamask\/connect-evm@2\.1\.1/, "MetaMask Connect EVM runtime package must be version-pinned");
+assert.match(html, /let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider/, "MetaMask client initialization must be shared while in flight");
+assert.match(html, /initTimer=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantı bileşeni yüklenemedi/, "MetaMask SDK initialization must have a bounded wait");
+assert.match(html, /connectTimeout=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantısı zaman aşımına uğradı/, "MetaMask wallet connection must have a bounded wait");
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");

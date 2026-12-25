@@ -137,21 +137,34 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,walletProvider;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider;
 async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
- const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
- evmClient=await createEVMClient({
-  dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
-  api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
- });
- walletProvider=evmClient.getProvider();
- walletProvider.on?.("chainChanged",()=>location.reload());
- walletProvider.on?.("accountsChanged",accounts=>{
-  if(!accounts||!accounts.length){clearWalletUI();}
-  else if(account&&accounts[0].toLowerCase()!==account.toLowerCase())location.reload();
- });
- return evmClient;
+ // Share the same in-flight initialization between page-load session restore and a user click.
+ if(!evmClientPromise){
+  let initTimer;
+  const initialization=(async()=>{
+   const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
+   const client=await createEVMClient({
+    dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
+    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
+   });
+   evmClient=client;
+   walletProvider=evmClient.getProvider();
+   walletProvider.on?.("chainChanged",()=>location.reload());
+   walletProvider.on?.("accountsChanged",accounts=>{
+    if(!accounts||!accounts.length){clearWalletUI();}
+    else if(account&&accounts[0].toLowerCase()!==account.toLowerCase())location.reload();
+   });
+   return evmClient;
+  })();
+  evmClientPromise=Promise.race([
+   initialization,
+   new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
+  ]).finally(()=>clearTimeout(initTimer));
+ }
+ try{return await evmClientPromise;}
+ catch(e){evmClientPromise=null;throw e;}
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
@@ -217,11 +230,16 @@ async function disconnect(){
  finally{$("connect-wallet").disabled=false;}
 }
 async function connect(){
+ let connectTimeout;
  try{
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
   const client=await initMetaMaskConnect();
-  const {accounts}=await client.connect({chainIds:["0x38"]});
+  // Avoid leaving the button in an endless loading state if the mobile handoff/relay stalls.
+  const {accounts}=await Promise.race([
+   client.connect({chainIds:["0x38"]}),
+   new Promise((_,reject)=>{connectTimeout=setTimeout(()=>reject(new Error("MetaMask bağlantısı zaman aşımına uğradı. Sayfayı MetaMask uygulamasının tarayıcısında açıp tekrar deneyebilirsin.")),45000);})
+  ]);
   if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
   const chain=await walletProvider.request({method:"eth_chainId"});
   if(chain!==CHAIN){
@@ -238,7 +256,7 @@ async function connect(){
   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
- finally{$("connect-wallet").disabled=false;}
+ finally{clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
 }
 async function toggleWallet(){
  if(account){await disconnect();}else{await connect();}
