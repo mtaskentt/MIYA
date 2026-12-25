@@ -1,81 +1,62 @@
 # MIYA — Official Project Repository
 
-Official source repository for the MIYA website and public project documentation.
+Official website and source repository for MIYA.
 
 - **Website:** https://mtaskentt.github.io/MIYA/
 - **X:** https://x.com/MIYAOfficialll
-- **Telegram community:** https://t.me/MIYACommunity
+- **Telegram channel:** https://t.me/miyaofficiall
+- **YouTube:** https://youtube.com/@MIYAOfficialll
+- **Contact:** miya.contactt@gmail.com
 
-## Current project status
+## Token status
 
-MIYA (MIYA) has been deployed on the BNB Smart Chain as a BEP-20 token.
+MIYA is deployed on BNB Smart Chain (chain ID 56) as a BEP-20 token.
 
-- **Official contract:** [0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC](https://bscscan.com/token/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC)
-- **Contract source code:** Verified on BscScan (exact match).
-- **Token name / symbol:** MIYA / MIYA
+- **MIYA contract:** [0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC](https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC)
+- **Token source:** Verified on BscScan, exact match.
 - **Decimals:** 8
-- **Total supply:** 100,000,000,000 MIYA
-- **Supply model:** Fixed supply; the verified contract ABI exposes no mint function.
+- **Fixed total supply:** 100,000,000,000 MIYA
+- **Minting:** No future mint function.
 
-The contract is deployed and its source code is verified. This does not mean that a security audit has been completed: no independent security audit is currently published.
+## Allocation
 
-There is currently:
-- no open presale or public sale;
-- no payment collection or sale-related wallet connection;
-- no subsequent public token distribution, liquidity pool or swap trading.
-
-**Initial allocation clarification:** At deployment, the contract constructor minted the initial 25B MIYA founder allocation and 75B MIYA general project allocation to the two constructor-supplied wallet addresses. This initial issuance is distinct from any later public distribution or sale. Current wallet balances have not yet been independently reconciled in this repository.
-
-Do not send funds to anyone claiming to sell MIYA. Official updates are shared through this website and the official community channels listed above.
-
-## Token allocation
-
-The intended allocation structure is:
-
-| Allocation | Amount |
+| Wallet allocation | MIYA |
 |---|---:|
-| Founder wallet | 25,000,000,000 MIYA |
-| General project wallet | 75,000,000,000 MIYA |
-| **Total** | **100,000,000,000 MIYA** |
+| Founder wallet | 25,000,000,000 |
+| General project wallet | 75,000,000,000 |
+| **Total** | **100,000,000,000** |
 
-The general project allocation is planned for:
-- 10B MIYA for rewards, promotion and campaigns;
-- 15B MIYA for a possible early sale;
-- 50B MIYA for a possible public sale / market allocation, to be considered gradually according to demand.
+The 75B MIYA in the general project wallet is allocated as follows. Both allocations remain in the same project wallet:
 
-These are project allocation plans, not confirmation that a sale, distribution or liquidity pool is active. No sale is currently open.
+- **60B MIYA:** ongoing direct public purchases (Buy & Hold), with no sale end date and no per-wallet purchase cap.
+- **15B MIYA:** reserved for rewards distributions.
 
-## Launch and approval rules
+## Direct-purchase contract
 
-Website, documentation and community preparation may continue. Any future sale, payment collection, token distribution, liquidity provision or trading activity requires a separate review and explicit approval.
+The direct-purchase contract is deployed on BNB Smart Chain mainnet.
 
-Before any such activity:
-1. Complete contract testing and technical review; arrange an independent security review.
-2. Finalize and publish the relevant terms, risks and user-protection information.
-3. Prepare a written technical and launch report for founder review.
-4. Obtain separate, explicit written approval for the specific on-chain or financial action.
+- **Contract:** [0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e](https://bscscan.com/address/0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e)
+- **Deployment transaction:** [0x381eebf86fae6955d07d9a05eddfb04e9773500ecf1c5c29f231509afe93c8f0](https://bscscan.com/tx/0x381eebf86fae6955d07d9a05eddfb04e9773500ecf1c5c29f231509afe93c8f0)
+- **Verified source:** BscScan exact match, Solidity 0.8.24, optimizer 200 runs, EVM Paris.
+- **Payment token:** Binance-Peg BSC-USD on BNB Smart Chain, 18 decimals: `0x55d398326f99059fF775485246999027B3197955`.
+- **Treasury:** `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
+- **Price encoded in contract:** 1 MIYA = 0.00001 BSC-USD.
+- **Purchase inventory:** 60B MIYA.
+- **Treasury allowance:** 60B MIYA approved to the purchase contract; transaction [0xcbd8cdb3fe87bf8c435ce833e0f1d5f4df0d16e54cfb350618e66e97569d354d](https://bscscan.com/tx/0xcbd8cdb3fe87bf8c435ce833e0f1d5f4df0d16e54cfb350618e66e97569d354d).
 
-No price, profit or return is promised. A roadmap item is not a guarantee that the activity will happen.
+A buyer approves the exact BSC-USD payment amount, then calls the purchase function. In the same transaction, BSC-USD goes directly to the project treasury and MIYA goes directly from the treasury to the buyer. The contract tracks the 60B cumulative purchase inventory. The 15B rewards allocation is not included in the sale allowance.
 
-## Public documentation
+**Important limitations:** The purchase contract has no owner, pause, upgrade, or emergency-stop function. It has not received an independent security audit. The source being verified on BscScan proves source-to-bytecode matching, not that the contract is audited or risk-free. The website must show the risk disclosure before a buyer confirms a transaction.
 
-- [Project roadmap](roadmap.html)
-- [Early-access status](early-access.html)
-- [Token technical specification](TOKEN-TECHNICAL-SPEC.md)
-- [Deployed token contract](https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC#code)
-- [Technical & launch readiness report](TECHNICAL-LAUNCH-REPORT.md)
-- [Security threat model & test plan](SECURITY-THREAT-MODEL.md)
-- [Developer handoff & scope of work](DEVELOPER-HANDOFF.md)
-- [Pre-launch checklist](LAUNCH-CHECKLIST.md)
-
-## Website source files
+## Website
 
 - `index.html` — official landing page
-- `roadmap.html` — bilingual roadmap and transparency page
-- `early-access.html` — bilingual early-access status page
+- `early-access.html` — direct-purchase interface
+- `roadmap.html` — project roadmap
 - `favicon.svg` — site icon
-- `robots.txt` and `sitemap.xml` — search-engine discovery
 
-## Future concepts
+Never ask anyone for seed phrases or private keys. Never ask buyers to send BSC-USD manually to a wallet address. Use only the official website and verify the contract addresses before signing transactions.
 
-Games, digital collectibles, NFTs and physical products are long-term ideas only. They are not currently launched products or guaranteed deliverables.
+## Market and risk disclosure
+
+There is currently no MIYA DEX liquidity pool. Buyers may be unable to resell MIYA on an open market. Future liquidity, market price, price increases, or profit are not guaranteed. Digital assets are risky and buyers should only spend amounts they can afford to lose.
