@@ -161,7 +161,7 @@ Boundary and fuzz testing should also cover large values, repeated transfers, al
 
 The direct-purchase contract is deployed at `0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e` on BNB Smart Chain. It accepts the configured BNB Smart Chain payment token at `0x55d398326f99059fF775485246999027B3197955`, sends payment to treasury `0x0e3336559279168e6942bc44783cd137f64b5f9b`, and transfers MIYA from that treasury to the buyer atomically.
 
-Current encoded terms:
+Current purchase terms and off-chain allocation:
 - 60B MIYA maximum cumulative purchase inventory;
 - 14B MIYA currently reserved for rewards and excluded from the purchase inventory;
 - 8 MIYA decimals and 18 payment-token decimals;
