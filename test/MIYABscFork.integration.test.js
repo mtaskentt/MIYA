@@ -28,7 +28,19 @@ forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
     ];
     const miya = new ethers.Contract(MIYA_ADDRESS, erc20Abi, ethers.provider);
     const payment = new ethers.Contract(PAYMENT_ADDRESS, erc20Abi, ethers.provider);
-    const sale = await ethers.getContractAt("MIYADirectPurchase", SALE_ADDRESS);
+    const saleAbi = [
+      "function miya() view returns (address)",
+      "function paymentToken() view returns (address)",
+      "function treasury() view returns (address)",
+      "function MAX_INVENTORY() view returns (uint256)",
+      "function MIYA_SCALE() view returns (uint256)",
+      "function PRICE_PER_MIYA_USDT() view returns (uint256)",
+      "function totalSold() view returns (uint256)",
+      "function quoteMiyaOut(uint256) view returns (uint256)",
+      "function buy(uint256,uint256) returns (uint256)"
+    ];
+    // Use a read-only provider until the explicitly impersonated buyer is connected.
+    const sale = new ethers.Contract(SALE_ADDRESS, saleAbi, ethers.provider);
 
     expect(await ethers.provider.getCode(SALE_ADDRESS)).not.to.equal("0x");
     expect(await ethers.provider.getCode(MIYA_ADDRESS)).not.to.equal("0x");
