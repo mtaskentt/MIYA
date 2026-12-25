@@ -39,10 +39,10 @@ The integration test assumed `totalSold == 0` and a full 60B treasury allowance.
 **Remediation:** Read live `totalSold`, derive remaining inventory and verify the treasury allowance against that remaining amount. The fork test must also preserve the 15B rewards reserve.
 
 ### F-04 — Remote wallet SDK is loaded from an unversioned CDN URL
-**Severity:** High (front-end software supply-chain exposure)  
+**Severity:** Medium (front-end software supply-chain exposure; partially mitigated)  
 **Status:** Open; requires a separate, compatibility-tested build change.
 
-The purchase page dynamically imports `@metamask/connect-evm` from `esm.sh` without an explicit package version or Subresource Integrity. Ethers.js is loaded from a versioned jsDelivr URL, but it also has no SRI hash. A remote script executes in the same page origin as the purchase UI and can affect what users see before signing.
+The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL, and Ethers.js is loaded from a versioned jsDelivr URL. However, both scripts are still delivered by third-party CDNs without Subresource Integrity. A remote script executes in the same page origin as the purchase UI and can affect what users see before signing.
 
 **Remediation required:** Vendor or bundle the exact reviewed SDK version locally, pin every runtime dependency and transitive build input, generate integrity metadata, and introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
 
