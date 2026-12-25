@@ -216,3 +216,47 @@ The first experiment run [#51761576033](https://github.com/mtaskentt/MIYA/action
 **Audit caveat:** the first run used `--package-lock=false` for the temporary install, so `npm audit` read the unchanged baseline lockfile and still reported 13 vulnerabilities (10 low, 3 moderate). Its high-severity threshold passed, but this did not prove that the temporary candidate versions were advisory-free. The experiment workflow was then amended to regenerate a disposable lockfile and explicitly fail if `diff`, `glob`, or `minimatch` still appear in npm's vulnerability report. That amended audit step has not yet produced a new CI result. Do not mark these three findings resolved until that rerun passes and the exact candidate lockfile is reviewed.
 
 The candidate versions remain experimental. No `package.json` or `package-lock.json` change has been committed to the security branch or main. PR #17 must remain draft and must not be merged; even a passing experiment is not permission to replace the production lockfile. The existing PR #16 also remains draft.
+
+
+## Latest isolated toolchain experiment — 25 December 2026
+
+**Experiment PR:** [#17](https://github.com/mtaskentt/MIYA/pull/17), draft only  
+**Candidate commit:** `499e46e715a71e81375cfdc6c398ed0411f312d2`  
+**Successful CI run:** [#51764712889](https://github.com/mtaskentt/MIYA/actions/runs/51764712889)
+
+The disposable Node.js 22 dependency tree resolved:
+- `mocha@12.0.3`
+- `diff@9.0.0`
+- `glob@14.0.8`
+- `minimatch@11.0.10`
+
+The regenerated temporary lockfile audit reported no advisories for `diff`, `glob`, or `minimatch`. The remaining report contains **9 low-severity findings**, with the reported vulnerable path through Hardhat 2 / Ethers v5 compatibility packages to `elliptic`. The high/critical audit threshold passed; this is not a zero-vulnerability result.
+
+Validation on this disposable tree:
+- Solidity compilation passed (9 Solidity files).
+- Local tests: **26 passing, 1 pending**. The pending test is the archive-backed deployed-contract fork test, which did not execute because no archive RPC is configured.
+- Purchase UI checks passed.
+- Allow-listed Pages artifact built from 13 files.
+- Read-only live BNB Chain smoke test passed at block 141,386,346. It confirmed chain ID 56, total supply 100B MIYA, totalSold 19,800 MIYA, remaining sale inventory 59,999,980,200 MIYA, rewards reserve 15B, treasury balance 74,999,980,200 MIYA and allowance 59,999,980,200 MIYA.
+
+This is compatibility evidence for a temporary CI-only dependency tree. It does not change the committed production lockfile, authorize merging PR #17, or establish an independent audit. Keep PR #17 draft.
+
+## Wallet connection origin inventory for CSP planning — 25 December 2026
+
+The security-branch `early-access.html` was inspected to map the currently visible browser-side origins. This is an inventory only; **no Content-Security-Policy header or meta policy has been added**.
+
+- SDK module import: `https://esm.sh/@metamask/connect-evm@2.1.1` (`script-src` / module loading). Its transitive module imports must be enumerated before a restrictive policy can be safely deployed.
+- MetaMask Connect relay: official guidance previously identified `wss://mm-sdk-relay.api.cx.metamask.io` for `connect-src`; confirm against the exact SDK version and runtime network trace before enforcement.
+- BNB Chain RPC configured in the SDK: `https://bsc-dataseed.binance.org/`. The browser also uses the injected wallet provider for chain and contract requests; the exact RPC origins used by the wallet are wallet-controlled and cannot be assumed from the page source alone.
+- Dapp icon: same-site `https://mtaskentt.github.io/MIYA/favicon.svg`.
+- ethers.js browser bundle: same-origin local file `vendor/ethers-6.18.0.umd.min.js`; no ethers CDN import remains in the inspected page.
+- Transaction explorer: `https://bscscan.com` is used as a user-clicked transaction link, not as a script source.
+- No external font provider or third-party image host was identified in the inspected purchase-page source. The mascot and other page assets are local site files.
+
+**CSP next step:** capture a successful desktop-extension and MetaMask-mobile connection in browser network logs, enumerate every transitive `esm.sh` module and relay/RPC endpoint, then build and test a report-only policy first. Do not add a guessed restrictive CSP or self-host the MetaMask SDK until its package-specific license and redistribution terms are clarified in writing.
+
+## Remaining governance and release blockers
+
+The active main-branch ruleset was read from GitHub. It requires pull requests and blocks deletion and force-pushes, but still has zero required approving reviews, does not require review-thread resolution, and has no required status checks. Configure `compile-and-test` and `live-bsc-smoke` as required checks and enable review-thread resolution before relying on the ruleset as a complete CI gate. Do not require `bsc-fork-integration` until an archive-backed fork test actually executes.
+
+The MetaMask Connect EVM license/use conditions remain unresolved. No email or legal inquiry has been sent. Obtain written permission/clarification from ConsenSys or legal review before commercial use assumptions, SDK redistribution or self-hosting. The independent smart-contract and dApp audit remains outstanding.
