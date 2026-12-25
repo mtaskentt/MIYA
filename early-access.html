@@ -48,6 +48,7 @@ input{width:100%;padding:12px 72px 12px 12px;border:1px solid #e8a66b55;border-r
 .contract-box{max-width:700px;margin:0 auto 16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#ffffff05}.contract-box strong{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.contract-address{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#e9edf2;overflow-wrap:anywhere}.contract-address a{font:700 11px system-ui,sans-serif;white-space:nowrap}.trust-line{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:10px}.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #8bc7a177}
 .notice strong{color:var(--gold)}
 .risk-box{max-width:700px;margin:0 auto 14px;padding:12px 15px;border:1px solid #e8a66b66;border-radius:8px;background:#241d18;color:#f0d9c3;font-size:12px;line-height:1.55}.risk-box p{margin:0}.risk-box p+p{margin-top:6px}.risk-box strong{color:var(--gold)}
+.risk-ack{display:flex;align-items:flex-start;gap:9px;margin:14px 0 4px;color:var(--muted);font-size:12px;line-height:1.5}.risk-ack input{width:17px;height:17px;min-width:17px;margin:1px 0 0;padding:0;accent-color:var(--orange)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 @media(max-width:620px){body{font-size:13px}.hero{padding:24px 0 14px!important}.panel{padding:14px}.status-grid{grid-template-columns:1fr 1fr}.details{grid-template-columns:1fr}.navright{gap:7px}.brand{font-size:16px}.lead{font-size:12px}.gas-note{font-size:11px}.price{font-size:12px}.contract-address{font-size:10px}}
@@ -110,6 +111,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="detail"><strong id="quote-output">— adet MIYA</strong><span data-en="MIYA you will receive" data-tr="Cüzdanına geçecek net MIYA adedi">Cüzdanına geçecek net MIYA adedi</span></div>
 
 </div>
+<label class="risk-ack"><input id="risk-ack" type="checkbox"><span data-en="I have read and understand the risks above." data-tr="Yukarıdaki riskleri okudum ve anladım.">Yukarıdaki riskleri okudum ve anladım.</span></label>
 <div class="actions">
 <button class="action secondary connect-wallet-btn" id="connect-wallet" type="button"><img class="metamask-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg" alt="" aria-hidden="true"><span id="connect-label" data-en="Connect with MetaMask" data-tr="MetaMask ile Bağla">MetaMask ile Bağla</span></button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
@@ -162,7 +164,7 @@ const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"USDT tutarı gir.":"Enter a USDT amount.");return ethers.parseUnits(v,18);};
-const disable=(b)=>{$("buy-miya").disabled=b;};
+const disable=(b)=>{$("buy-miya").disabled=b||!$("risk-ack").checked;};
 async function verifyContracts(){
  const [chain,token,pay,treasury,max,scale,price,sold,md,pd]=await Promise.all([
   provider.getNetwork(),sale.miya(),sale.paymentToken(),sale.treasury(),sale.MAX_INVENTORY(),
@@ -296,6 +298,7 @@ async function buy(){
 }
 $("connect-wallet").addEventListener("click",toggleWallet);
 $("buy-miya").addEventListener("click",buy);
+$("risk-ack").addEventListener("change",()=>{if(account)refresh();else disable(true);});
 $("purchase-amount").addEventListener("input",()=>{if(!$("purchase-amount").value.trim()||Number($("purchase-amount").value)<=0){$("quote-output").textContent="0 adet";disable(true);return;}if(account)refresh();});
 $("langToggle").addEventListener("click",()=>{
  lang=lang==="tr"?"en":"tr";document.documentElement.lang=lang;
