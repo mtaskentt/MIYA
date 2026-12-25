@@ -69,7 +69,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </div>
 <div class="actions">
 <button class="action secondary" id="connect-wallet" type="button" data-en="Connect wallet" data-tr="Cüzdanı bağla">Cüzdanı bağla</button>
-<button class="action secondary" id="approve-usdt" type="button" disabled data-en="Approve USDT" data-tr="USDT harcama izni ver">USDT harcama izni ver</button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
 </div>
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
@@ -115,9 +114,10 @@ async function initMetaMaskConnect(){
  return evmClient;
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
+const formatMiya=raw=>new Intl.NumberFormat("tr-TR",{maximumFractionDigits:8}).format(Number(ethers.formatUnits(raw,8)))+" adet MIYA";
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Harcamak istediğin USDT tutarını gir.":"Enter the USDT amount you want to spend.");return ethers.parseUnits(v,18);};
-const disable=(a,b)=>{$("approve-usdt").disabled=a;$("buy-miya").disabled=b;};
+const disable=(b)=>{$("buy-miya").disabled=b;};
 async function verifyContracts(){
  const [chain,token,pay,treasury,max,scale,price,sold,md,pd]=await Promise.all([
   provider.getNetwork(),sale.miya(),sale.paymentToken(),sale.treasury(),sale.MAX_INVENTORY(),
@@ -136,7 +136,7 @@ async function verifyContracts(){
  return remaining;
 }
 async function refresh(){
- disable(true,true);verified=false;
+ disable(true);verified=false;
  if(!account||!provider)return;
  try{
   const chain=await provider.send("eth_chainId",[]);
@@ -146,11 +146,11 @@ async function refresh(){
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   
   const a=amount(),quote=await sale.quoteMiyaOut(a);
-  $("quote-output").textContent=ethers.formatUnits(quote,8)+" MIYA";
+  $("quote-output").textContent=formatMiya(quote);
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
   if(bal<a){say("Cüzdanındaki USDT bakiyesi bu alım için yetersiz.","Your USDT balance is too low for this purchase.");return;}
-  if(allow<a){disable(false,true);say("Sözleşme doğrulandı. Önce yalnızca girdiğin tutar kadar USDT harcama izni ver.","Contract verified. First approve only the USDT amount you entered.");}
-  else{disable(true,false);say("Sözleşme ve bakiye kontrolleri başarılı. Satın alma işlemini başlatabilirsin.","Contract and balance checks passed. You can proceed with the purchase.","good");}
+  if(allow<a){disable(false);say("Devam etmek için MIYA satın al düğmesine bas. Gerekirse MetaMask önce USDT izni isteyecek.","Tap Buy MIYA to continue. MetaMask will request USDT approval first if needed.");}
+  else{disable(false);say("Sözleşme ve bakiye kontrolleri başarılı. Satın almaya hazırsın.","Contract and balance checks passed. You are ready to buy.","good");}
  }catch(e){say(failText(e),failText(e),"bad");}
 }
 async function connect(){
@@ -200,7 +200,13 @@ async function buy(){
   if(chain!==CHAIN)throw new Error("İşlem için BNB Smart Chain ağı gerekli.");
   const a=amount(),[bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   if(bal<a)throw new Error("Yeterli USDT bakiyen yok.");
-  if(allow<a)throw new Error("Önce girdiğin tutar için USDT harcama izni ver.");
+  if(allow<a){
+   if(allow>0n){say("Önce eski USDT izni sıfırlanıyor…","Resetting the previous USDT allowance…");const reset=await payment.approve(SALE,0n);await reset.wait();}
+   say("MetaMask ekranında USDT iznini onayla. Onaydan sonra MIYA satın al düğmesine tekrar bas.","Approve the USDT allowance in MetaMask. After confirmation, tap Buy MIYA again.");
+   const approval=await payment.approve(SALE,a);await approval.wait();
+   say("USDT izni tamamlandı. MIYA almak için satın al düğmesine tekrar bas.","USDT approval complete. Tap Buy MIYA again to complete your purchase.","good");
+   await refresh();return;
+  }
   const remaining=await verifyContracts(),quote=await sale.quoteMiyaOut(a);
   if(quote>remaining)throw new Error("Satış bakiyesi yetersiz.");
   say("İşlem ayrıntılarını MetaMask'ta kontrol et ve satın almayı onayla.","Review the transaction in MetaMask and confirm the purchase.");
@@ -214,7 +220,6 @@ async function buy(){
  }catch(e){say(failText(e),failText(e),"bad");}
 }
 $("connect-wallet").addEventListener("click",connect);
-$("approve-usdt").addEventListener("click",approve);
 $("buy-miya").addEventListener("click",buy);
 $("purchase-amount").addEventListener("input",()=>{if(account)refresh();});
 $("langToggle").addEventListener("click",()=>{
