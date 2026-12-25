@@ -47,3 +47,29 @@ contract MockReentrantUSDT {
         return true;
     }
 }
+
+/// @dev Charges a one-unit transfer fee so the sale's exact-received check can be tested.
+contract MockFeeOnTransferUSDT {
+    mapping(address => uint256) public balanceOf;
+
+    function decimals() external pure returns (uint8) { return 18; }
+
+    function mint(address to, uint256 amount) external {
+        balanceOf[to] += amount;
+    }
+
+    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+        require(balanceOf[from] >= amount, "Mock: insufficient balance");
+        require(amount > 1, "Mock: amount too small");
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount - 1;
+        return true;
+    }
+}
+
+/// @dev Reports a successful MIYA transfer without crediting the buyer.
+contract MockShortDeliveryMIYA {
+    function decimals() external pure returns (uint8) { return 8; }
+    function balanceOf(address) external pure returns (uint256) { return 0; }
+    function transferFrom(address, address, uint256) external pure returns (bool) { return true; }
+}
