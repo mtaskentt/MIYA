@@ -33,10 +33,10 @@ forkDescribe("MIYA BSC mainnet-fork integration", function () {
     expect(await ethers.provider.getCode(PAYMENT_ADDRESS)).not.to.equal("0x");
 
     const treasuryMiyaBefore = await miya.balanceOf(TREASURY_ADDRESS);
-    expect(treasuryMiyaBefore).to.be.gte(PURCHASE_ALLOCATION + REWARDS_RESERVE);
+    expect(treasuryMiyaBefore >= PURCHASE_ALLOCATION + REWARDS_RESERVE).to.equal(true);
 
     const buyerPaymentBefore = await payment.balanceOf(FUNDED_BUYER_ADDRESS);
-    expect(buyerPaymentBefore).to.be.gte(20n * USD_UNIT);
+    expect(buyerPaymentBefore >= 20n * USD_UNIT).to.equal(true);
 
     const [deployer] = await ethers.getSigners();
     const Sale = await ethers.getContractFactory("MIYADirectPurchase", deployer);
@@ -71,7 +71,7 @@ forkDescribe("MIYA BSC mainnet-fork integration", function () {
     expect(await payment.balanceOf(TREASURY_ADDRESS) - treasuryPaymentBefore).to.equal(20n * USD_UNIT);
     expect(await miya.balanceOf(FUNDED_BUYER_ADDRESS) - buyerMiyaBefore).to.equal(expectedMiya);
     expect(await miya.balanceOf(TREASURY_ADDRESS)).to.equal(treasuryMiyaBefore - expectedMiya);
-    expect(await miya.balanceOf(TREASURY_ADDRESS)).to.be.gte(REWARDS_RESERVE);
+    expect((await miya.balanceOf(TREASURY_ADDRESS)) >= REWARDS_RESERVE).to.equal(true);
     expect(await sale.totalSold()).to.equal(expectedMiya);
     expect(await miya.allowance(TREASURY_ADDRESS, saleAddress)).to.equal(PURCHASE_ALLOCATION - expectedMiya);
 
