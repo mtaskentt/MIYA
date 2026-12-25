@@ -2,7 +2,7 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token contract build and local test configuration",
+  "description": "MIYA BEP-20 token, direct-purchase build, security checks and static site staging",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
