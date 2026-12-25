@@ -207,6 +207,7 @@ describe("MIYADirectPurchase", function () {
     const Sale = await ethers.getContractFactory("MIYADirectPurchase");
     const sale = await Sale.deploy(await fakeMiya.getAddress(), await usdt.getAddress(), treasury.address);
     await sale.waitForDeployment();
+    await usdt.connect(buyer).approve(await sale.getAddress(), ethers.MaxUint256);
 
     const buyerBefore = await usdt.balanceOf(buyer.address);
     const treasuryBefore = await usdt.balanceOf(treasury.address);
