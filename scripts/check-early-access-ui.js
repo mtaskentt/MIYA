@@ -2,14 +2,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("early-access.html", "utf8");
-const inlineScripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((source) => source.trim().length > 0);
 
 assert.ok(inlineScripts.length >= 2, "Expected the language and wallet inline scripts");
 
 for (const [index, source] of inlineScripts.entries()) {
-  assert.doesNotThrow(() => new Function(source), `Inline script ${index + 1} must parse`);
+  assert.doesNotThrow(() => new Function(source), \`Inline script \${index + 1} must parse\`);
 }
 
 assert.match(html, /const PURCHASE_CONTRACT_ADDRESS = ""/, "Purchase contract address must remain unset before deployment");
