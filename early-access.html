@@ -162,7 +162,7 @@ async function initMetaMaskConnect(){
    const client=await createEVMClient({
     dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
     mobile:{preferredOpenLink:link=>{const target=pendingOpenWindow;pendingOpenWindow=null;if(target&&!target.closed){target.location.href=link;}else{window.location.href=link;}}},
-    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.bnbchain.org"}}
+    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
    });
    evmClient=client;
    walletProvider=evmClient.getProvider();
