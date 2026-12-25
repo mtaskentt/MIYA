@@ -12,7 +12,7 @@ const USD_UNIT = 10n ** 18n;
 const PURCHASE_ALLOCATION = 60_000_000_000n * MIYA_UNIT;
 const REWARDS_RESERVE = 15_000_000_000n * MIYA_UNIT;
 
-const forkDescribe = process.env.BSC_RPC_URL ? describe : describe.skip;
+const forkDescribe = process.env.RUN_BSC_FORK_TEST === "true" && process.env.BSC_RPC_URL ? describe : describe.skip;
 
 forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
   it("checks the deployed contract, exact treasury allowance and a simulated atomic purchase", async function () {
