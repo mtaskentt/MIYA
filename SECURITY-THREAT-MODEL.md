@@ -18,7 +18,7 @@ Current project status:
 - The MIYA direct-purchase contract is deployed and the website purchase interface is live. A founder-wallet self-test completed successfully; this is not a third-party production test or independent audit.
 - No DEX liquidity pool or open-market swap trading is active.
 - The purchase contract accepts the configured BNB Smart Chain payment token and sends MIYA from the project treasury to the buyer in the same transaction.
-- No independent smart-contract audit has been completed. The expanded twelve-case local automated test suite passed in GitHub Actions run 50544621340; this is not an independent audit.
+- No independent smart-contract audit has been completed. The current security-branch workflow has passed 20 local automated tests in run 51756412669; this is not an independent audit. Archive-backed BSC fork execution remains unverified unless its RPC secret is configured.
 
 This threat model is a security review document, not authorization to deploy or modify contracts, change wallet approvals, move tokens, change the live purchase flow, create liquidity or enable swap trading.
 
@@ -115,7 +115,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 **Current maintenance note (24 December 2026):**
 - The deployed and verified build pins OpenZeppelin Contracts 5.0.2. This version is not within the published affected range for CVE-2025-54070 (that advisory affects 5.2.0 through versions before 5.4.0), and 5.0.2 is the fixed version for the earlier Base64 advisory. As of 24 December 2026, 5.6.1 is the latest audited npm release; 5.7.0 is tagged `dev` and 5.8.0-rc.0 is a prerelease. OpenZeppelin's policy provides routine security updates for the latest minor. Do not change the pinned OpenZeppelin version used to reproduce the deployed BscScan-verified source without a separate source/build review: it may change bytecode and break exact-match verification.
-- The project currently pins Hardhat 2.22.5. Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan and test a migration to Hardhat 3 for future development and any new sale tooling; do not change the deployed token source/build just to upgrade the toolchain.
+- The current security branch pins Hardhat 2.30.0 (verify the default branch separately before merging). Hardhat's published lifecycle notice says Hardhat 2 support ends no later than 1 June 2027. Plan and test a migration to Hardhat 3 for future development and any new sale tooling; do not change the deployed token source/build just to upgrade the toolchain.
 
 **Required controls:**
 - Pin dependency versions and compiler version.
@@ -135,7 +135,7 @@ The current plan uses two wallets and does not specify multisig. This concentrat
 
 ## 5. Minimum token-contract test plan
 
-The deployed contract source is present at `contracts/MIYA.sol`. Build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.22.5. The npm v3 `package-lock.json` was merged into `main` through PR #4 on 19 December 2026. GitHub Actions run 50544621340 successfully used `npm ci`, compiled the contract and passed all twelve local automated tests. The lockfile pins the transitive dependency tree for reproducible `npm ci` installs. This is not an independent audit. Tests should include at least:
+The deployed contract source is present at `contracts/MIYA.sol`. The security branch build configuration pins Solidity 0.8.24, OpenZeppelin Contracts 5.0.2 and Hardhat 2.30.0. Its current GitHub Actions run 51756412669 successfully used `npm ci`, compiled the contracts and passed 20 local automated tests. The lockfile pins the transitive dependency tree for reproducible `npm ci` installs. This is not an independent audit. Re-check the exact deployed-source reproduction settings before any merge or deployment. Tests should include at least:
 
 | Test | Expected result |
 |---|---|
