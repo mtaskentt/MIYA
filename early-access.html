@@ -114,7 +114,7 @@ async function initMetaMaskConnect(){
  return evmClient;
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
-const formatMiya=raw=>{const [whole,frac]=ethers.formatUnits(raw,8).split(".");const grouped=whole.replace(/\\B(?=(\\d{3})+(?!\\d))/g,".");return grouped+","+String(frac||"").padEnd(8,"0")+" adet MIYA";};
+const formatMiya=raw=>{const rounded=(raw+500000n)/1000000n;const whole=rounded/100n;const cents=String(rounded%100n).padStart(2,"0");const grouped=whole.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,".");return grouped+","+cents+" adet";};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"USDT tutarı gir.":"Enter a USDT amount.");return ethers.parseUnits(v,18);};
 const disable=(b)=>{$("buy-miya").disabled=b;};
