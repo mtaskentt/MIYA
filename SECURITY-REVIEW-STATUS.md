@@ -10,12 +10,14 @@
 
 The deployed MIYA token and direct-purchase source are available in the repository. The purchase contract uses immutable token/payment/treasury addresses, an explicit reentrancy lock, exact balance-delta checks, a cumulative inventory ceiling and a minimum-output parameter. The website checks the BNB Smart Chain network and several live contract parameters before enabling purchases. A founder-wallet mainnet self-test purchase was previously completed successfully.
 
-No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. Main-branch protection remains disabled; the MetaMask SDK CDN/license and independent audit remain open.
+No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. The repository now has an active default-branch ruleset requiring pull requests and blocking deletion/force-push; required CI status checks and review-thread resolution still need configuration. The MetaMask SDK CDN/license and independent audit remain open.
 
 ## Automated validation evidence
 
 **Successful PR CI run:** [#51751322655](https://github.com/mtaskentt/MIYA/actions/runs/51751322655)  
-**Reviewed PR head:** `25661573cf40481643b833dfc6d783bd19ec7b02`
+**Previously validated PR head:** `25661573cf40481643b833dfc6d783bd19ec7b02`  
+**Latest workflow hardening commit:** `f655cf464f52f7ca6afaa513b9945a0c90be6454`  
+**Latest validation run after workflow change:** [#51756298341](https://github.com/mtaskentt/MIYA/actions/runs/51756298341)
 
 The following jobs completed successfully:
 - Dependency install and `npm audit --audit-level=high` (no high-severity advisories; 13 low/moderate findings remain).
@@ -69,13 +71,15 @@ The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import 
 
 **Remediation required:** Assess whether to vendor/bundle the exact MetaMask Connect SDK version only after reviewing its license terms (see F-10). Introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
 
-### F-05 — Default branch has no protection rules
+### F-05 — Default branch governance and required CI checks
 **Severity:** High (repository governance / change-integrity control)  
-**Status:** Open; requires repository-owner settings.
+**Status:** Partially remediated; required CI checks and review-thread resolution remain open.
 
-The GitHub API reports the `main` branch as unprotected, with protection disabled. This allows changes to reach the deployment branch without required review or status checks if repository permissions allow direct pushes.
+The repository owner created the active `MIYA-MAIN-PROTECTION` ruleset targeting the default branch (`main`). GitHub's ruleset API confirms pull requests are required, deletion is blocked, force-pushes are blocked, and there are no bypass actors. The ruleset currently has zero required approving reviews, does not require review-thread resolution, and does not yet list required status checks.
 
-**Remediation required:** Enable branch protection or a ruleset requiring pull requests, required CI checks, and no force-push/deletion. Restrict who can bypass the rules. This must be configured in GitHub repository settings by an authorized owner; this branch review did not change those settings.
+The latest workflow exposes `compile-and-test`, `live-bsc-smoke`, and `bsc-fork-integration`. The first two are meaningful mandatory checks. The fork job currently reports a successful job result even when the archive RPC secret is absent and the test suite is skipped; logs explicitly show `RUN_BSC_FORK_TEST: false` and `1 pending`. Do not configure `bsc-fork-integration` as a required check until the archive-backed test actually executes.
+
+**Remediation required:** Configure `compile-and-test` and `live-bsc-smoke` as required status checks in the ruleset; require review-thread resolution. Keep the fork integration job optional until `BSC_ARCHIVE_RPC_URL` is securely configured and the test actually runs.
 
 ### F-06 — GitHub Actions used mutable action tags and broad workflow permissions
 **Severity:** Medium (CI supply-chain control)  
@@ -136,8 +140,8 @@ These are positive design properties, not proof that the contracts are free of v
 ## Additional required work before calling the system hardened
 
 1. Resolve the MetaMask Connect SDK license/use conditions, then decide whether to self-host it; add a tested CSP only after mapping required wallet/RPC origins.
-2. Enable main-branch protection and require the security CI checks.
-3. Keep the passing UI/local contract/dependency/live-BSC smoke checks mandatory; run the optional archive-backed fork simulation once a suitable archive RPC is configured.
+2. Complete the active main-branch ruleset by requiring `compile-and-test` and `live-bsc-smoke`, and requiring review-thread resolution. Do not require `bsc-fork-integration` until its archive-backed test executes rather than being skipped.
+3. Keep the passing UI/local contract/dependency/live-BSC smoke checks mandatory; run the optional archive-backed fork simulation once a suitable archive RPC is configured. The contract workflow now runs on every pull request, including documentation-only changes, so required checks are not silently skipped by PR path filters.
 4. Add property-based/fuzz tests for amount rounding, inventory exhaustion, failed token transfers and reentrancy attempts.
 5. Independently reconcile live `totalSupply`, `totalSold`, treasury MIYA balance, rewards reserve, treasury allowance, payment-token address and all deployment settings.
 6. Verify the compiler and source files used for each deployed contract against BscScan's verified source and constructor arguments. Never change the source or compiler configuration for the deployed token as part of a routine toolchain upgrade.
