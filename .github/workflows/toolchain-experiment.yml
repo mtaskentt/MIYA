@@ -1,0 +1,68 @@
+name: MIYA experimental toolchain compatibility (no production changes)
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/toolchain-experiment.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "hardhat.config.js"
+      - "contracts/**"
+      - "test/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  mocha12-compatibility:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out experiment branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install the unchanged baseline lockfile
+        run: npm ci --ignore-scripts --no-fund
+
+      - name: Apply temporary experiment-only dependency overrides
+        run: |
+          npm pkg set 'overrides.mocha=12.0.3'
+          npm pkg set 'overrides.diff=9.0.0'
+          npm pkg set 'overrides.glob=13.0.7'
+          npm pkg set 'overrides.minimatch=11.0.8'
+          npm install --ignore-scripts --no-save --package-lock=false --no-fund mocha@12.0.3 diff@9.0.0 glob@13.0.7 minimatch@11.0.8
+
+      - name: Print exact experimental dependency tree
+        run: |
+          npm ls mocha diff glob minimatch --all
+          node -e "for (const p of ['mocha','diff','glob','minimatch']) console.log(p + ': ' + require(p + '/package.json').version)"
+
+      - name: Check for high and critical advisories
+        run: npm audit --audit-level=high
+
+      - name: Compile MIYA contracts
+        run: npm run compile
+
+      - name: Run all local contract tests
+        run: npm test
+
+      - name: Run purchase UI security and syntax checks
+        run: npm run test:ui
+
+      - name: Build allow-listed GitHub Pages artifact
+        run: npm run build:pages
+
+      - name: Read-only live BNB Chain smoke test
+        env:
+          BSC_RPC_URL: https://bsc-dataseed.bnbchain.org
+        run: npm run test:live-bsc
