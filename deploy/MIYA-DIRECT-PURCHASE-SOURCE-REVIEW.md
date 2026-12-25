@@ -38,6 +38,20 @@
 7. The website purchase controls must remain disabled until the deployed contract address is checked against the verified source, treasury allowance is confirmed, and a small-value end-to-end purchase test succeeds.
 8. No DEX pool exists at this stage. Buyers may be unable to resell; no future liquidity, market price, return, or price increase is promised.
 
+## BSC mainnet-fork integration test added
+
+A separate Hardhat fork test now targets the deployed BSC addresses above and is designed to:
+
+- Confirm the fork reports chain ID 56 and both token contracts have deployed code.
+- Confirm MIYA has 8 decimals and BSC-USD has 18 decimals.
+- Confirm the general project treasury holds at least 75B MIYA before any simulated purchase.
+- Deploy the purchase contract on the fork using the exact MIYA, BSC-USD, and treasury addresses.
+- Impersonate the treasury only inside the disposable fork and approve exactly 60B MIYA.
+- Use a funded BSC-USD liquidity-pair address as the simulated buyer, approve 20 BSC-USD, and execute a 20 BSC-USD purchase.
+- Verify 2,000,000 MIYA reaches the buyer, 20 BSC-USD reaches the treasury, the purchase allowance falls by the exact MIYA amount, and at least 15B MIYA remains in the treasury.
+
+The test is deliberately skipped in ordinary local runs unless `BSC_RPC_URL` is configured. GitHub Actions has a separate fork-test job; add a repository Actions secret named `BSC_RPC_URL` containing a BSC mainnet read RPC endpoint to enable it. The fork test has been added to source, but it has **not yet run** against live BSC state. The simulated impersonation and approvals occur only on the local fork and do not send mainnet transactions.
+
 ## Release decision
 
 **NO-GO for opening purchases at this review stage.** Compilation and the local automated test suite passed in GitHub Actions for the contract build, but this does not replace independent review, live-address checks, deployment verification, treasury allowance checks, or the end-to-end test.
