@@ -142,7 +142,8 @@ async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
  // Share the same in-flight initialization between page-load session restore and a user click.
  if(!evmClientPromise){
-  evmClientPromise=(async()=>{
+  let initTimer;
+  const initialization=(async()=>{
    const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
    const client=await createEVMClient({
     dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
@@ -157,6 +158,10 @@ async function initMetaMaskConnect(){
    });
    return evmClient;
   })();
+  evmClientPromise=Promise.race([
+   initialization,
+   new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
+  ]).finally(()=>clearTimeout(initTimer));
  }
  try{return await evmClientPromise;}
  catch(e){evmClientPromise=null;throw e;}
@@ -229,11 +234,7 @@ async function connect(){
  try{
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
-  const client=await Promise.race([
-   initMetaMaskConnect(),
-   new Promise((_,reject)=>{initTimeout=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
-  ]);
-  clearTimeout(initTimeout);
+  const client=await initMetaMaskConnect();
   // Avoid leaving the button in an endless loading state if the mobile handoff/relay stalls.
   const {accounts}=await Promise.race([
    client.connect({chainIds:["0x38"]}),
