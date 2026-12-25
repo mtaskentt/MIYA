@@ -260,3 +260,21 @@ The security-branch `early-access.html` was inspected to map the currently visib
 The active main-branch ruleset was re-read from GitHub on 25 December 2026. It requires pull requests, blocks deletion and force-pushes, requires `compile-and-test` and `live-bsc-smoke`, and requires review-thread resolution. No bypass actors are configured. It has zero required approving reviews, so a separate human approval is not enforced by the ruleset. Do not require `bsc-fork-integration` until an archive-backed fork test actually executes.
 
 The MetaMask Connect EVM license/use conditions remain unresolved. A written license inquiry was sent by the MIYA team to legal@consensys.com on 25 December 2026 after the previously identified metamask.license@consensys.net address was reported as unavailable. A reply has not yet been received. The exact published npm tarball still needs independent comparison with the package-scoped repository LICENSE. Obtain written clarification from ConsenSys or legal review before making commercial-use assumptions, redistributing the SDK or self-hosting it. The independent smart-contract and dApp audit remains outstanding.
+
+
+## Latest PR validation — 25 December 2026 (run #51770258215)
+
+**Commit:** `de6b7588a483fe93db646b10cfb089422d2b7a1c`  
+**Run:** [#51770258215](https://github.com/mtaskentt/MIYA/actions/runs/51770258215)
+
+- `compile-and-test`: passed.
+- Solidity compilation: passed.
+- Local contract tests: **26 passing, 1 pending**.
+- Purchase UI checks and JavaScript syntax: passed.
+- Allow-listed Pages artifact build: passed.
+- `npm audit --audit-level=high`: passed; full audit still reports **13 findings (10 low, 3 moderate)**.
+- Read-only live BNB Chain smoke test: passed.
+- Archive-backed BSC fork job: job conclusion is success, but the test itself was **skipped**. Logs show `RUN_BSC_FORK_TEST=false`, empty `BSC_RPC_URL`, and **1 pending**. This is not a fork-test pass.
+- GitHub Actions emitted Node.js 20 deprecation warnings for pinned checkout/setup-node/upload-artifact actions. These warnings are maintenance follow-up, not failed checks; review action releases and pin updated full SHAs in a separately tested change.
+
+The PR head remains open and draft. GitHub currently reports `mergeable: true`, but this does not close the documented license/CDN, CSP runtime-validation, archive-fork, dependency-advisory, or independent-audit findings. No merge or production deployment was performed.
