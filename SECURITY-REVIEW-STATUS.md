@@ -289,3 +289,14 @@ The PR head remains open and draft. GitHub currently reports `mergeable: true`, 
 - The `bsc-fork-integration` job conclusion is success, but its archive-backed test did **not** execute: logs show `RUN_BSC_FORK_TEST=false`, empty `BSC_RPC_URL`, and **1 pending**. This is not a fork-test pass.
 - The source-level Wikimedia MetaMask icon finding is documented in the CSP inventory and addendum. Its redirect destination, reuse license and actual browser request still require verification.
 - No code change, CSP enforcement, merge, live deployment or on-chain transaction was performed as part of this verification.
+
+## Latest verification — 25 December 2026, 10:29 UTC (PR head cac97fac)
+
+- PR #16 head: `cac97fac9e4e9d3bec85a5ce1d05b6210c635539`; PR remains open and draft, not merged. GitHub reports `mergeable: true`.
+- Latest workflow run: [#51770679435](https://github.com/mtaskentt/MIYA/actions/runs/51770679435) — `compile-and-test` and `live-bsc-smoke` succeeded; experimental toolchain workflow was skipped as expected.
+- Compile succeeded; local suite: **26 passing, 1 pending**; UI checks and Pages artifact build completed.
+- Full dependency audit: **13 findings (10 low, 3 moderate)**. The configured high-severity gate passed; moderate findings remain, including the reported jsdiff advisory. No blanket forced dependency upgrade was performed.
+- Live BSC read-only smoke test succeeded. Fork job conclusion is success, but logs explicitly show `RUN_BSC_FORK_TEST=false`, empty RPC variables, **0 passing / 1 pending**; archive-backed fork integration did not run.
+- Wikimedia Commons file page for `MetaMask_Fox.svg` identifies MetaMask as author/source and displays the Expat/MIT license. This is evidence about that specific 2018 artwork's copyright license, not a trademark permission or endorsement.
+- MetaMask now publishes official brand assets at https://metamask.com/assets. The page identifies its logos as official assets, but the page content reviewed does not itself establish detailed trademark permissions. Prefer the current official asset pack over the older Wikimedia hotlink only after checking the accompanying brand terms and preserving attribution/license evidence where required.
+- The current source still needs runtime redirect/request verification. No source code, CSP, live website or deployed contract was changed in this step.
