@@ -17,7 +17,8 @@ No confirmed critical exploit was established during this initial source review.
 **Successful PR CI run:** [#51751322655](https://github.com/mtaskentt/MIYA/actions/runs/51751322655)  
 **Previously validated PR head:** `25661573cf40481643b833dfc6d783bd19ec7b02`  
 **Latest workflow hardening commit:** `f655cf464f52f7ca6afaa513b9945a0c90be6454`  
-**Latest validation run after workflow change:** [#51756298341](https://github.com/mtaskentt/MIYA/actions/runs/51756298341)
+**Latest fully observed validation run:** [#51756412669](https://github.com/mtaskentt/MIYA/actions/runs/51756412669)  
+**Current PR head:** `8db1f0ab792368e65ecc5f0bc4f608251a080849` — CI run [#51757337898](https://github.com/mtaskentt/MIYA/actions/runs/51757337898) was queued at the time of this update.
 
 The following jobs completed successfully:
 - Dependency install and `npm audit --audit-level=high` (no high-severity advisories; 13 low/moderate findings remain).
@@ -114,7 +115,7 @@ The original lockfile audit reported 27 findings (17 low, 3 moderate and 7 high)
 
 These are repository build/test dependencies; they do not by themselves prove that the live browser page or deployed contracts are exploitable. They still matter because vulnerable tooling can affect developer machines and generated artifacts.
 
-**Follow-up:** Keep the high-severity CI gate mandatory, monitor the remaining advisories, and plan a separately tested Hardhat 3 migration to remove legacy transitive dependencies. Do not force a major toolchain migration into the live-contract hardening changes without a full regression run.
+**Follow-up:** A weekly Dependabot configuration has now been added on the security branch for npm packages and GitHub Actions. Keep the high-severity CI gate mandatory, review each proposed dependency update and its lockfile diff, and plan a separately tested Hardhat 3 migration to remove legacy transitive dependencies. Do not force a major toolchain migration into the live-contract hardening changes without a full regression run.
 ### F-10 — MetaMask Connect EVM license and usage conditions
 **Severity:** Medium (third-party software compliance / future scale risk)  
 **Status:** Open; license review required before bundling or scaling beyond the permitted usage threshold.
