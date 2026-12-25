@@ -39,13 +39,16 @@ forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
     expect(await sale.MAX_INVENTORY()).to.equal(PURCHASE_ALLOCATION);
     expect(await sale.MIYA_SCALE()).to.equal(MIYA_UNIT);
     expect(await sale.PRICE_PER_MIYA_USDT()).to.equal(10n ** 13n);
-    expect(await sale.totalSold()).to.equal(0n);
+    const soldBefore = await sale.totalSold();
+    expect(soldBefore).to.be.lte(PURCHASE_ALLOCATION);
+    const remainingBefore = PURCHASE_ALLOCATION - soldBefore;
 
     expect(await miya.decimals()).to.equal(8n);
     expect(await payment.decimals()).to.equal(18n);
     const treasuryMiyaBefore = await miya.balanceOf(TREASURY_ADDRESS);
-    expect(treasuryMiyaBefore).to.be.gte(PURCHASE_ALLOCATION + REWARDS_RESERVE);
-    expect(await miya.allowance(TREASURY_ADDRESS, SALE_ADDRESS)).to.equal(PURCHASE_ALLOCATION);
+    expect(remainingBefore).to.be.gte(2_000_000n * MIYA_UNIT);
+    expect(treasuryMiyaBefore).to.be.gte(remainingBefore + REWARDS_RESERVE);
+    expect(await miya.allowance(TREASURY_ADDRESS, SALE_ADDRESS)).to.equal(remainingBefore);
 
     const buyerPaymentBefore = await payment.balanceOf(FUNDED_BUYER_ADDRESS);
     expect(buyerPaymentBefore).to.be.gte(20n * USD_UNIT);
@@ -75,8 +78,8 @@ forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
     expect(await miya.balanceOf(FUNDED_BUYER_ADDRESS) - buyerMiyaBefore).to.equal(expectedMiya);
     expect(await miya.balanceOf(TREASURY_ADDRESS)).to.equal(treasuryMiyaBefore - expectedMiya);
     expect(await miya.balanceOf(TREASURY_ADDRESS)).to.be.gte(REWARDS_RESERVE);
-    expect(await sale.totalSold()).to.equal(expectedMiya);
-    expect(await miya.allowance(TREASURY_ADDRESS, SALE_ADDRESS)).to.equal(PURCHASE_ALLOCATION - expectedMiya);
+    expect(await sale.totalSold()).to.equal(soldBefore + expectedMiya);
+    expect(await miya.allowance(TREASURY_ADDRESS, SALE_ADDRESS)).to.equal(remainingBefore - expectedMiya);
 
     await network.provider.send("hardhat_stopImpersonatingAccount", [FUNDED_BUYER_ADDRESS]);
   });
