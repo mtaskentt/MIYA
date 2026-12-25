@@ -22,7 +22,7 @@ assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsRes
 assert.match(html, /fetch\("\.\/miya-allocation\.json"/, "Purchase page must load the central allocation configuration");
 assert.match(html, /MAX=BigInt\(config\.purchaseInventory\)\*SCALE/, "Purchase page must derive sale inventory from the central configuration");
 assert.match(html, /REWARDS=BigInt\(config\.rewardsReserve\)\*SCALE/, "Purchase page must derive rewards reserve from the central configuration");
-assert.doesNotMatch(html, /15\\s*milyar|15B rewards reserve/i, "Purchase page must not retain the stale 15B reserve");
+assert.doesNotMatch(html, /15\s*milyar|15B rewards reserve/i, "Purchase page must not retain the stale 15B reserve");
 assert.match(html, /chainId/, "Wallet flow must enforce the BNB Smart Chain network");
 assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
