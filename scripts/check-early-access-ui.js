@@ -19,6 +19,7 @@ assert.match(html, /chainId/, "Wallet flow must enforce the BNB Smart Chain netw
 assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
+assert.match(html, /@metamask\/connect-evm@2\.1\.1/, "MetaMask Connect EVM runtime package must be version-pinned");
 assert.match(html, /independent security audit/i, "Missing independent audit must be disclosed");
 assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
