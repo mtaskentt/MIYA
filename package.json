@@ -2,7 +2,7 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token, direct-purchase build, security checks and dependency remediation",
+  "description": "MIYA BEP-20 token, direct-purchase build, security checks and patched dependency tree",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
@@ -14,14 +14,14 @@
     "@openzeppelin/contracts": "5.0.2"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
     "chai": "4.5.0",
     "ethers": "6.18.0",
     "hardhat": "2.30.0"
   },
   "overrides": {
     "cookie": "0.7.0",
-    "tmp": "0.2.6",
+    "tmp": "0.2.7",
     "serialize-javascript": "7.1.6"
   }
 }
