@@ -170,3 +170,14 @@ This review branch does not modify the deployed contracts, move tokens, change w
 - Dependency audit still reports 13 findings (10 low, 3 moderate); no `npm audit --force` migration was performed.
 
 The latest successful CI run validates the isolated security-branch code and build. It does not constitute an independent audit, does not validate a historical-state fork simulation, and does not change the live website or deployed contracts.
+
+
+## Dependency advisory triage — 25 December 2026
+
+The locked dependency graph was re-inspected without modifying package files. Relevant entries are development-only (`dev: true`): `diff@7.0.0`, `glob@10.5.0`, `minimatch@9.0.9`, `elliptic@6.6.1`, and `mocha@11.8.2`.
+
+- `diff`: the installed 7.x line is affected by GHSA-73rr-hh4g-fpgx. The current Mocha 11 dependency range is `diff ^7.0.0`, so a safe fix needs a compatible Mocha/toolchain update or a carefully scoped dependency change, followed by tests.
+- `glob` and `minimatch`: the locked versions are in the affected ranges reported by npm audit. They are pulled through Mocha 11.8.2, whose lockfile dependency ranges are `glob ^10.4.5` and `minimatch ^9.0.5`. Do not globally override these packages to unrelated major versions without verifying Mocha/Hardhat compatibility. Mocha 12 is available, but its documented minimum Node version is `^20.19.0 || >=22.12.0` and it is a major upgrade; it must be tested as a separate toolchain migration, not applied as an automatic audit fix.
+- `elliptic@6.6.1`: GHSA-848j-6mx2-7j84 / CVE-2025-14505 currently has no upstream patched npm version. The dependency is reached through the ethers v5 compatibility packages used by Hardhat 2. Do not downgrade it, force-install an unpatched fork, or jump Hardhat major versions solely to silence the audit. Track it as an unresolved upstream issue and assess actual use/exposure.
+
+**Decision:** no `package.json` or `package-lock.json` edits were made in this triage. No `npm audit fix --force` was run. Next safe experiment should be an isolated Hardhat/Mocha compatibility branch or CI matrix, with the current passing baseline retained; only adopt a dependency change if the complete test suite and UI/build checks pass and the remaining advisory report is re-evaluated. This triage does not change the live site or deployed contracts.
