@@ -21,6 +21,8 @@ assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
 assert.match(html, /@metamask\/connect-evm@2\.1\.1/, "MetaMask Connect EVM runtime package must be version-pinned");
 assert.match(html, /let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider/, "MetaMask client initialization must be shared while in flight");
+assert.match(html, /pendingOpenWindow=\/Android\|iPhone\|iPad\|iPod\/i\.test\(navigator\.userAgent\)\?window\.open\("about:blank","_blank"\):null/, "Mobile handoff window must be opened synchronously during the connect tap");
+assert.match(html, /preferredOpenLink:link=>\{const target=pendingOpenWindow;pendingOpenWindow=null;if\(target&&!target\.closed\)\{target\.location\.href=link;\}else\{window\.location\.href=link;\}\}/, "MetaMask deeplink must reuse the synchronously opened window or navigate directly");
 assert.match(html, /initTimer=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantı bileşeni yüklenemedi/, "MetaMask SDK initialization must have a bounded wait");
 assert.match(html, /connectTimeout=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantısı zaman aşımına uğradı/, "MetaMask wallet connection must have a bounded wait");
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
