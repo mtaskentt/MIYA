@@ -230,7 +230,7 @@ async function disconnect(){
  finally{$("connect-wallet").disabled=false;}
 }
 async function connect(){
- let initTimeout,connectTimeout;
+ let connectTimeout;
  try{
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
@@ -256,7 +256,7 @@ async function connect(){
   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
- finally{clearTimeout(initTimeout);clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
+ finally{clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
 }
 async function toggleWallet(){
  if(account){await disconnect();}else{await connect();}
