@@ -34,7 +34,7 @@ assert.match(html, /let provider,signer,account,sale,payment,miya,lang="tr",veri
 assert.match(html, /pendingOpenWindow=\/Android\|iPhone\|iPad\|iPod\/i\.test\(navigator\.userAgent\)\?window\.open\("about:blank","_blank"\):null/, "Mobile handoff window must be opened synchronously during the connect tap");
 assert.match(html, /preferredOpenLink:link=>\{const target=pendingOpenWindow;pendingOpenWindow=null;if\(target&&!target\.closed\)\{target\.location\.href=link;\}else\{window\.location\.href=link;\}\}/, "MetaMask deeplink must reuse the synchronously opened window or navigate directly");
 assert.match(html, /initTimer=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantı bileşeni yüklenemedi/, "MetaMask SDK initialization must have a bounded wait");
-assert.match(html, /connectTimeout=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantısı zaman aşımına uğradı/, "MetaMask wallet connection must have a bounded wait");
+assert.match(html, /connectTimedOut=true;reject\(new Error\("MetaMask bağlantısı hâlâ bekliyor/, "MetaMask wallet connection must have a bounded UI wait without abandoning the pending SDK request");
 assert.match(html, /connectRequest=request/, "The original wallet connection promise must remain tracked after a UI timeout");
 assert.match(html, /connectTimedOut=true/, "A timed-out connection must be marked without cancelling its underlying SDK request");
 assert.match(html, /disabled=Boolean\(connectRequest\)/, "The connect button must remain disabled while the original SDK request is pending");
