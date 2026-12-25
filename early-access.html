@@ -138,7 +138,7 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,pendingOpenWindow=null;
 async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
  // Share the same in-flight initialization between page-load session restore and a user click.
@@ -148,7 +148,7 @@ async function initMetaMaskConnect(){
    const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
    const client=await createEVMClient({
     dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
-    mobile:{preferredOpenLink:link=>window.open(link,"_blank")},
+    mobile:{preferredOpenLink:link=>{const target=pendingOpenWindow;pendingOpenWindow=null;if(target&&!target.closed){target.location.href=link;}else{window.location.href=link;}}},
     api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
    });
    evmClient=client;
@@ -233,6 +233,9 @@ async function disconnect(){
 }
 async function connect(){
  let connectTimeout;
+ // Reserve a browser window synchronously during the tap so Chrome keeps the user gesture for the MetaMask deeplink.
+ if(pendingOpenWindow&&!pendingOpenWindow.closed)pendingOpenWindow.close();
+ pendingOpenWindow=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?window.open("about:blank","_blank"):null;
  try{
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
@@ -258,7 +261,7 @@ async function connect(){
   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
- finally{clearTimeout(connectTimeout);$("connect-wallet").disabled=false;}
+ finally{clearTimeout(connectTimeout);if(pendingOpenWindow&&!pendingOpenWindow.closed)pendingOpenWindow.close();pendingOpenWindow=null;$("connect-wallet").disabled=false;}
 }
 async function toggleWallet(){
  if(account){await disconnect();}else{await connect();}
