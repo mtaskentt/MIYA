@@ -181,3 +181,14 @@ The locked dependency graph was re-inspected without modifying package files. Re
 - `elliptic@6.6.1`: GHSA-848j-6mx2-7j84 / CVE-2025-14505 currently has no upstream patched npm version. The dependency is reached through the ethers v5 compatibility packages used by Hardhat 2. Do not downgrade it, force-install an unpatched fork, or jump Hardhat major versions solely to silence the audit. Track it as an unresolved upstream issue and assess actual use/exposure.
 
 **Decision:** no `package.json` or `package-lock.json` edits were made in this triage. No `npm audit fix --force` was run. Next safe experiment should be an isolated Hardhat/Mocha compatibility branch or CI matrix, with the current passing baseline retained; only adopt a dependency change if the complete test suite and UI/build checks pass and the remaining advisory report is re-evaluated. This triage does not change the live site or deployed contracts.
+
+
+## Elliptic dependency-path review — 25 December 2026
+
+The lockfile dependency chain was verified directly. `elliptic@6.6.1` is reached through: `hardhat@2.30.0` → `@ethersproject/abi@5.8.0` → `@ethersproject/hash@5.8.0` → `@ethersproject/abstract-signer@5.8.0` → `@ethersproject/abstract-provider@5.8.0` → `@ethersproject/transactions@5.8.0` → `@ethersproject/signing-key@5.8.0` → `elliptic@6.6.1`. Each listed package is marked `dev: true` in the lockfile.
+
+This establishes that the flagged package is in the repository's development/test toolchain, not a direct browser dependency of the published static website. It does **not** prove the vulnerable code path is never executed: Hardhat and its Ethers v5 compatibility dependencies can perform signing in local development/test tasks. The risk is therefore bounded to the development/CI environment based on the current dependency graph, not zero.
+
+The GitHub-reviewed advisory GHSA-848j-6mx2-7j84 (CVE-2025-14505) lists all published `elliptic` versions through 6.6.1 as affected and lists no patched npm release. It describes a rare RFC 6979 ECDSA nonce-byte-length error; under specific conditions, exposure requires both a faulty signature and a correct signature for the same inputs. No evidence was found in this review that MIYA's deployed token or purchase contracts use this JavaScript package: deployed Solidity bytecode is separate from the Node.js development dependency tree.
+
+**Disposition:** retain Hardhat 2 for now; do not attempt a version downgrade or an unpatched package override. Keep this as an open development-toolchain advisory, avoid using production wallet keys or valuable secrets in CI/local Hardhat tasks, and reassess when upstream publishes a fixed release or when a separately tested toolchain migration removes the dependency. No source or lockfile changes were made.
