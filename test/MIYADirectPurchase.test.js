@@ -65,13 +65,13 @@ describe("MIYADirectPurchase", function () {
 
   it("rejects zero payment and amounts too small to produce one base unit", async function () {
     const { buyer, purchase } = await setup();
-    await assert.rejects(purchase.connect(buyer).buy(0, 0), /zero payment/);
-    await assert.rejects(purchase.connect(buyer).buy(1, 0), /payment too small/);
+    await assert.rejects(purchase.connect(buyer).buy(0, 0), /Zero payment/i);
+    await assert.rejects(purchase.connect(buyer).buy(1, 0), /Payment too small/i);
   });
 
   it("enforces the buyer's minimum MIYA output", async function () {
     const { buyer, purchase } = await setup();
-    await assert.rejects(purchase.connect(buyer).buy(USDT, 100_001n * MIYA), /slippage/);
+    await assert.rejects(purchase.connect(buyer).buy(USDT, 100_001n * MIYA), /Slippage/i);
   });
 
   it("reverts payment atomically if treasury has not approved or lacks MIYA", async function () {
@@ -94,7 +94,7 @@ describe("MIYADirectPurchase", function () {
     await usdt.mint(buyer.address, exactPayment);
     await (await usdt.connect(buyer).approve(await purchase.getAddress(), exactPayment)).wait();
     await (await purchase.connect(buyer).buy(exactPayment, inventory)).wait();
-    await assert.rejects(purchase.connect(buyer).buy(USDT, 0), /inventory exhausted/);
+    await assert.rejects(purchase.connect(buyer).buy(USDT, 0), /Inventory exhausted/i);
   });
 
   it("rejects invalid constructor addresses", async function () {
