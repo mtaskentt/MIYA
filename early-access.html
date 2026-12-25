@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
 <a id="transaction-link" class="small" hidden target="_blank" rel="noopener noreferrer"></a>
 </section>
-<section class="wrap" style="max-width:760px;margin:0 auto 22px"><details class="small"><summary style="cursor:pointer;color:var(--muted)" data-en="Important information" data-tr="Önemli bilgiler">Önemli bilgiler</summary><p>MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.</p></details></section>
+<section class="wrap" style="max-width:760px;margin:0 auto 22px"><details class="small"><summary style="cursor:pointer;color:var(--muted)" data-en="Important information" data-tr="Önemli bilgiler">Önemli bilgiler</summary><p data-en="There is currently no DEX liquidity pool for MIYA; resale on the open market may not be possible. No price, liquidity, or profit is guaranteed. The sale contract has not undergone an independent security audit." data-tr="MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.">MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.</p></details></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 MIYA</span><a href="index.html" data-en="MIYA homepage" data-tr="MIYA ana sayfası">MIYA ana sayfası</a></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -196,7 +196,7 @@ async function approve(){
 async function buy(){
  try{
   if(!verified)throw new Error("Sözleşme doğrulaması tamamlanmadı.");
-  const chain=await window.ethereum.request({method:"eth_chainId"});
+  const chain=await walletProvider.request({method:"eth_chainId"});
   if(chain!==CHAIN)throw new Error("İşlem için BNB Smart Chain ağı gerekli.");
   const a=amount(),[bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   if(bal<a)throw new Error("Yeterli USDT bakiyen yok.");
