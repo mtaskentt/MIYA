@@ -63,15 +63,17 @@ jobs:
   bsc-fork-integration:
     runs-on: ubuntu-latest
     env:
-      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL || 'https://bsc-dataseed.bnbchain.org' }}
+      # The default BNB Chain public dataseed is not an archive RPC and can
+      # return "missing trie node" for historical state reads made by Hardhat.
+      # dRPC has tested BSC historical-state support; a private archive URL can
+      # override this default through the BSC_RPC_URL repository secret.
+      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL || 'https://bsc.drpc.org' }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
-        with:
-          node-version: "20"
 
       - name: Install exact locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
