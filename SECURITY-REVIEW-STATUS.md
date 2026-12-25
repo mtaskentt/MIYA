@@ -10,7 +10,7 @@
 
 The deployed MIYA token and direct-purchase source are available in the repository. The purchase contract uses immutable token/payment/treasury addresses, an explicit reentrancy lock, exact balance-delta checks, a cumulative inventory ceiling and a minimum-output parameter. The website checks the BNB Smart Chain network and several live contract parameters before enabling purchases. A founder-wallet mainnet self-test purchase was previously completed successfully.
 
-No confirmed critical exploit was established during this initial source review. However, several security and operational gaps were found. The most important are the missing user-facing risk disclosure on the live purchase page, unpinned remote wallet SDK delivery, disabled main-branch protection, outdated integration-test assumptions and repository-wide Pages publishing. These gaps require remediation and independent review.
+No confirmed critical exploit was established during this initial source review. The first hardening branch now prepares a bilingual purchase risk notice and acknowledgement gate, aligns UI and fork-test assumptions, pins GitHub Actions, applies least-privilege workflow permissions, and limits the Pages artifact to an explicit public-file allowlist. The MetaMask SDK package URL is pinned to version 2.1.1, but CDN delivery and missing SRI remain open. Main-branch protection is still disabled. A dependency audit also found multiple vulnerable packages in the development toolchain; dependency remediation is in progress and the security CI gate is intentionally failing closed until the audit is clean.
 
 ## Findings
 
@@ -78,6 +78,16 @@ Source verification on BscScan confirms that published source matches deployed b
 
 **Remediation required:** Commission an independent smart-contract and dApp review before treating the system as professionally audited. Provide the reviewer with the exact commit, compiler settings, dependency lockfile, deployed addresses, constructor parameters, test results and this findings list. Track every finding to closure.
 
+
+### F-09 — Vulnerable transitive dependencies in the build and test toolchain
+**Severity:** High (developer/build supply-chain risk; not evidence of a deployed smart-contract exploit)  
+**Status:** Open; patched versions and lockfile refresh are being tested on this branch.
+
+The first CI `npm audit --audit-level=high` run reported 27 dependency findings (17 low, 3 moderate and 7 high). After moving to Hardhat 2.30.0 and ethers 6.18.0, a refreshed dependency graph reduced this to 18 findings (13 low, 3 moderate and 2 high), but the high-severity gate still failed. Reported transitive packages included `tmp`, `serialize-javascript`, `cookie`, and other Hardhat/Mocha dependencies.
+
+These findings are in the repository's development/build dependency tree; they do not by themselves prove that the live browser page or deployed contracts are exploitable. They still matter because compromised or vulnerable build tooling can affect developer machines and generated artifacts.
+
+**Remediation in progress:** Pin patched transitive releases using npm overrides (`tmp@0.2.6`, `cookie@0.7.0`, `serialize-javascript@7.1.6`), regenerate the lockfile without lifecycle scripts, then rerun `npm audit`, compile, contract tests, UI tests and Pages staging. Do not merge while the high-severity audit gate fails.
 ## Contract source observations
 
 The reviewed `MIYA.sol` source has a fixed initial supply and no exposed post-deployment mint function. It mints 25B MIYA to the founder wallet and 75B to the project wallet in the constructor.
