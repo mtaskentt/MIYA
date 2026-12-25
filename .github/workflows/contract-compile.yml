@@ -14,15 +14,6 @@ on:
       - "scripts/**"
       - ".github/workflows/contract-compile.yml"
   pull_request:
-    paths:
-      - "contracts/**"
-      - "test/**"
-      - "package.json"
-      - "package-lock.json"
-      - "hardhat.config.js"
-      - "early-access.html"
-      - "scripts/**"
-      - ".github/workflows/contract-compile.yml"
   workflow_dispatch:
 
 permissions: {}
