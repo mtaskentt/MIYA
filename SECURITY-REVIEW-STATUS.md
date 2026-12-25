@@ -30,21 +30,21 @@ The current UI uses one Buy button. If the buyer has not approved enough USDT, t
 
 **Remediation:** Align assertions with the actual one-button flow, exact-amount allowance, approval confirmation, on-chain quote and risk notice. Do not weaken the tests by simply removing obsolete assertions.
 
-### F-03 — Mainnet-fork test assumed no purchases had ever occurred
+### F-03 — Mainnet-fork test assumptions and live-state verification
 **Severity:** Medium (test reliability)  
-**Status:** Remediation prepared on this branch.
+**Status:** The test now derives remaining inventory from live `totalSold`; read-only live BSC smoke test passes. Full fork simulation remains optional because public RPC endpoints do not provide the historical state Hardhat requires.
 
 The integration test assumed `totalSold == 0` and a full 60B treasury allowance. Those assumptions become false after any successful mainnet purchase. The project has already completed a founder-wallet self-test.
 
-**Remediation:** Read live `totalSold`, derive remaining inventory and verify the treasury allowance against that remaining amount. The fork test must also preserve the 15B rewards reserve.
+**Remediation:** Read live `totalSold`, derive remaining inventory and verify the treasury allowance against that remaining amount. The fork test must also preserve the 15B rewards reserve. A separate read-only mainnet smoke test now verifies chain ID, contract code, immutable addresses, decimals, total supply, sale inventory, treasury balance and allowance at the latest block. Archive-backed fork simulation remains a separate optional test.
 
 ### F-04 — Remote wallet SDK is loaded from an unversioned CDN URL
 **Severity:** Medium (front-end software supply-chain exposure; partially mitigated)  
 **Status:** Open; requires a separate, compatibility-tested build change.
 
-The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL. Ethers.js 6.18.0 is vendored from the official upstream release into the repository and served from the MIYA origin with its MIT license. The MetaMask Connect SDK is still delivered by a third-party CDN; that remaining remote dependency has no SRI hash.
+The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL. Ethers.js 6.18.0 is vendored from the official upstream release into the repository and served from the MIYA origin with its MIT license. The MetaMask Connect SDK remains delivered by a third-party CDN without SRI; the package version is pinned, but CDN delivery is a residual supply-chain risk.
 
-**Remediation required:** Bundle the exact reviewed MetaMask Connect SDK version locally, pin every runtime dependency and transitive build input, and introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
+**Remediation required:** Assess whether to vendor/bundle the exact MetaMask Connect SDK version only after reviewing its license terms (see F-10). Introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
 
 ### F-05 — Default branch has no protection rules
 **Severity:** High (repository governance / change-integrity control)  
