@@ -31,7 +31,7 @@ This threat model is a security review document, not authorization to deploy or 
 5. **Official identity:** verified contract address, website, X account, Telegram community and YouTube channel.
 6. **Project reputation and user trust:** accurate public status, clear risk disclosures and resistance to impersonation.
 
-The current 75B general project wallet allocation is 60B MIYA for ongoing direct purchases and 14B MIYA currently reserved for rewards. Both allocations remain in the same project wallet; the 60B purchase inventory and 15B rewards reserve must never be double-counted.
+The original 75B general project wallet allocation was divided into 60B MIYA for ongoing direct purchases and 15B for rewards. After the approved 1B rewards gift, the current treasury allocation is 60B purchase inventory + 14B rewards reserve = 74B; the gifted 1B is held outside the treasury. The purchase inventory and rewards reserve must never be double-counted.
 
 ## 3. Trust boundaries and roles
 
