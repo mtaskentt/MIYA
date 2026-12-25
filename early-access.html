@@ -101,7 +101,19 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,walletProvider;
+async function initMetaMaskConnect(){
+ if(evmClient)return evmClient;
+ const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm");
+ evmClient=await createEVMClient({
+  dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
+  api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
+ });
+ walletProvider=evmClient.getProvider();
+ walletProvider.on?.("chainChanged",()=>location.reload());
+ walletProvider.on?.("accountsChanged",()=>location.reload());
+ return evmClient;
+}
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Almak istediğin MIYA miktarını gir.":"Enter the amount of MIYA you want.");const miyaUnits=ethers.parseUnits(v,8);return miyaUnits*100000n;};
@@ -142,34 +154,28 @@ async function refresh(){
  }catch(e){say(failText(e),failText(e),"bad");}
 }
 async function connect(){
- if(!window.ethereum){
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-   say("MetaMask açılıyor. Bağlantıyı MetaMask uygulamasında onayla; ardından MIYA satın alma ekranı açılacak.","Opening MetaMask. Approve the connection in the MetaMask app; the MIYA purchase page will then open.");
-   const handoff=new URL(location.href);
-   handoff.searchParams.set("mm-opened","1");
-   const dappUrl=handoff.host+handoff.pathname+handoff.search;
-   window.location.href="https://link.metamask.io/dapp/"+dappUrl;
-   return;
-  }
-  say("MetaMask tarayıcı eklentisi bulunamadı. MetaMask eklentisini yükleyip tekrar dene.","MetaMask browser extension not found. Install the MetaMask extension and try again.","bad");
-  return;
- }
  try{
-  const accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+  $("connect-wallet").disabled=true;
+  say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
+  const client=await initMetaMaskConnect();
+  const {accounts}=await client.connect({chainIds:["0x38"]});
   if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
-  let chain=await window.ethereum.request({method:"eth_chainId"});
+  const chain=await walletProvider.request({method:"eth_chainId"});
   if(chain!==CHAIN){
-   try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
+   try{await walletProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
    catch(e){throw new Error("MetaMask ağını BNB Smart Chain (56) olarak değiştir.");}
-   chain=await window.ethereum.request({method:"eth_chainId",params:[]});
   }
-  if(chain!==CHAIN)throw new Error("BNB Smart Chain ağı seçili değil.");
-  provider=new ethers.BrowserProvider(window.ethereum);signer=await provider.getSigner();account=await signer.getAddress();
-  sale=new ethers.Contract(SALE,SALE_ABI,signer);payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
+  provider=new ethers.BrowserProvider(walletProvider);
+  signer=await provider.getSigner();
+  account=await signer.getAddress();
+  sale=new ethers.Contract(SALE,SALE_ABI,signer);
+  payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
+  miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
   $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
   $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlı ✓":"Wallet connected ✓";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
+ finally{$("connect-wallet").disabled=false;}
 }
 async function approve(){
  try{
@@ -217,16 +223,23 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
-if(window.ethereum){
- window.ethereum.on("chainChanged",()=>window.location.reload());
- window.ethereum.on("accountsChanged",()=>window.location.reload());
- const handoff=new URLSearchParams(location.search).get("mm-opened")==="1";
- if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete("mm-opened");
-  history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
-  connect();
- }
-}
+// MetaMask Connect handles desktop extension, mobile deeplink and session persistence.
+initMetaMaskConnect().then(async()=>{
+ try{
+  const accounts=await walletProvider.request({method:"eth_accounts"});
+  if(accounts&&accounts.length){
+   provider=new ethers.BrowserProvider(walletProvider);
+   signer=await provider.getSigner();
+   account=await signer.getAddress();
+   sale=new ethers.Contract(SALE,SALE_ABI,signer);
+   payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
+   miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
+   $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
+   $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlı ✓":"Wallet connected ✓";
+   await refresh();
+  }
+ }catch(e){/* User can still connect manually from the button. */}
+}).catch(()=>{/* SDK loading errors are shown when the user taps Connect. */});
 })();
 </script>
 </body>
