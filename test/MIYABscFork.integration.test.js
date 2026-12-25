@@ -15,14 +15,17 @@ const REWARDS_RESERVE = BigInt(allocation.rewardsReserve) * MIYA_UNIT;
 
 const forkDescribe = process.env.RUN_BSC_FORK_TEST === "true" && process.env.BSC_RPC_URL ? describe : describe.skip;
 
-forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
-  it("uses the centrally configured 14B MIYA rewards reserve", async function () {
+describe("MIYA allocation configuration", function () {
+  it("pins the approved 14B rewards reserve and reconciles the original 75B project allocation", function () {
     expect(allocation.rewardsReserve).to.equal("14000000000");
     expect(allocation.purchaseInventory).to.equal("60000000000");
+    expect(allocation.rewardsDistributed).to.equal("1000000000");
     expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve)).to.equal(74_000_000_000n);
     expect(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve) + BigInt(allocation.rewardsDistributed)).to.equal(75_000_000_000n);
   });
+});
 
+forkDescribe("MIYA deployed BSC purchase contract fork test", function () {
   it("checks the deployed contract, exact treasury allowance and a simulated atomic purchase", async function () {
     this.timeout(120000);
     const chain = await ethers.provider.getNetwork();
