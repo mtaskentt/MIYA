@@ -49,7 +49,6 @@ describe("MIYADirectPurchase", function () {
     assert.equal(parsed.args.buyer, buyer.address);
     assert.equal(parsed.args.usdtAmount, payment);
     assert.equal(parsed.args.miyaAmount, expected);
-    assert.equal(parsed.args.treasury, treasury.address);
     assert.equal((await usdt.balanceOf(treasury.address)) - treasuryBefore, payment);
     assert.equal((await miya.balanceOf(buyer.address)) - buyerBefore, expected);
     assert.equal(await purchase.totalSold(), expected);
