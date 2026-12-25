@@ -32,6 +32,32 @@ describe("MIYADirectPurchase", function () {
     assert.equal(await purchase.quoteMiyaOut(2_000n * USDT), 200_000_000n * MIYA);
   });
 
+  it("rounds down at the 8-decimal MIYA base-unit boundary without over-quoting", async function () {
+    const { purchase } = await setup();
+    const oneMiyaBaseUnitPayment = 10n ** 13n;
+
+    assert.equal(await purchase.quoteMiyaOut(oneMiyaBaseUnitPayment - 1n), 0n);
+    assert.equal(await purchase.quoteMiyaOut(oneMiyaBaseUnitPayment), 1n);
+    assert.equal(await purchase.quoteMiyaOut(oneMiyaBaseUnitPayment + 1n), 1n);
+
+    const samples = [
+      1n,
+      oneMiyaBaseUnitPayment - 1n,
+      oneMiyaBaseUnitPayment,
+      3n * oneMiyaBaseUnitPayment + 7n,
+      1n * USDT,
+      20n * USDT,
+      2_000n * USDT
+    ];
+    let previousQuote = 0n;
+    for (const amount of samples) {
+      const quote = await purchase.quoteMiyaOut(amount);
+      assert.equal(quote, amount * MIYA / (10n ** 13n));
+      assert.ok(quote >= previousQuote, "quote must not decrease as payment increases");
+      previousQuote = quote;
+    }
+  });
+
   it("sends payment directly to treasury and MIYA directly to the buyer atomically", async function () {
     const { treasury, buyer, miya, usdt, purchase } = await setup();
     const payment = 20n * USDT;
