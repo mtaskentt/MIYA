@@ -315,3 +315,10 @@ The PR head remains open and draft. GitHub currently reports `mergeable: true`, 
 - GitHub Actions action references were migrated to newer pinned full SHAs in the current branch. No Node.js 20 deprecation warning was found in the three fetched job logs for this run; this observation is limited to those logs.
 
 No merge, deployment, wallet signature, token transfer, allowance change or on-chain write was performed. The MetaMask Connect EVM license/use clarification, archive-backed fork test, remaining dependency advisories, runtime CSP/origin verification and independent security audit remain open.
+
+
+## Founder-approved purchase-page presentation decision — 25 December 2026
+
+The founder has explicitly directed that the public purchase page must not display a separate risk-disclosure panel or require a risk-acknowledgement checkbox before purchase. PR #16 was updated accordingly: the risk panel and checkbox were removed, and the Buy button's frontend enablement logic no longer depends on an acknowledgement state. The Buy button still starts disabled and is enabled only after the existing wallet/network, contract configuration, treasury inventory/allowance, quote and buyer USDT balance checks pass. The exact-amount USDT approval and on-chain purchase flow remain unchanged.
+
+This is a product/UI decision, not a finding that the underlying risks have disappeared. The independent audit remains outstanding, DEX liquidity status must not be represented inaccurately, and the MetaMask Connect EVM license/use clarification remains unresolved and deferred as a tracked follow-up. The founder has approved proceeding with the release plan while those separate review items continue; this note does not claim legal clearance or an independent audit.
