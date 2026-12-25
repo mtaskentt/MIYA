@@ -15,6 +15,8 @@ const publicFiles = [
   "a_close_up_studio_style_highly_detailed_realist.png",
   "file_00000000a67c81f49ade29f87597103f.png",
   "miya-metamask.jpg",
+  "vendor/ethers-6.18.0.umd.min.js",
+  "vendor/ethers-LICENSE.txt",
   "robots.txt",
   "sitemap.xml"
 ];
@@ -27,7 +29,9 @@ for (const relativePath of publicFiles) {
   if (!fs.existsSync(source) || !fs.statSync(source).isFile()) {
     throw new Error("Required public website file is missing: " + relativePath);
   }
-  fs.copyFileSync(source, path.join(output, relativePath));
+  const destination = path.join(output, relativePath);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(source, destination);
 }
 
 for (const forbidden of ["contracts", "test", "node_modules", ".github", "package-lock.json", "SECURITY-THREAT-MODEL.md"]) {
