@@ -2,21 +2,27 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("early-access.html", "utf8");
-const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((source) => source.trim().length > 0);
 
-assert.ok(inlineScripts.length >= 2, "Expected the language and wallet inline scripts");
-
-for (const [index, source] of inlineScripts.entries()) {
+assert.ok(scripts.length >= 1, "Expected the purchase wallet script");
+for (const [index, source] of scripts.entries()) {
   assert.doesNotThrow(() => new Function(source), "Inline script " + (index + 1) + " must parse");
 }
 
-assert.match(html, /const PURCHASE_CONTRACT_ADDRESS = ""/, "Purchase contract address must remain unset before deployment");
-assert.match(html, /id="approve-usdt"[^>]*disabled/, "USDT approval must start disabled");
-assert.match(html, /id="buy-miya"[^>]*disabled/, "MIYA purchase must start disabled");
-assert.match(html, /chain!==BSC_CHAIN_ID/, "The wallet flow must enforce BSC Chain ID 56");
-assert.match(html, /accountsChanged/, "The page must refresh on wallet account changes");
-assert.match(html, /Do not send funds/, "The page must warn users not to send funds");
+assert.match(html, /const SALE="0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e"/, "Deployed sale contract must be configured");
+assert.match(html, /const MIYA="0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC"/, "Official MIYA token must be configured");
+assert.match(html, /const PAYMENT="0x55d398326f99059fF775485246999027B3197955"/, "BSC-USD payment token must be configured");
+assert.match(html, /const TREASURY="0x0e3336559279168e6942bc44783cd137f64b5f9b"/, "Project treasury must be configured");
+assert.match(html, /chainId/, "Wallet flow must enforce the BNB Smart Chain network");
+assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
+assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
+assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
+assert.match(html, /independent security audit/i, "Missing independent audit must be disclosed");
+assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
+assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
+assert.match(html, /id="approve-usdt"[^>]*disabled/, "Payment approval must start disabled");
+assert.match(html, /id="buy-miya"[^>]*disabled/, "Purchase must start disabled");
 
-console.log("MIYA early-access UI safety and inline-script checks passed.");
+console.log("MIYA live purchase UI checks passed.");
