@@ -1,8 +1,19 @@
 name: MIYA experimental toolchain compatibility (no production changes)
 # This workflow is exercised only by the dedicated draft experiment PR.
-# Manual CI validation trigger: re-check the regenerated temporary dependency lockfile.
+# Push trigger runs CI on the isolated experiment branch without changing main.
 
 on:
+  push:
+    branches:
+      - "experiment/toolchain-mocha12-2026-12"
+    paths:
+      - ".github/workflows/toolchain-experiment.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "hardhat.config.js"
+      - "contracts/**"
+      - "test/**"
+      - "scripts/**"
   pull_request:
     paths:
       - ".github/workflows/toolchain-experiment.yml"
