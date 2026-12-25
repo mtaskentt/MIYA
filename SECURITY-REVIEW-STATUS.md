@@ -10,13 +10,13 @@
 
 The deployed MIYA token and direct-purchase source are available in the repository. The purchase contract uses immutable token/payment/treasury addresses, an explicit reentrancy lock, exact balance-delta checks, a cumulative inventory ceiling and a minimum-output parameter. The website checks the BNB Smart Chain network and several live contract parameters before enabling purchases. A founder-wallet mainnet self-test purchase was previously completed successfully.
 
-No confirmed critical exploit was established during this initial source review. The first hardening branch now prepares a bilingual purchase risk notice and acknowledgement gate, aligns UI and fork-test assumptions, pins GitHub Actions, applies least-privilege workflow permissions, and limits the Pages artifact to an explicit public-file allowlist. The MetaMask SDK package URL is pinned to version 2.1.1, but CDN delivery and missing SRI remain open. Main-branch protection is still disabled. A dependency audit also found multiple vulnerable packages in the development toolchain; dependency remediation is in progress and the security CI gate is intentionally failing closed until the audit is clean.
+No confirmed critical exploit was established during this initial source review. The hardening branch now adds a bilingual purchase risk notice and required acknowledgement, aligns UI tests with the actual exact-approval flow, pins GitHub Actions, applies least-privilege workflow permissions, publishes only an explicit Pages allowlist, self-hosts ethers.js 6.18.0, and pins MetaMask Connect EVM to 2.1.1. Local contract tests, UI checks, Pages staging, high-severity npm audit gate and read-only live BSC smoke test pass. Main-branch protection remains disabled; the MetaMask SDK CDN/license and independent audit remain open.
 
 ## Findings
 
 ### F-01 — Purchase page lacked material risk disclosures
 **Severity:** High (user transparency / informed-consent control)  
-**Status:** Remediation prepared on this branch.
+**Status:** Implemented in the security branch; CI UI checks pass.
 
 The README described the absence of an independent audit and DEX liquidity, but the live purchase page did not present those facts next to the transaction flow. Users should see that the contract has not received an independent audit, that no DEX liquidity pool is available, and that resale, price and profit are not guaranteed before they connect or transact.
 
@@ -24,7 +24,7 @@ The README described the absence of an independent audit and DEX liquidity, but 
 
 ### F-02 — Purchase UI test was stale and failed against the current interface
 **Severity:** Medium (quality gate failure)  
-**Status:** Remediation prepared on this branch.
+**Status:** Implemented in the security branch; local UI checks pass.
 
 The current UI uses one Buy button. If the buyer has not approved enough USDT, the Buy handler requests an exact-amount approval, waits for confirmation and then continues to the purchase step. The test incorrectly required a separate `approve-usdt` button that no longer exists. It also required risk disclosures that were missing.
 
@@ -32,15 +32,15 @@ The current UI uses one Buy button. If the buyer has not approved enough USDT, t
 
 ### F-03 — Mainnet-fork test assumptions and live-state verification
 **Severity:** Medium (test reliability)  
-**Status:** The test now derives remaining inventory from live `totalSold`; read-only live BSC smoke test passes. Full fork simulation remains optional because public RPC endpoints do not provide the historical state Hardhat requires.
+**Status:** Live BSC smoke test passes; archive-backed fork simulation remains optional because public RPC endpoints do not provide the historical state Hardhat requires.
 
 The integration test assumed `totalSold == 0` and a full 60B treasury allowance. Those assumptions become false after any successful mainnet purchase. The project has already completed a founder-wallet self-test.
 
 **Remediation:** Read live `totalSold`, derive remaining inventory and verify the treasury allowance against that remaining amount. The fork test must also preserve the 15B rewards reserve. A separate read-only mainnet smoke test now verifies chain ID, contract code, immutable addresses, decimals, total supply, sale inventory, treasury balance and allowance at the latest block. Archive-backed fork simulation remains a separate optional test.
 
-### F-04 — Remote wallet SDK is loaded from an unversioned CDN URL
+### F-04 — MetaMask Connect SDK remains CDN-hosted
 **Severity:** Medium (front-end software supply-chain exposure; partially mitigated)  
-**Status:** Open; requires a separate, compatibility-tested build change.
+**Status:** Partially mitigated; SDK version pinned, ethers self-hosted; CDN and license review remain open.
 
 The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL. Ethers.js 6.18.0 is vendored from the official upstream release into the repository and served from the MIYA origin with its MIT license. The MetaMask Connect SDK remains delivered by a third-party CDN without SRI; the package version is pinned, but CDN delivery is a residual supply-chain risk.
 
@@ -56,7 +56,7 @@ The GitHub API reports the `main` branch as unprotected, with protection disable
 
 ### F-06 — GitHub Actions used mutable action tags and broad workflow permissions
 **Severity:** Medium (CI supply-chain control)  
-**Status:** Remediation prepared on this branch.
+**Status:** Implemented in the security branch; deployment workflow uses pinned actions, least-privilege permissions and a Pages allowlist.
 
 The existing workflows referenced actions by movable version tags. The Pages workflow granted deployment permissions at workflow scope and uploaded the repository root.
 
@@ -88,6 +88,14 @@ The original lockfile audit reported 27 findings (17 low, 3 moderate and 7 high)
 These are repository build/test dependencies; they do not by themselves prove that the live browser page or deployed contracts are exploitable. They still matter because vulnerable tooling can affect developer machines and generated artifacts.
 
 **Follow-up:** Keep the high-severity CI gate mandatory, monitor the remaining advisories, and plan a separately tested Hardhat 3 migration to remove legacy transitive dependencies. Do not force a major toolchain migration into the live-contract hardening changes without a full regression run.
+### F-10 — MetaMask Connect EVM license and usage conditions
+**Severity:** Medium (third-party software compliance / future scale risk)  
+**Status:** Open; license review required before bundling or scaling beyond the permitted usage threshold.
+
+The exact `@metamask/connect-evm@2.1.1` package license in the MetaMask Connect monorepo is a ConsenSys limited-use license, not an MIT license. It grants use for defined Non-Commercial Use, including a condition that monthly active users across versions and platforms do not exceed 10,000, and requires prominent copyright/usage notice when distributing a resulting program. The license also directs other use cases to `metamask.license@consensys.net`.
+
+**Required action:** Do not assume that the SDK is unrestricted open source. Before MIYA scales beyond the stated user threshold or distributes a bundled SDK, obtain written confirmation from ConsenSys or appropriate legal review. Keep the package version pinned and preserve its license text in the project compliance records. The Ethers.js bundle is separately MIT-licensed and includes its MIT notice.
+
 ## Contract source observations
 
 The reviewed `MIYA.sol` source has a fixed initial supply and no exposed post-deployment mint function. It mints 25B MIYA to the founder wallet and 75B to the project wallet in the constructor.
@@ -104,9 +112,9 @@ These are positive design properties, not proof that the contracts are free of v
 
 ## Additional required work before calling the system hardened
 
-1. Bundle and pin the MetaMask SDK and all browser runtime dependencies; add SRI/CSP after compatibility testing.
+1. Resolve the MetaMask Connect SDK license/use conditions, then decide whether to self-host it; add a tested CSP only after mapping required wallet/RPC origins.
 2. Enable main-branch protection and require the security CI checks.
-3. Run the updated UI tests, local contract suite, dependency audit and BNB mainnet-fork tests against the live deployed state.
+3. Keep the passing UI/local contract/dependency/live-BSC smoke checks mandatory; run the optional archive-backed fork simulation once a suitable archive RPC is configured.
 4. Add property-based/fuzz tests for amount rounding, inventory exhaustion, failed token transfers and reentrancy attempts.
 5. Independently reconcile live `totalSupply`, `totalSold`, treasury MIYA balance, rewards reserve, treasury allowance, payment-token address and all deployment settings.
 6. Verify the compiler and source files used for each deployed contract against BscScan's verified source and constructor arguments. Never change the source or compiler configuration for the deployed token as part of a routine toolchain upgrade.
