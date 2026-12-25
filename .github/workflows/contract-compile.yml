@@ -10,6 +10,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
+      - "early-access.html"
+      - "scripts/**"
       - ".github/workflows/contract-compile.yml"
   pull_request:
     paths:
@@ -44,6 +46,9 @@ jobs:
 
       - name: Run local contract tests
         run: npm test
+
+      - name: Check MIYA purchase page safety and JavaScript syntax
+        run: npm run test:ui
 
       - name: Upload direct-purchase deployment artifact
         uses: actions/upload-artifact@v4
