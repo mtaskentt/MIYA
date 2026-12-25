@@ -29,3 +29,12 @@ Official MetaMask Connect troubleshooting documentation: https://github.com/Meta
 NPM package page for `@metamask/connect-evm@2.1.1`: https://www.npmjs.com/package/@metamask/connect-evm
 
 This addendum does not modify application code, deployed contracts, wallet balances, allowances, or the live website. It is not an independent security audit.
+
+
+## Additional MIYA image-origin finding
+
+A subsequent source inspection of `early-access.html` found that the MetaMask fox button icon is loaded from Wikimedia's redirect endpoint:
+
+`https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg`
+
+This origin was missing from the initial page-origin inventory. Include `https://commons.wikimedia.org` in the image-origin review, verify the specific asset's reuse/license terms, and preferably serve a properly licensed local copy to reduce third-party runtime dependency. This is a source-level observation; actual browser requests and redirect destinations still need runtime confirmation. No CSP policy or application code was changed.
