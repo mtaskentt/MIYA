@@ -300,3 +300,18 @@ The PR head remains open and draft. GitHub currently reports `mergeable: true`, 
 - Wikimedia Commons file page for `MetaMask_Fox.svg` identifies MetaMask as author/source and displays the Expat/MIT license. This is evidence about that specific 2018 artwork's copyright license, not a trademark permission or endorsement.
 - MetaMask now publishes official brand assets at https://metamask.com/assets. The page identifies its logos as official assets, but the page content reviewed does not itself establish detailed trademark permissions. Prefer the current official asset pack over the older Wikimedia hotlink only after checking the accompanying brand terms and preserving attribution/license evidence where required.
 - The current source still needs runtime redirect/request verification. No source code, CSP, live website or deployed contract was changed in this step.
+
+
+## Latest CI verification — 25 December 2026, run #51772285503
+
+**Validated PR head:** `7ea32d957969a19ba2031bbb13f257ae0e74e383`  
+**Run:** https://github.com/mtaskentt/MIYA/actions/runs/51772285503
+
+- `compile-and-test`: passed; Solidity compilation, UI security/syntax checks and allow-listed Pages build completed.
+- Local contract tests: **26 passing, 1 pending**.
+- `live-bsc-smoke`: passed; read-only live BNB Chain verification completed.
+- `bsc-fork-integration`: job conclusion is success, but the archive-backed test was **skipped**. Logs explicitly show `RUN_BSC_FORK_TEST=false`, empty `BSC_RPC_URL`, and **0 passing / 1 pending** because `BSC_ARCHIVE_RPC_URL` is not configured. Do not count this as a fork-test pass.
+- Full npm audit: **13 findings (10 low, 3 moderate)**; the configured high-severity gate passes. Deprecated dependency notices for `lodash.isequal` and `glob@10.5.0` remain visible.
+- GitHub Actions action references were migrated to newer pinned full SHAs in the current branch. No Node.js 20 deprecation warning was found in the three fetched job logs for this run; this observation is limited to those logs.
+
+No merge, deployment, wallet signature, token transfer, allowance change or on-chain write was performed. The MetaMask Connect EVM license/use clarification, archive-backed fork test, remaining dependency advisories, runtime CSP/origin verification and independent security audit remain open.
