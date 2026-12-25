@@ -8,7 +8,8 @@
     "test": "hardhat test",
     "test:ui": "node scripts/check-early-access-ui.js",
     "test:bsc-fork": "hardhat test test/MIYABscFork.integration.test.js",
-    "build:pages": "node scripts/prepare-pages.js"
+    "build:pages": "node scripts/prepare-pages.js",
+    "test:live-bsc": "node scripts/check-live-bsc.js"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
