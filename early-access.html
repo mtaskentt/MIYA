@@ -47,7 +47,12 @@
   try{
    await window.ethereum.request({method:"eth_requestAccounts"});
    let chain=await window.ethereum.request({method:"eth_chainId"});
-   if(chain!==BSC_CHAIN_ID){try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:BSC_CHAIN_ID}]});}catch(e){msg("Please switch MetaMask to BNB Smart Chain (Chain ID 56).");return;}}
+   if(chain!==BSC_CHAIN_ID){
+    try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:BSC_CHAIN_ID}]});}
+    catch(e){msg("Please switch MetaMask to BNB Smart Chain (Chain ID 56).");return;}
+    chain=await window.ethereum.request({method:"eth_chainId"});
+   }
+   if(chain!==BSC_CHAIN_ID){msg("Wrong network. Switch MetaMask to BNB Smart Chain (Chain ID 56) and reconnect.");return;}
    provider=new ethers.BrowserProvider(window.ethereum);signer=await provider.getSigner();account=await signer.getAddress();
    $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);$("network-status").textContent="Connected · BSC";
    payment=new ethers.Contract(PAYMENT_TOKEN_ADDRESS,ERC20_ABI,signer);
@@ -59,7 +64,10 @@
  async function approve(){if(!ready()||!payment||!account)return;try{const a=ethers.parseUnits($("purchase-amount").value,18);msg("Confirm exact USDT allowance in MetaMask…");const tx=await payment.approve(PURCHASE_CONTRACT_ADDRESS,a);msg("Approval sent. Waiting for confirmation…");await tx.wait();msg("USDT approval confirmed. You can now buy MIYA.");}catch(e){msg(e.shortMessage||e.message||"USDT approval failed.");}}
  async function buy(){if(!ready()||!purchase||!payment||!account)return;try{const a=ethers.parseUnits($("purchase-amount").value,18),allow=await payment.allowance(account,PURCHASE_CONTRACT_ADDRESS);if(allow<a){msg("Approve this exact USDT amount first.");return;}const min=await purchase.quoteMiyaOut(a);msg("Review and confirm the purchase in MetaMask…");const tx=await purchase.buy(a,min);msg("Purchase sent. Waiting for confirmation…");await tx.wait();msg("Purchase confirmed. MIYA has been sent to your wallet.");await quote();}catch(e){msg(e.shortMessage||e.message||"Purchase failed.");}}
  $("connect-wallet").addEventListener("click",connect);$("approve-usdt").addEventListener("click",approve);$("buy-miya").addEventListener("click",buy);$("purchase-amount").addEventListener("input",quote);
- if(window.ethereum)window.ethereum.on("chainChanged",()=>window.location.reload());
+ if(window.ethereum){
+  window.ethereum.on("chainChanged",()=>window.location.reload());
+  window.ethereum.on("accountsChanged",()=>window.location.reload());
+ }
  if(!ready()){$("approve-usdt").disabled=true;$("buy-miya").disabled=true;}
 })();
 </script>
