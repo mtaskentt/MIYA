@@ -18,6 +18,10 @@ contract MIYADirectPurchase is ReentrancyGuard {
     uint256 public constant MIYA_SCALE = 1e8;
     // 0.00001 USDT expressed in 18-decimal payment-token base units.
     uint256 public constant PRICE_PER_MIYA_USDT = 1e13;
+    // Reuses the previously disclosed 15B MIYA project allocation, without a time limit.
+    uint256 public constant MAX_INVENTORY = 15_000_000_000 * MIYA_SCALE;
+
+    uint256 public totalSold;
 
     IERC20 public immutable miya;
     IERC20 public immutable paymentToken;
@@ -57,6 +61,8 @@ contract MIYADirectPurchase is ReentrancyGuard {
         miyaAmount = quoteMiyaOut(usdtAmount);
         require(miyaAmount > 0, "MIYA: payment too small");
         require(miyaAmount >= minMiyaOut, "MIYA: slippage");
+        require(totalSold + miyaAmount <= MAX_INVENTORY, "MIYA: inventory exhausted");
+        totalSold += miyaAmount;
 
         uint256 treasuryPaymentBefore = paymentToken.balanceOf(treasury);
         uint256 buyerMiyaBefore = miya.balanceOf(msg.sender);
