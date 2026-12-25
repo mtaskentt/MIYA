@@ -34,7 +34,15 @@ assert.match(html, /let provider,signer,account,sale,payment,miya,lang="tr",veri
 assert.match(html, /pendingOpenWindow=\/Android\|iPhone\|iPad\|iPod\/i\.test\(navigator\.userAgent\)\?window\.open\("about:blank","_blank"\):null/, "Mobile handoff window must be opened synchronously during the connect tap");
 assert.match(html, /preferredOpenLink:link=>\{const target=pendingOpenWindow;pendingOpenWindow=null;if\(target&&!target\.closed\)\{target\.location\.href=link;\}else\{window\.location\.href=link;\}\}/, "MetaMask deeplink must reuse the synchronously opened window or navigate directly");
 assert.match(html, /initTimer=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantı bileşeni yüklenemedi/, "MetaMask SDK initialization must have a bounded wait");
-assert.match(html, /connectTimeout=setTimeout\(\(\)=>reject\(new Error\("MetaMask bağlantısı zaman aşımına uğradı/, "MetaMask wallet connection must have a bounded wait");
+assert.match(html, /connectTimedOut=true;reject\(new Error\("MetaMask bağlantısı hâlâ bekliyor/, "MetaMask wallet connection must have a bounded UI wait without abandoning the pending SDK request");
+assert.match(html, /connectRequest=request/, "The original wallet connection promise must remain tracked after a UI timeout");
+assert.match(html, /connectTimedOut=true/, "A timed-out connection must be marked without cancelling its underlying SDK request");
+assert.match(html, /disabled=Boolean\(connectRequest\)/, "The connect button must remain disabled while the original SDK request is pending");
+assert.match(html, /code===-32002/, "MetaMask pending-request errors must be recognized");
+assert.match(html, /walletProvider\.on\?\.\("chainChanged",chainId=>\{/, "Chain changes must be handled without interrupting the connection flow");
+assert.doesNotMatch(html, /chainChanged",\(\)=>location\.reload\(\)/, "A chain change must not force a page reload during wallet handoff");
+assert.match(html, /evmClientPromise=initialization/, "SDK initialization must retain one shared in-flight promise");
+
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");

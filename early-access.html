@@ -152,12 +152,11 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,pendingOpenWindow=null;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,pendingOpenWindow=null,connectRequest=null;
 async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
- // Share the same in-flight initialization between page-load session restore and a user click.
+ // Keep one initialization promise even if the UI wait expires; never start a duplicate SDK initialization.
  if(!evmClientPromise){
-  let initTimer;
   const initialization=(async()=>{
    const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
    const client=await createEVMClient({
@@ -167,24 +166,42 @@ async function initMetaMaskConnect(){
    });
    evmClient=client;
    walletProvider=evmClient.getProvider();
-   walletProvider.on?.("chainChanged",()=>location.reload());
+   walletProvider.on?.("chainChanged",chainId=>{
+    if(chainId!==CHAIN){
+     $("network-status").textContent="Yanlış ağ";
+     disable(true);
+     if(account)say("Ağ değişti. İşlem yapmadan önce BNB Smart Chain ağına dön.","Network changed. Switch back to BNB Smart Chain before continuing.","bad");
+    }else if(account){refresh();}
+   });
    walletProvider.on?.("accountsChanged",accounts=>{
     if(!accounts||!accounts.length){clearWalletUI();}
-    else if(account&&accounts[0].toLowerCase()!==account.toLowerCase())location.reload();
+    else if(account&&accounts[0].toLowerCase()!==account.toLowerCase()){
+     clearWalletUI();
+     say("Cüzdan hesabı değişti. Yeni hesabı bağlamak için düğmeye tekrar bas.","Wallet account changed. Tap Connect to use the new account.");
+    }
    });
    return evmClient;
   })();
-  evmClientPromise=Promise.race([
-   initialization,
-   new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
-  ]).finally(()=>clearTimeout(initTimer));
+  evmClientPromise=initialization;
+  initialization.catch(()=>{if(evmClientPromise===initialization)evmClientPromise=null;});
  }
- try{return await evmClientPromise;}
- catch(e){evmClientPromise=null;throw e;}
+ let initTimer;
+ try{
+  return await Promise.race([
+   evmClientPromise,
+   new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")),30000);})
+  ]);
+ }finally{clearTimeout(initTimer);}
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
-const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
+const failText=e=>{
+ const code=e&&(e.rpcCode??e.code);
+ const message=String(e&&(e.shortMessage||e.reason||e.message)||"").toLowerCase();
+ if(code===4001||message.includes("reject")||message.includes("denied")||message.includes("cancel"))return lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled.";
+ if(code===-32002)return lang==="tr"?"MetaMask'ta önceki bağlantı isteği hâlâ bekliyor. MetaMask'ı açıp isteği onayla veya reddet; sonuçlanmadan tekrar bağlanmayı deneme.":"A previous connection request is still pending in MetaMask. Open MetaMask and approve or reject it; do not retry until it is resolved.";
+ return (e&&(e.shortMessage||e.reason||e.message))||(lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed.");
+};
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"USDT tutarı gir.":"Enter a USDT amount.");return ethers.parseUnits(v,18);};
 const disable=(b)=>{$("buy-miya").disabled=b;}
 async function verifyContracts(){
@@ -248,6 +265,11 @@ async function disconnect(){
 }
 async function connect(){
  let connectTimeout;
+ let connectTimedOut=false;
+ if(connectRequest){
+  say("Önceki MetaMask isteği hâlâ bekliyor. MetaMask'ta sonucu tamamla; aynı anda ikinci istek gönderilmeyecek.","A previous MetaMask request is still pending. Finish it in MetaMask; a second request will not be sent.","bad");
+  return;
+ }
  // Reserve a browser window synchronously during the tap so Chrome keeps the user gesture for the MetaMask deeplink.
  if(pendingOpenWindow&&!pendingOpenWindow.closed)pendingOpenWindow.close();
  pendingOpenWindow=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?window.open("about:blank","_blank"):null;
@@ -255,10 +277,29 @@ async function connect(){
   $("connect-wallet").disabled=true;
   say("MetaMask bağlantısı hazırlanıyor…","Preparing MetaMask connection…");
   const client=await initMetaMaskConnect();
-  // Avoid leaving the button in an endless loading state if the mobile handoff/relay stalls.
+  // Keep the original SDK request tracked after the UI timeout; Promise.race does not cancel it.
+  const request=client.connect({chainIds:["0x38"]});
+  connectRequest=request;
+  request.then(()=>{
+   if(connectRequest===request){
+    connectRequest=null;
+    if(connectTimedOut){
+     $("connect-wallet").disabled=false;
+     say("MetaMask isteği sonuçlandı. Bağlantıyı tamamlamak için düğmeye tekrar bas.","The MetaMask request has settled. Tap Connect again to finish connecting.","good");
+    }
+   }
+  },()=>{
+   if(connectRequest===request){
+    connectRequest=null;
+    if(connectTimedOut){
+     $("connect-wallet").disabled=false;
+     say("Bekleyen MetaMask isteği sona erdi. Yeniden bağlanmayı deneyebilirsin.","The pending MetaMask request has ended. You can try connecting again.");
+    }
+   }
+  });
   const {accounts}=await Promise.race([
-   client.connect({chainIds:["0x38"]}),
-   new Promise((_,reject)=>{connectTimeout=setTimeout(()=>reject(new Error("MetaMask bağlantısı zaman aşımına uğradı. Sayfayı MetaMask uygulamasının tarayıcısında açıp tekrar deneyebilirsin.")),45000);})
+   request,
+   new Promise((_,reject)=>{connectTimeout=setTimeout(()=>{connectTimedOut=true;reject(new Error("MetaMask bağlantısı hâlâ bekliyor. MetaMask uygulamasını açıp bağlantı isteğini tamamla; istek sonuçlanana kadar yeniden deneme."));},45000);})
   ]);
   if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
   const chain=await walletProvider.request({method:"eth_chainId"});
@@ -276,7 +317,7 @@ async function connect(){
   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
- finally{clearTimeout(connectTimeout);if(pendingOpenWindow&&!pendingOpenWindow.closed)pendingOpenWindow.close();pendingOpenWindow=null;$("connect-wallet").disabled=false;}
+ finally{clearTimeout(connectTimeout);if(pendingOpenWindow&&!pendingOpenWindow.closed)pendingOpenWindow.close();pendingOpenWindow=null;$("connect-wallet").disabled=Boolean(connectRequest);}
 }
 async function toggleWallet(){
  if(account){await disconnect();}else{await connect();}
