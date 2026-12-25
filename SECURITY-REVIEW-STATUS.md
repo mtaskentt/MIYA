@@ -74,7 +74,7 @@ The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import 
 
 ### F-05 — Default branch governance and required CI checks
 **Severity:** High (repository governance / change-integrity control)  
-**Status:** Partially remediated; required CI checks and review-thread resolution remain open.
+**Status:** Implemented on 25 December 2026; active ruleset and required CI checks were re-read from GitHub. Remaining governance limitation: zero required approving reviews.
 
 The repository owner created the active `MIYA-ANA-KORUMA` ruleset targeting the default branch (`main`). The latest GitHub API read confirms pull requests are required, deletion is blocked, force-pushes are blocked, `compile-and-test` and `live-bsc-smoke` are required status checks, review-thread resolution is required, and there are no bypass actors. The ruleset has zero required approving reviews; this is a remaining governance limitation if independent reviewer approval is desired.
 
@@ -141,7 +141,7 @@ These are positive design properties, not proof that the contracts are free of v
 ## Additional required work before calling the system hardened
 
 1. Resolve the MetaMask Connect SDK license/use conditions, then decide whether to self-host it; add a tested CSP only after mapping required wallet/RPC origins.
-2. Complete the active main-branch ruleset by requiring `compile-and-test` and `live-bsc-smoke`, and requiring review-thread resolution. Do not require `bsc-fork-integration` until its archive-backed test executes rather than being skipped.
+2. Keep the active main-branch ruleset under periodic review. The current ruleset requires `compile-and-test`, `live-bsc-smoke`, and review-thread resolution. Decide separately whether to require an approving human review; the current ruleset has zero required approvals. Do not require `bsc-fork-integration` until its archive-backed test executes rather than being skipped.
 3. Keep the passing UI/local contract/dependency/live-BSC smoke checks mandatory; run the optional archive-backed fork simulation once a suitable archive RPC is configured. The contract workflow now runs on every pull request, including documentation-only changes, so required checks are not silently skipped by PR path filters.
 4. Add property-based/fuzz tests for amount rounding, inventory exhaustion, failed token transfers and reentrancy attempts.
 5. Independently reconcile live `totalSupply`, `totalSold`, treasury MIYA balance, rewards reserve, treasury allowance, payment-token address and all deployment settings.
