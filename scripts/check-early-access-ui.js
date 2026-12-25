@@ -18,7 +18,9 @@ assert.match(html, /const PAYMENT="0x55d398326f99059fF775485246999027B3197955"/,
 assert.match(html, /const TREASURY="0x0e3336559279168e6942bc44783cd137f64b5f9b"/, "Project treasury must be configured");
 assert.equal(allocation.rewardsReserve, "14000000000", "The configured rewards reserve must remain exactly 14B MIYA until deliberately changed");
 assert.equal(allocation.purchaseInventory, "60000000000", "The configured purchase inventory must remain exactly 60B MIYA");
-assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve), 75_000_000_000n, "Purchase inventory plus rewards reserve must reconcile to the 75B project allocation");
+assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve), 74_000_000_000n, "Current treasury purchase inventory plus rewards reserve must equal 74B MIYA");
+assert.equal(allocation.rewardsDistributed, "1000000000", "The 1B rewards gift must be tracked outside the treasury allocation");
+assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve) + BigInt(allocation.rewardsDistributed), 75_000_000_000n, "Current treasury allocation plus the 1B distributed rewards gift must reconcile to the original 75B project allocation");
 assert.match(html, /fetch\("\.\/miya-allocation\.json"/, "Purchase page must load the central allocation configuration");
 assert.match(html, /MAX=BigInt\(config\.purchaseInventory\)\*SCALE/, "Purchase page must derive sale inventory from the central configuration");
 assert.match(html, /REWARDS=BigInt\(config\.rewardsReserve\)\*SCALE/, "Purchase page must derive rewards reserve from the central configuration");
