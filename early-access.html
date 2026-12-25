@@ -35,7 +35,7 @@ h1{font-size:clamp(40px,7vw,66px);line-height:1.05;letter-spacing:-.055em;margin
 input{width:100%;padding:12px 72px 12px 12px;border:1px solid #e8a66b55;border-radius:7px;background:#0b1420;color:var(--text);font-size:19px;font-weight:750;outline:none}.amount-wrap{position:relative}.currency-tag{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:13px;font-weight:950;letter-spacing:.06em;pointer-events:none}input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #e8a66b18}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .action{flex:1 1 150px;min-height:42px;padding:9px 12px;border:1px solid var(--orange);border-radius:6px;background:linear-gradient(135deg,#f0c18e,#d99556);color:#171d25;font-weight:900}
-.action.secondary{background:#ffffff08;color:var(--gold);border-color:#e8a66b77}
+.action.secondary{background:#ffffff08;color:var(--gold);border-color:#e8a66b77}.connect-wallet-btn{display:flex;align-items:center;justify-content:center;gap:9px}.metamask-icon{width:23px;height:23px;object-fit:contain;flex:0 0 23px}
 .action:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
 .message{min-height:48px;margin:12px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .message.good{color:var(--green);border-color:#8bc7a155}
@@ -106,7 +106,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 </div>
 <div class="actions">
-<button class="action secondary" id="connect-wallet" type="button" data-en="Connect wallet" data-tr="Cüzdanı bağla">Cüzdanı bağla</button>
+<button class="action secondary connect-wallet-btn" id="connect-wallet" type="button"><img class="metamask-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg" alt="" aria-hidden="true"><span id="connect-label" data-en="Connect with MetaMask" data-tr="MetaMask ile Bağla">MetaMask ile Bağla</span></button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
 </div>
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
@@ -199,7 +199,7 @@ async function refresh(){
 function clearWalletUI(){
  account=null;provider=null;signer=null;sale=null;payment=null;miya=null;verified=false;
  $("wallet-status").textContent=lang==="tr"?"Cüzdan bağlı değil":"Wallet not connected";
- $("connect-wallet").textContent=lang==="tr"?"Cüzdanı bağla":"Connect wallet";
+ $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
  $("buy-miya").disabled=true;
  $("quote-output").textContent="— adet MIYA";
  $("network-status").textContent="";
@@ -235,7 +235,7 @@ async function connect(){
   payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
   miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
   $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-  $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlantısını kes":"Disconnect wallet";
+  $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
   await refresh();
  }catch(e){say(failText(e),failText(e),"bad");}
  finally{$("connect-wallet").disabled=false;}
