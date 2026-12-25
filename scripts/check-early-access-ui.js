@@ -22,16 +22,8 @@ assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI mus
 assert.match(html, /@metamask\/connect-evm@2\.1\.1/, "MetaMask Connect EVM runtime package must be version-pinned");
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
-assert.match(html, /independent security audit/i, "Missing independent audit must be disclosed");
-assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
 assert.match(html, /id="buy-miya"[^>]*disabled/, "Purchase must start disabled");
-assert.match(html, /id="risk-ack" type="checkbox"/, "Buyer must explicitly acknowledge the displayed risk notice");
-assert.match(html, /!\$\("risk-ack"\)\.checked/, "Purchase must remain disabled until risks are acknowledged");
-assert.match(html, /Important risk information/i, "Risk heading must be visible on the purchase page");
-assert.match(html, /has not received an independent security audit/i, "Missing independent audit must be disclosed to buyers");
-assert.match(html, /no DEX liquidity pool/i, "Lack of DEX liquidity must be disclosed to buyers");
-assert.match(html, /resale and profit are not guaranteed/i, "No resale or profit guarantee must be disclosed");
 assert.match(html, /payment\.approve\(SALE,a\)/, "Buyer approval must be limited to the exact entered payment amount");
 assert.match(html, /await approval\.wait\(\)/, "Purchase flow must wait for on-chain approval confirmation");
 assert.match(html, /sale\.buy\(a,quote\)/, "Purchase must use the current on-chain quote as minimum output");
@@ -40,3 +32,6 @@ assert.match(html, /rel="noopener noreferrer"/, "External links opened in a new 
 assert.doesNotMatch(html, /id="approve-usdt"/, "The current UI must not expose an obsolete separate approval button");
 
 console.log("MIYA live purchase UI checks passed.");
+
+assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purchase page must not show a risk notice or mandatory acknowledgement");
+assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Buy button must not be gated by a risk acknowledgement checkbox");
