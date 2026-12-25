@@ -278,3 +278,14 @@ The MetaMask Connect EVM license/use conditions remain unresolved. A written lic
 - GitHub Actions emitted Node.js 20 deprecation warnings for pinned checkout/setup-node/upload-artifact actions. These warnings are maintenance follow-up, not failed checks; review action releases and pin updated full SHAs in a separately tested change.
 
 The PR head remains open and draft. GitHub currently reports `mergeable: true`, but this does not close the documented license/CDN, CSP runtime-validation, archive-fork, dependency-advisory, or independent-audit findings. No merge or production deployment was performed.
+
+## Latest verification — 25 December 2026, 10:28 UTC
+
+- Current security-branch commit: `4b39debe4e47d32b3898d4c3d262f6de09e2864a`.
+- Current PR #16 state: open, draft, not merged; GitHub reports `mergeable: true`.
+- Latest CI run: [#51770463326](https://github.com/mtaskentt/MIYA/actions/runs/51770463326) — `compile-and-test` and `live-bsc-smoke` succeeded.
+- Solidity compilation succeeded; local tests reported **26 passing, 1 pending**. UI checks and the allow-listed Pages artifact build completed.
+- Full npm audit still reports **13 findings (10 low, 3 moderate)**; the high-severity audit gate passes. Do not use `npm audit fix --force` as a blanket remediation.
+- The `bsc-fork-integration` job conclusion is success, but its archive-backed test did **not** execute: logs show `RUN_BSC_FORK_TEST=false`, empty `BSC_RPC_URL`, and **1 pending**. This is not a fork-test pass.
+- The source-level Wikimedia MetaMask icon finding is documented in the CSP inventory and addendum. Its redirect destination, reuse license and actual browser request still require verification.
+- No code change, CSP enforcement, merge, live deployment or on-chain transaction was performed as part of this verification.
