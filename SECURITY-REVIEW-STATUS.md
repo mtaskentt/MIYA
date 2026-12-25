@@ -18,7 +18,7 @@ No confirmed critical exploit was established during this initial source review.
 **Previously validated PR head:** `25661573cf40481643b833dfc6d783bd19ec7b02`  
 **Latest workflow hardening commit:** `f655cf464f52f7ca6afaa513b9945a0c90be6454`  
 **Latest fully observed validation run:** [#51756412669](https://github.com/mtaskentt/MIYA/actions/runs/51756412669)  
-**Current PR head:** `8db1f0ab792368e65ecc5f0bc4f608251a080849` — CI run [#51757337898](https://github.com/mtaskentt/MIYA/actions/runs/51757337898) was queued at the time of this update.
+**Current PR head:** `e3f965ace39b232d3c430a15fbad2286e573154f` — CI run [#51759419930](https://github.com/mtaskentt/MIYA/actions/runs/51759419930) completed successfully.
 
 The following jobs completed successfully:
 - Dependency install and `npm audit --audit-level=high` (no high-severity advisories; 13 low/moderate findings remain).
@@ -70,13 +70,13 @@ The integration test assumed `totalSold == 0` and a full 60B treasury allowance.
 
 The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL. Ethers.js 6.18.0 is vendored from the official upstream release into the repository and served from the MIYA origin with its MIT license. The MetaMask Connect SDK remains delivered by a third-party CDN without SRI; the package version is pinned, but CDN delivery is a residual supply-chain risk.
 
-**Remediation required:** Assess whether to vendor/bundle the exact MetaMask Connect SDK version only after reviewing its license terms (see F-10). Introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
+**Remediation required:** Assess whether to vendor/bundle the exact MetaMask Connect SDK version only after reviewing its license terms (see F-10). MetaMask's current official Connect guidance identifies `wss://mm-sdk-relay.api.cx.metamask.io` in `connect-src` and `data:` in `img-src` as required for remote connections and the QR/install UI. The MIYA page currently has no CSP; map all script, image, RPC, font and wallet origins, then introduce a restrictive tested policy. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
 
 ### F-05 — Default branch governance and required CI checks
 **Severity:** High (repository governance / change-integrity control)  
 **Status:** Partially remediated; required CI checks and review-thread resolution remain open.
 
-The repository owner created the active `MIYA-MAIN-PROTECTION` ruleset targeting the default branch (`main`). GitHub's ruleset API confirms pull requests are required, deletion is blocked, force-pushes are blocked, and there are no bypass actors. The ruleset currently has zero required approving reviews, does not require review-thread resolution, and does not yet list required status checks.
+The repository owner created the active `MIYA-ANA-KORUMA` ruleset targeting the default branch (`main`). GitHub's ruleset API confirms pull requests are required, deletion is blocked, force-pushes are blocked, and there are no bypass actors. The ruleset currently has zero required approving reviews, does not require review-thread resolution, and does not yet list required status checks.
 
 The latest workflow exposes `compile-and-test`, `live-bsc-smoke`, and `bsc-fork-integration`. The first two are meaningful mandatory checks. The fork job currently reports a successful job result even when the archive RPC secret is absent and the test suite is skipped; logs explicitly show `RUN_BSC_FORK_TEST: false` and `1 pending`. Do not configure `bsc-fork-integration` as a required check until the archive-backed test actually executes.
 
@@ -120,9 +120,9 @@ These are repository build/test dependencies; they do not by themselves prove th
 **Severity:** Medium (third-party software compliance / future scale risk)  
 **Status:** Open; license review required before bundling or scaling beyond the permitted usage threshold.
 
-The exact `@metamask/connect-evm@2.1.1` package license in the MetaMask Connect monorepo is a ConsenSys limited-use license, not an MIT license. It grants use for defined Non-Commercial Use, including a condition that monthly active users across versions and platforms do not exceed 10,000, and requires prominent copyright/usage notice when distributing a resulting program. The license also directs other use cases to `metamask.license@consensys.net`.
+The exact `packages/connect-evm/LICENSE` file in the official MetaMask Connect monorepo for `@metamask/connect-evm@2.1.1` is a ConsenSys limited-use license. Although npm's package page displays an MIT label, the repository's package-specific LICENSE text imposes the restrictions described below; treat the actual shipped LICENSE text as controlling pending written clarification. It grants use for defined Non-Commercial Use, including a condition that monthly active users across versions and platforms do not exceed 10,000, and requires prominent copyright/usage notice when distributing a resulting program. The license also directs other use cases to `metamask.license@consensys.net`. The SDK's transitive `connect-multichain` package carries the same limited-use LICENSE text.
 
-**Required action:** Do not assume that the SDK is unrestricted open source. Before MIYA scales beyond the stated user threshold or distributes a bundled SDK, obtain written confirmation from ConsenSys or appropriate legal review. Keep the package version pinned and preserve its license text in the project compliance records. The Ethers.js bundle is separately MIT-licensed and includes its MIT notice.
+**Required action:** Do not assume that the SDK is unrestricted open source based on npm's MIT metadata. Before MIYA uses the SDK commercially or distributes a bundled SDK, obtain written confirmation from ConsenSys or appropriate legal review. The license's non-commercial definition includes a monthly-active-user condition of no more than 10,000, but the project's token-sale/commercial context means the threshold alone must not be treated as permission. Keep the package version pinned and preserve both package-specific LICENSE texts in the project compliance records. The Ethers.js bundle is separately MIT-licensed and includes its MIT notice.
 
 ## Contract source observations
 
