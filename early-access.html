@@ -25,14 +25,14 @@ button{font:inherit;cursor:pointer}
 h1{font-size:clamp(40px,7vw,66px);line-height:1.05;letter-spacing:-.055em;margin:16px auto;max-width:760px}
 .lead{max-width:700px;margin:0 auto;color:var(--muted);font-size:16px}
 .price{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 15px;border:1px solid #e8a66b55;border-radius:5px;color:var(--gold);font-weight:800}
-.panel{max-width:760px;margin:0 auto 24px;padding:26px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#1a2a3b,#142131);box-shadow:0 18px 55px #0003}
+.panel{max-width:760px;margin:0 auto 24px;padding:clamp(20px,4vw,34px);border:1px solid #e8a66b38;border-radius:12px;background:linear-gradient(145deg,#1b2a3a,#111d2b 72%);box-shadow:0 22px 65px #0005}
 .panel h2{margin:0 0 16px;font-size:21px}
 .status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .status-card{min-width:0;padding:13px;background:#ffffff08;border:1px solid var(--line);border-radius:6px}
 .status-card strong{display:block;color:var(--gold);font-size:14px;overflow-wrap:anywhere}
 .status-card span{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .field-label{display:block;color:var(--muted);font-size:12px;margin:14px 0 7px}
-input{width:100%;padding:13px 14px;border:1px solid #ffffff28;border-radius:6px;background:#0d1724;color:var(--text);font-size:18px}
+input{width:100%;padding:16px;border:1px solid #e8a66b55;border-radius:7px;background:#0b1420;color:var(--text);font-size:24px;font-weight:750;outline:none}input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #e8a66b18}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .action{flex:1 1 150px;min-height:46px;padding:11px 16px;border:1px solid var(--orange);border-radius:6px;background:linear-gradient(135deg,#f0c18e,#d99556);color:#171d25;font-weight:900}
 .action.secondary{background:#ffffff08;color:var(--gold);border-color:#e8a66b77}
@@ -42,10 +42,10 @@ input{width:100%;padding:13px 14px;border:1px solid #ffffff28;border-radius:6px;
 .message.bad{color:#f1a5a5;border-color:#f1a5a555}
 .small{font-size:12px;color:var(--muted)}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.detail{padding:15px;border:1px solid var(--line);border-radius:6px;background:#ffffff06}
+.detail{padding:15px;border:1px solid var(--line);border-radius:7px;background:#ffffff06}
 .detail strong{display:block;color:var(--gold);font-size:14px}
 .detail span{font-size:11px;color:var(--muted)}
-.notice{max-width:760px;margin:0 auto 26px;padding:17px 19px;border-left:3px solid var(--orange);background:#e8a66b10;color:#d4dde5;font-size:13px}
+.contract-box{max-width:760px;margin:0 auto 24px;padding:16px 19px;border:1px solid var(--line);border-radius:8px;background:#ffffff05}.contract-box strong{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.contract-address{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#e9edf2;overflow-wrap:anywhere}.contract-address a{font:700 11px system-ui,sans-serif;white-space:nowrap}.trust-line{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:10px}.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #8bc7a177}
 .notice strong{color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
@@ -58,15 +58,15 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <nav class="navright"><button id="langToggle" type="button">EN</button></nav>
 </div></header>
 <main>
-<section class="hero wrap" style="padding:30px 0 18px"><div class="eyebrow">MIYA</div><h1 style="font-size:clamp(30px,5vw,44px)" data-en="Buy MIYA" data-tr="MIYA Satın Al">MIYA Satın Al</h1><div class="price">1 MIYA = 0.00001 USDT</div></section>
+<section class="hero wrap" style="padding:42px 0 24px"><div class="eyebrow">BNB SMART CHAIN · BEP-20</div><h1 style="font-size:clamp(32px,5vw,48px)" data-en="MIYA, simply." data-tr="MIYA. Sade ve doğrudan.">MIYA. Sade ve doğrudan.</h1><p class="lead" data-en="Choose your USDT amount. Review the MIYA you receive and confirm securely in your wallet." data-tr="USDT tutarını gir. Alacağın MIYA miktarını gör ve işlemi cüzdanından güvenle onayla.">USDT tutarını gir. Alacağın MIYA miktarını gör ve işlemi cüzdanından güvenle onayla.</p><div class="price">1 MIYA = 0.00001 USDT</div></section>
 <section class="panel wrap" aria-label="MIYA satın alma">
 <h2 style="display:none">MIYA</h2>
 <div class="small" id="wallet-status" style="text-align:center;margin-bottom:10px">Cüzdan bağlı değil</div><span id="network-status" hidden></span><span id="inventory-status" hidden></span>
-<label class="field-label" for="purchase-amount" data-en="MIYA amount" data-tr="Almak istediğin MIYA miktarı">Almak istediğin MIYA miktarı</label>
-<input id="purchase-amount" type="number" inputmode="decimal" min="1" step="1" placeholder="Örn. 1.000.000">
+<label class="field-label" for="purchase-amount" data-en="USDT amount to spend" data-tr="Harcamak istediğin USDT tutarı">Harcamak istediğin USDT tutarı</label>
+<input id="purchase-amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Örn. 10">
 <div class="details">
-<div class="detail"><strong id="quote-output">— USDT</strong><span data-en="You pay (USDT · BEP-20)" data-tr="Ödeyeceğin tutar (USDT · BEP-20)">Ödeyeceğin tutar (USDT · BEP-20)</span></div>
-<div class="detail"><strong id="payment-balance">— USDT</strong><span data-en="Available USDT balance" data-tr="Kullanılabilir USDT bakiyen">Kullanılabilir USDT bakiyen</span></div>
+<div class="detail"><strong id="quote-output">— MIYA</strong><span data-en="Estimated MIYA you receive" data-tr="Alacağın tahmini MIYA miktarı">Alacağın tahmini MIYA miktarı</span></div>
+<div class="detail"><strong>0.00001 USDT</strong><span data-en="Price per MIYA" data-tr="1 MIYA sabit fiyatı">1 MIYA sabit fiyatı</span></div>
 </div>
 <div class="actions">
 <button class="action secondary" id="connect-wallet" type="button" data-en="Connect wallet" data-tr="Cüzdanı bağla">Cüzdanı bağla</button>
@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
 <a id="transaction-link" class="small" hidden target="_blank" rel="noopener noreferrer"></a>
 </section>
+<section class="contract-box"><strong data-en="Official MIYA token contract" data-tr="Resmî MIYA token sözleşmesi">Resmî MIYA token sözleşmesi</strong><div class="contract-address"><span>0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</span><a href="https://bscscan.com/token/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC" target="_blank" rel="noopener noreferrer" data-en="View on BscScan ↗" data-tr="BscScan’de görüntüle ↗">BscScan’de görüntüle ↗</a></div><div class="trust-line"><span class="trust-dot"></span><span data-en="BSC mainnet · Source code verified on BscScan" data-tr="BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı">BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı</span></div></section>
 <section class="wrap" style="max-width:760px;margin:0 auto 22px"><details class="small"><summary style="cursor:pointer;color:var(--muted)" data-en="Important information" data-tr="Önemli bilgiler">Önemli bilgiler</summary><p data-en="There is currently no DEX liquidity pool for MIYA; resale on the open market may not be possible. No price, liquidity, or profit is guaranteed. The sale contract has not undergone an independent security audit." data-tr="MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.">MIYA için şu anda DEX likidite havuzu bulunmuyor; açık piyasada yeniden satış mümkün olmayabilir. Fiyat, likidite veya kazanç garantisi yoktur. Satış sözleşmesi bağımsız güvenlik denetiminden geçmemiştir.</p></details></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 MIYA</span><a href="index.html" data-en="MIYA homepage" data-tr="MIYA ana sayfası">MIYA ana sayfası</a></div></footer>
@@ -116,7 +117,7 @@ async function initMetaMaskConnect(){
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
-const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Almak istediğin MIYA miktarını gir.":"Enter the amount of MIYA you want.");const miyaUnits=ethers.parseUnits(v,8);return miyaUnits*100000n;};
+const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Harcamak istediğin USDT tutarını gir.":"Enter the USDT amount you want to spend.");return ethers.parseUnits(v,18);};
 const disable=(a,b)=>{$("approve-usdt").disabled=a;$("buy-miya").disabled=b;};
 async function verifyContracts(){
  const [chain,token,pay,treasury,max,scale,price,sold,md,pd]=await Promise.all([
@@ -146,7 +147,7 @@ async function refresh(){
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   $("payment-balance").textContent=ethers.formatUnits(bal,18)+" USDT";
   const a=amount(),quote=await sale.quoteMiyaOut(a);
-  $("quote-output").textContent=ethers.formatUnits(a,18)+" USDT";
+  $("quote-output").textContent=ethers.formatUnits(quote,8)+" MIYA";
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
   if(bal<a){say("Cüzdanındaki USDT bakiyesi bu alım için yetersiz.","Your USDT balance is too low for this purchase.");return;}
   if(allow<a){disable(false,true);say("Sözleşme doğrulandı. Önce yalnızca girdiğin tutar kadar USDT harcama izni ver.","Contract verified. First approve only the USDT amount you entered.");}
