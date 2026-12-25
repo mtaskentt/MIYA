@@ -75,7 +75,7 @@ jobs:
     env:
       # Official public BNB Chain endpoint; the test forks latest state and does not need archive history.
       RUN_BSC_FORK_TEST: 'true'
-      BSC_RPC_URL: https://bsc-dataseed.bnbchain.org
+      BSC_RPC_URL: https://bsc-dataseed-public.bnbchain.org
     steps:
       - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -92,9 +92,9 @@ jobs:
       - name: Report whether deployed-contract fork test is enabled
         run: |
           if [ "$RUN_BSC_FORK_TEST" = "true" ]; then
-            echo "BSC archive RPC configured; deployed-contract fork test will execute."
+            echo "BSC RPC configured; deployed-contract fork test will execute."
           else
-            echo "::notice::BSC fork test skipped because BSC_ARCHIVE_RPC_URL is not configured. This job is not evidence of a fork test pass."
+            echo "::notice::BSC fork test skipped because BSC_RPC_URL is not configured. This job is not evidence of a fork test pass."
           fi
 
       - name: Run deployed-contract BSC fork integration test
