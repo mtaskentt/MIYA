@@ -125,7 +125,21 @@ const MIYA="0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC";
 const PAYMENT="0x55d398326f99059fF775485246999027B3197955";
 const TREASURY="0x0e3336559279168e6942bc44783cd137f64b5f9b";
 const CHAIN="0x38", SCALE=100000000n, PRICE=10000000000000n;
-const MAX=60000000000n*SCALE, REWARDS=15000000000n*SCALE;
+let MAX,REWARDS;
+let allocationConfigPromise;
+async function loadAllocationConfig(){
+ if(!allocationConfigPromise){
+  allocationConfigPromise=fetch("./miya-allocation.json",{cache:"no-store"}).then(response=>{
+   if(!response.ok)throw new Error("MIYA rezerv ayarı yüklenemedi; satın alma güvenlik için kapatıldı.");
+   return response.json();
+  }).then(config=>{
+   if(config.schemaVersion!==1||config.miyaDecimals!==8||!/^\\d+$/.test(config.purchaseInventory)||!/^\\d+$/.test(config.rewardsReserve))throw new Error("MIYA rezerv ayarı geçersiz; satın alma güvenlik için kapatıldı.");
+   MAX=BigInt(config.purchaseInventory)*SCALE;
+   REWARDS=BigInt(config.rewardsReserve)*SCALE;
+  }).catch(error=>{allocationConfigPromise=null;throw error;});
+ }
+ return allocationConfigPromise;
+}
 const SALE_ABI=[
 "function miya() view returns(address)","function paymentToken() view returns(address)",
 "function treasury() view returns(address)","function MAX_INVENTORY() view returns(uint256)",
@@ -174,6 +188,7 @@ const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"USDT tutarı gir.":"Enter a USDT amount.");return ethers.parseUnits(v,18);};
 const disable=(b)=>{$("buy-miya").disabled=b;}
 async function verifyContracts(){
+ await loadAllocationConfig();
  const [chain,token,pay,treasury,max,scale,price,sold,md,pd]=await Promise.all([
   provider.getNetwork(),sale.miya(),sale.paymentToken(),sale.treasury(),sale.MAX_INVENTORY(),
   sale.MIYA_SCALE(),sale.PRICE_PER_MIYA_USDT(),sale.totalSold(),miya.decimals(),payment.decimals()
@@ -185,7 +200,7 @@ async function verifyContracts(){
  const remaining=MAX-sold;
  const [treasuryBalance,treasuryAllowance]=await Promise.all([miya.balanceOf(TREASURY),miya.allowance(TREASURY,SALE)]);
  if(treasuryAllowance<remaining)throw new Error("Satış cüzdanının kalan MIYA harcama izni yetersiz. Alımlar güvenlik için kapatıldı.");
- if(treasuryBalance<remaining+REWARDS)throw new Error("Proje cüzdanındaki MIYA bakiyesi satış ve 15 milyar ödül rezervini karşılamıyor.");
+ if(treasuryBalance<remaining+REWARDS)throw new Error("Proje cüzdanındaki MIYA bakiyesi satış ve "+(REWARDS/SCALE).toString()+" MIYA ödül rezervini karşılamıyor.");
  $("inventory-status").textContent=ethers.formatUnits(remaining,8)+" MIYA";
  verified=true;
  return remaining;
