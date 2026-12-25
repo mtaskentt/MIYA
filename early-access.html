@@ -157,7 +157,9 @@ async function connect(){
  if(!window.ethereum){
   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
    say("MetaMask açılıyor. Bağlantıyı MetaMask uygulamasında onayla; ardından MIYA satın alma ekranı açılacak.","Opening MetaMask. Approve the connection in the MetaMask app; the MIYA purchase page will then open.");
-   const dappUrl=location.host+location.pathname+location.search;
+   const handoff=new URL(location.href);
+   handoff.searchParams.set("mm-opened","1");
+   const dappUrl=handoff.host+handoff.pathname+handoff.search;
    window.location.href="https://link.metamask.io/dapp/"+dappUrl;
    return;
   }
@@ -230,6 +232,12 @@ $("langToggle").addEventListener("click",()=>{
 if(window.ethereum){
  window.ethereum.on("chainChanged",()=>window.location.reload());
  window.ethereum.on("accountsChanged",()=>window.location.reload());
+ const handoff=new URLSearchParams(location.search).get("mm-opened")==="1";
+ if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+  const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete("mm-opened");
+  history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+  connect();
+ }
 }
 })();
 </script>
