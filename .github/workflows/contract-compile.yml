@@ -44,3 +44,11 @@ jobs:
 
       - name: Run local contract tests
         run: npm test
+
+      - name: Upload direct-purchase deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: miya-direct-purchase-artifact
+          path: artifacts/contracts/MIYADirectPurchase.sol/MIYADirectPurchase.json
+          if-no-files-found: error
+          retention-days: 7
