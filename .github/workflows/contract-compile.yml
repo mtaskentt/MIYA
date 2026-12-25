@@ -63,7 +63,7 @@ jobs:
   bsc-fork-integration:
     runs-on: ubuntu-latest
     env:
-      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL || 'https://bsc-dataseed.bnbchain.org' }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -77,9 +77,4 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Run BSC mainnet-fork integration test
-        if: ${{ env.BSC_RPC_URL != '' }}
         run: npm run test:bsc-fork
-
-      - name: Report missing BSC RPC configuration
-        if: ${{ env.BSC_RPC_URL == '' }}
-        run: echo "BSC fork test skipped: add the repository secret BSC_RPC_URL to enable live-state integration testing."
