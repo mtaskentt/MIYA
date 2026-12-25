@@ -39,12 +39,32 @@ jobs:
           npm pkg set 'overrides.glob=13.0.7'
           npm pkg set 'overrides.minimatch=11.0.8'
           npm install --ignore-scripts --no-save --package-lock=false --no-fund mocha@12.0.3 diff@9.0.0 glob@13.0.7 minimatch@11.0.8
+          npm install --package-lock-only --ignore-scripts --no-save --no-fund
 
       - name: Print exact experimental dependency tree
         run: |
           npm ls mocha diff glob minimatch --all
           node -e "for (const p of ['mocha','diff','glob','minimatch']) console.log(p + ': ' + require(p + '/package.json').version)"
 
+      - name: Verify patched packages in the temporary lockfile
+        run: |
+          npm audit --json > npm-audit-experiment.json || true
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("npm-audit-experiment.json", "utf8"));
+          const targets = ["diff", "glob", "minimatch"];
+          const affected = targets.filter((name) => report.vulnerabilities?.[name]);
+          if (affected.length) {
+            for (const name of affected) {
+              const item = report.vulnerabilities[name];
+              console.error(name + " remains vulnerable: " + JSON.stringify({ severity: item.severity, range: item.range, via: item.via }));
+            }
+            process.exit(1);
+          }
+          const remaining = Object.keys(report.vulnerabilities || {});
+          console.log("No npm audit advisories reported for diff, glob or minimatch in the regenerated temporary lockfile.");
+          console.log("Other package advisories remain for separate triage: " + (remaining.join(", ") || "none"));
+          NODE
       - name: Check for high and critical advisories
         run: npm audit --audit-level=high
 
