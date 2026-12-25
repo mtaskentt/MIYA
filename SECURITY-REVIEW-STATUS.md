@@ -42,9 +42,9 @@ The integration test assumed `totalSold == 0` and a full 60B treasury allowance.
 **Severity:** Medium (front-end software supply-chain exposure; partially mitigated)  
 **Status:** Open; requires a separate, compatibility-tested build change.
 
-The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL, and Ethers.js is loaded from a versioned jsDelivr URL. However, both scripts are still delivered by third-party CDNs without Subresource Integrity. A remote script executes in the same page origin as the purchase UI and can affect what users see before signing.
+The purchase page now pins `@metamask/connect-evm@2.1.1` in its `esm.sh` import URL. Ethers.js 6.18.0 is vendored from the official upstream release into the repository and served from the MIYA origin with its MIT license. The MetaMask Connect SDK is still delivered by a third-party CDN; that remaining remote dependency has no SRI hash.
 
-**Remediation required:** Vendor or bundle the exact reviewed SDK version locally, pin every runtime dependency and transitive build input, generate integrity metadata, and introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
+**Remediation required:** Bundle the exact reviewed MetaMask Connect SDK version locally, pin every runtime dependency and transitive build input, and introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
 
 ### F-05 — Default branch has no protection rules
 **Severity:** High (repository governance / change-integrity control)  
