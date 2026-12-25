@@ -1,40 +1,54 @@
 name: Prepare MetaMask logo
 run-name: Optimize original MIYA mascot for MetaMask
+
 on:
   workflow_dispatch:
-permissions:
-  contents: write
+
+permissions: {}
+
 jobs:
   optimize:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7 (Node 24) # v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # actions/setup-python v6.2.0 (Node 24) # v5.6.0
         with:
-          python-version: '3.x'
-      - run: pip install pillow
+          python-version: "3.13"
+
+      - name: Install pinned Pillow
+        run: python -m pip install --disable-pip-version-check Pillow==13.0.0
+
       - name: Resize original MIYA mascot and optimize
         run: |
           python - <<'PY'
           from PIL import Image
           from io import BytesIO
+
           src = Image.open("a_close_up_studio_style_highly_detailed_realist.png").convert("RGB")
           src = src.resize((512, 512), Image.Resampling.LANCZOS)
+
           for quality in (88, 84, 80, 76, 72, 68, 64, 60):
               out = BytesIO()
               src.save(out, format="JPEG", quality=quality, optimize=True, progressive=True)
               data = out.getvalue()
               if len(data) <= 240 * 1024:
-                  open("miya-metamask.jpg", "wb").write(data)
+                  with open("miya-metamask.jpg", "wb") as output:
+                      output.write(data)
                   print(f"Created 512x512 JPEG: {len(data)} bytes at quality {quality}")
                   break
           else:
               raise SystemExit("Could not compress MIYA logo below 240 KB")
           PY
-      - name: Commit optimized logo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add miya-metamask.jpg
-          git commit -m "Add optimized original MIYA mascot for MetaMask" || echo "No changes"
-          git push
+
+      - name: Upload optimized logo as an artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # actions/upload-artifact v6.0.0 (Node 24) # v4.6.2
+        with:
+          name: miya-metamask-logo
+          path: miya-metamask.jpg
+          if-no-files-found: error
+          retention-days: 7

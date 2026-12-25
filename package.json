@@ -2,20 +2,27 @@
   "name": "miya-token",
   "version": "0.1.0",
   "private": true,
-  "description": "MIYA BEP-20 token contract build and local test configuration",
+  "description": "MIYA BEP-20 token, direct-purchase build, security checks and dependency hardening phase two",
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
     "test:ui": "node scripts/check-early-access-ui.js",
-    "test:bsc-fork": "hardhat test test/MIYABscFork.integration.test.js"
+    "test:bsc-fork": "hardhat test test/MIYABscFork.integration.test.js",
+    "build:pages": "node scripts/prepare-pages.js",
+    "test:live-bsc": "node scripts/check-live-bsc.js"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
     "chai": "4.5.0",
-    "ethers": "6.13.4",
-    "hardhat": "2.22.5"
+    "ethers": "6.18.0",
+    "hardhat": "2.30.0"
+  },
+  "overrides": {
+    "cookie": "0.7.0",
+    "tmp": "0.2.7",
+    "serialize-javascript": "7.1.6"
   }
 }
