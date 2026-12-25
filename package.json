@@ -5,7 +5,9 @@
   "description": "MIYA BEP-20 token contract build and local test configuration",
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "test:ui": "node scripts/check-early-access-ui.js",
+    "test:bsc-fork": "hardhat test test/MIYABscFork.integration.test.js"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2"
