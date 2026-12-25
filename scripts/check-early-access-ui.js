@@ -24,6 +24,8 @@ assert.match(html, /independent security audit/i, "Missing independent audit mus
 assert.match(html, /no DEX liquidity pool/i, "Current liquidity limitations must be disclosed");
 assert.match(html, /Never send tokens manually/, "Manual transfer warning must be present");
 assert.match(html, /id="buy-miya"[^>]*disabled/, "Purchase must start disabled");
+assert.match(html, /id="risk-ack" type="checkbox"/, "Buyer must explicitly acknowledge the displayed risk notice");
+assert.match(html, /!\$\("risk-ack"\)\.checked/, "Purchase must remain disabled until risks are acknowledged");
 assert.match(html, /Important risk information/i, "Risk heading must be visible on the purchase page");
 assert.match(html, /has not received an independent security audit/i, "Missing independent audit must be disclosed to buyers");
 assert.match(html, /no DEX liquidity pool/i, "Lack of DEX liquidity must be disclosed to buyers");
