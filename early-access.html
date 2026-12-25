@@ -154,7 +154,16 @@ async function refresh(){
  }catch(e){say(failText(e),failText(e),"bad");}
 }
 async function connect(){
- if(!window.ethereum){say("MetaMask bulunamadı. Sayfayı MetaMask uygulamasının iç tarayıcısında aç.","MetaMask was not found. Open this page in the MetaMask in-app browser.","bad");return;}
+ if(!window.ethereum){
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+   say("MetaMask açılıyor. Bağlantıyı MetaMask uygulamasında onayla; ardından MIYA satın alma ekranı açılacak.","Opening MetaMask. Approve the connection in the MetaMask app; the MIYA purchase page will then open.");
+   const dappUrl=location.host+location.pathname+location.search;
+   window.location.href="https://link.metamask.io/dapp/"+dappUrl;
+   return;
+  }
+  say("MetaMask tarayıcı eklentisi bulunamadı. MetaMask eklentisini yükleyip tekrar dene.","MetaMask browser extension not found. Install the MetaMask extension and try again.","bad");
+  return;
+ }
  try{
   const accounts=await window.ethereum.request({method:"eth_requestAccounts"});
   if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
