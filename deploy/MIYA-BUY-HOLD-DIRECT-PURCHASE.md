@@ -11,13 +11,15 @@
 - Project treasury: `0x0e3336559279168e6942bc44783cd137f64b5f9b`.
 - Reference price: 1 MIYA = 0.00001 BSC-USD.
 - No sale start/end date and no per-wallet purchase cap.
-- Total direct-purchase inventory is capped at 15,000,000,000 MIYA to preserve the other project allocations.
+- The general project wallet allocates 60,000,000,000 MIYA to continuous direct public purchases (Buy & Hold), with no sale end date or per-wallet cap.
+- The remaining 15,000,000,000 MIYA in the general project wallet are reserved separately for rewards distributions; they are not included in purchase inventory.
+- The founder wallet retains its separate 25,000,000,000 MIYA allocation.
 - The buyer receives MIYA in the same transaction that transfers payment directly to the treasury.
 - The buyer supplies `minMiyaOut` to protect against unexpected quote changes.
 
 ## Required project-wallet action
 
-The project treasury must approve the deployed purchase contract to spend **up to exactly 15 billion MIYA**, not an unlimited allowance. The contract transfers MIYA directly from the treasury to each buyer. The treasury retains custody of the remaining MIYA.
+The project treasury must approve the deployed purchase contract to spend **up to exactly 60 billion MIYA**, not an unlimited allowance. The contract transfers MIYA directly from the treasury to each buyer. The treasury retains custody of the remaining MIYA.
 
 ## Required buyer flow
 
