@@ -1,0 +1,108 @@
+# MIYA Security Review — Initial Findings and Hardening Plan
+
+**Review date:** 25 December 2026  
+**Reviewed repository commit:** `9a702db8502ce76a283ab871465dc719607a57d2`  
+**Review branch:** `security/hardening-review-2026-12`  
+**Scope:** Public GitHub repository, static website delivery, direct-purchase interface, CI workflows, local and fork test assumptions, token and purchase contract source.  
+**Review type:** Internal code and configuration review assisted by automated inspection. **This is not an independent audit, penetration test, formal verification or guarantee of security.**
+
+## Executive summary
+
+The deployed MIYA token and direct-purchase source are available in the repository. The purchase contract uses immutable token/payment/treasury addresses, an explicit reentrancy lock, exact balance-delta checks, a cumulative inventory ceiling and a minimum-output parameter. The website checks the BNB Smart Chain network and several live contract parameters before enabling purchases. A founder-wallet mainnet self-test purchase was previously completed successfully.
+
+No confirmed critical exploit was established during this initial source review. However, several security and operational gaps were found. The most important are the missing user-facing risk disclosure on the live purchase page, unpinned remote wallet SDK delivery, disabled main-branch protection, outdated integration-test assumptions and repository-wide Pages publishing. These gaps require remediation and independent review.
+
+## Findings
+
+### F-01 — Purchase page lacked material risk disclosures
+**Severity:** High (user transparency / informed-consent control)  
+**Status:** Remediation prepared on this branch.
+
+The README described the absence of an independent audit and DEX liquidity, but the live purchase page did not present those facts next to the transaction flow. Users should see that the contract has not received an independent audit, that no DEX liquidity pool is available, and that resale, price and profit are not guaranteed before they connect or transact.
+
+**Remediation:** Add a bilingual risk notice immediately above the purchase panel. The notice is informational and does not itself establish contract safety.
+
+### F-02 — Purchase UI test was stale and failed against the current interface
+**Severity:** Medium (quality gate failure)  
+**Status:** Remediation prepared on this branch.
+
+The current UI uses one Buy button. If the buyer has not approved enough USDT, the Buy handler requests an exact-amount approval, waits for confirmation and then continues to the purchase step. The test incorrectly required a separate `approve-usdt` button that no longer exists. It also required risk disclosures that were missing.
+
+**Remediation:** Align assertions with the actual one-button flow, exact-amount allowance, approval confirmation, on-chain quote and risk notice. Do not weaken the tests by simply removing obsolete assertions.
+
+### F-03 — Mainnet-fork test assumed no purchases had ever occurred
+**Severity:** Medium (test reliability)  
+**Status:** Remediation prepared on this branch.
+
+The integration test assumed `totalSold == 0` and a full 60B treasury allowance. Those assumptions become false after any successful mainnet purchase. The project has already completed a founder-wallet self-test.
+
+**Remediation:** Read live `totalSold`, derive remaining inventory and verify the treasury allowance against that remaining amount. The fork test must also preserve the 15B rewards reserve.
+
+### F-04 — Remote wallet SDK is loaded from an unversioned CDN URL
+**Severity:** High (front-end software supply-chain exposure)  
+**Status:** Open; requires a separate, compatibility-tested build change.
+
+The purchase page dynamically imports `@metamask/connect-evm` from `esm.sh` without an explicit package version or Subresource Integrity. Ethers.js is loaded from a versioned jsDelivr URL, but it also has no SRI hash. A remote script executes in the same page origin as the purchase UI and can affect what users see before signing.
+
+**Remediation required:** Vendor or bundle the exact reviewed SDK version locally, pin every runtime dependency and transitive build input, generate integrity metadata, and introduce a restrictive Content Security Policy only after all required wallet/RPC origins have been mapped and tested. Do not blindly add a CSP that breaks wallet connectivity. Re-test MetaMask mobile deep links and desktop extension behavior.
+
+### F-05 — Default branch has no protection rules
+**Severity:** High (repository governance / change-integrity control)  
+**Status:** Open; requires repository-owner settings.
+
+The GitHub API reports the `main` branch as unprotected, with protection disabled. This allows changes to reach the deployment branch without required review or status checks if repository permissions allow direct pushes.
+
+**Remediation required:** Enable branch protection or a ruleset requiring pull requests, required CI checks, and no force-push/deletion. Restrict who can bypass the rules. This must be configured in GitHub repository settings by an authorized owner; this branch review did not change those settings.
+
+### F-06 — GitHub Actions used mutable action tags and broad workflow permissions
+**Severity:** Medium (CI supply-chain control)  
+**Status:** Remediation prepared on this branch.
+
+The existing workflows referenced actions by movable version tags. The Pages workflow granted deployment permissions at workflow scope and uploaded the repository root.
+
+**Remediation:** Pin action references to verified full commit SHAs, set workflow permissions to empty by default and grant only job-level permissions, and build Pages from an explicit public-file allowlist. The allowlist prevents tests, contract sources and internal review documents from being copied into the Pages artifact.
+
+### F-07 — Purchase contract has no emergency stop
+**Severity:** Medium (operational resilience; design limitation)  
+**Status:** Inherent to the deployed immutable contract.
+
+The purchase contract has no owner, pause, upgrade or emergency-stop function. This reduces privileged-control risk but means the on-chain purchase method cannot be paused by an administrator if a vulnerability is later discovered. Hiding or disabling the website button does not disable direct calls to the contract.
+
+**Remediation:** Document the limitation, prepare a website incident procedure and obtain an independent review. Any replacement contract would be a separate deployment requiring a new security review and explicit founder approval; do not change the current deployed contract in place.
+
+### F-08 — Independent security audit is not complete
+**Severity:** High (release assurance gap)  
+**Status:** Open.
+
+Source verification on BscScan confirms that published source matches deployed bytecode under the verification settings; it is not a security audit. Local automated tests and a successful self-test purchase do not replace an independent review.
+
+**Remediation required:** Commission an independent smart-contract and dApp review before treating the system as professionally audited. Provide the reviewer with the exact commit, compiler settings, dependency lockfile, deployed addresses, constructor parameters, test results and this findings list. Track every finding to closure.
+
+## Contract source observations
+
+The reviewed `MIYA.sol` source has a fixed initial supply and no exposed post-deployment mint function. It mints 25B MIYA to the founder wallet and 75B to the project wallet in the constructor.
+
+The reviewed `MIYADirectPurchase.sol` source:
+- fixes MIYA, payment-token and treasury addresses as immutable constructor values;
+- checks nonzero addresses, deployed code and token decimals in the constructor;
+- applies a reentrancy lock to `buy`;
+- checks the minimum MIYA output and cumulative 60B inventory;
+- checks exact payment and MIYA balance deltas;
+- reverts atomically if either transfer fails.
+
+These are positive design properties, not proof that the contracts are free of vulnerabilities. The custom token interface and manual reentrancy guard, immutable payment-token assumptions, deployment constructor parameters, and all edge cases still require independent reviewer scrutiny.
+
+## Additional required work before calling the system hardened
+
+1. Bundle and pin the MetaMask SDK and all browser runtime dependencies; add SRI/CSP after compatibility testing.
+2. Enable main-branch protection and require the security CI checks.
+3. Run the updated UI tests, local contract suite, dependency audit and BNB mainnet-fork tests against the live deployed state.
+4. Add property-based/fuzz tests for amount rounding, inventory exhaustion, failed token transfers and reentrancy attempts.
+5. Independently reconcile live `totalSupply`, `totalSold`, treasury MIYA balance, rewards reserve, treasury allowance, payment-token address and all deployment settings.
+6. Verify the compiler and source files used for each deployed contract against BscScan's verified source and constructor arguments. Never change the source or compiler configuration for the deployed token as part of a routine toolchain upgrade.
+7. Review all site pages, wallet connection behavior, MetaMask prompts, transaction calldata, external links, DNS/account security and incident-response procedures.
+8. Obtain an independent written audit and resolve all critical/high findings before describing MIYA as audited or risk-free.
+
+## Safety boundary
+
+This review branch does not modify the deployed contracts, move tokens, change wallet allowances, sign transactions, or publish to the live website. The changes here are proposals for review. Do not merge or deploy until CI passes, the remaining open findings are understood, and the founder approves the specific release.
