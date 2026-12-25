@@ -310,7 +310,7 @@ initMetaMaskConnect().then(async()=>{
    payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
    miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
    $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-   $("connect-wallet").textContent=lang==="tr"?"Cüzdan bağlantısını kes":"Disconnect wallet";
+   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
    await refresh();
   }
  }catch(e){/* User can still connect manually from the button. */}
