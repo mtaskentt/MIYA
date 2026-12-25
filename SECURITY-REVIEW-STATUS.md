@@ -79,15 +79,15 @@ Source verification on BscScan confirms that published source matches deployed b
 **Remediation required:** Commission an independent smart-contract and dApp review before treating the system as professionally audited. Provide the reviewer with the exact commit, compiler settings, dependency lockfile, deployed addresses, constructor parameters, test results and this findings list. Track every finding to closure.
 
 
-### F-09 — Vulnerable transitive dependencies in the build and test toolchain
-**Severity:** High (developer/build supply-chain risk; not evidence of a deployed smart-contract exploit)  
-**Status:** Open; patched versions and lockfile refresh are being tested on this branch.
+### F-09 — Residual low/moderate transitive dependency advisories
+**Severity:** Medium (development/build toolchain hygiene; no high-severity advisories remain in the current CI audit)  
+**Status:** High-severity gate passes on the refreshed lockfile; residual advisories are documented for follow-up.
 
-The first CI `npm audit --audit-level=high` run reported 27 dependency findings (17 low, 3 moderate and 7 high). After moving to Hardhat 2.30.0 and ethers 6.18.0, a refreshed dependency graph reduced this to 18 findings (13 low, 3 moderate and 2 high), but the high-severity gate still failed. Reported transitive packages included `tmp`, `serialize-javascript`, `cookie`, and other Hardhat/Mocha dependencies.
+The original lockfile audit reported 27 findings (17 low, 3 moderate and 7 high). The refreshed dependency tree now uses Hardhat 2.30.0, ethers 6.18.0, `tmp@0.2.7`, `cookie@0.7.0` and `serialize-javascript@7.1.6`. The current `npm audit --audit-level=high` CI step passes. The full audit still reports 13 findings (10 low and 3 moderate), including the `elliptic` advisory for which no upstream patched release is available, plus moderate `diff`, `glob` and `minimatch` findings in the development toolchain.
 
-These findings are in the repository's development/build dependency tree; they do not by themselves prove that the live browser page or deployed contracts are exploitable. They still matter because compromised or vulnerable build tooling can affect developer machines and generated artifacts.
+These are repository build/test dependencies; they do not by themselves prove that the live browser page or deployed contracts are exploitable. They still matter because vulnerable tooling can affect developer machines and generated artifacts.
 
-**Remediation in progress:** Pin patched transitive releases using npm overrides (`tmp@0.2.6`, `cookie@0.7.0`, `serialize-javascript@7.1.6`), regenerate the lockfile without lifecycle scripts, then rerun `npm audit`, compile, contract tests, UI tests and Pages staging. Do not merge while the high-severity audit gate fails.
+**Follow-up:** Keep the high-severity CI gate mandatory, monitor the remaining advisories, and plan a separately tested Hardhat 3 migration to remove legacy transitive dependencies. Do not force a major toolchain migration into the live-contract hardening changes without a full regression run.
 ## Contract source observations
 
 The reviewed `MIYA.sol` source has a fixed initial supply and no exposed post-deployment mint function. It mints 25B MIYA to the founder wallet and 75B to the project wallet in the constructor.
