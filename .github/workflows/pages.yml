@@ -37,7 +37,7 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # actions/configure-pages v6.0.0 (Node 24) # v5.0.0
 
       - name: Upload allow-listed website files
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # actions/upload-pages-artifact v5.0.1 (uses upload-artifact v7 / Node 24)
         with:
           path: dist
 
