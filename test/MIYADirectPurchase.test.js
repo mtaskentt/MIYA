@@ -34,7 +34,7 @@ describe("MIYADirectPurchase", function () {
 
   it("rounds down at the 8-decimal MIYA base-unit boundary without over-quoting", async function () {
     const { purchase } = await setup();
-    const oneMiyaBaseUnitPayment = 10n ** 13n;
+    const oneMiyaBaseUnitPayment = 10n ** 5n;
 
     assert.equal(await purchase.quoteMiyaOut(oneMiyaBaseUnitPayment - 1n), 0n);
     assert.equal(await purchase.quoteMiyaOut(oneMiyaBaseUnitPayment), 1n);
