@@ -20,6 +20,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
+      - "early-access.html"
+      - "scripts/**"
       - ".github/workflows/contract-compile.yml"
   workflow_dispatch:
 
@@ -49,6 +51,26 @@ jobs:
 
       - name: Check MIYA purchase page safety and JavaScript syntax
         run: npm run test:ui
+
+  bsc-fork-integration:
+    if: ${{ secrets.BSC_RPC_URL != '' }}
+    runs-on: ubuntu-latest
+    env:
+      BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run BSC mainnet-fork integration test
+        run: npm run test:bsc-fork
 
       - name: Upload direct-purchase deployment artifact
         uses: actions/upload-artifact@v4
