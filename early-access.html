@@ -134,7 +134,7 @@ async function refresh(){
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
   $("payment-balance").textContent=ethers.formatUnits(bal,18)+" USDT";
   const a=amount(),quote=await sale.quoteMiyaOut(a);
-  $("quote-output").textContent=ethers.formatUnits(quote,18)+" USDT";
+  $("quote-output").textContent=ethers.formatUnits(a,18)+" USDT";
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
   if(bal<a){say("Cüzdanındaki USDT bakiyesi bu alım için yetersiz.","Your USDT balance is too low for this purchase.");return;}
   if(allow<a){disable(false,true);say("Sözleşme doğrulandı. Önce yalnızca girdiğin tutar kadar USDT harcama izni ver.","Contract verified. First approve only the USDT amount you entered.");}
