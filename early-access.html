@@ -230,10 +230,14 @@ async function buy(){
   if(bal<a)throw new Error("Yeterli USDT bakiyen yok.");
   if(allow<a){
    if(allow>0n){say("Önce eski USDT izni sıfırlanıyor…","Resetting the previous USDT allowance…");const reset=await payment.approve(SALE,0n);await reset.wait();}
-   say("MetaMask ekranında USDT iznini onayla. Onaydan sonra MIYA satın al düğmesine tekrar bas.","Approve the USDT allowance in MetaMask. After confirmation, tap Buy MIYA again.");
-   const approval=await payment.approve(SALE,a);await approval.wait();
-   say("USDT izni tamamlandı. MIYA almak için satın al düğmesine tekrar bas.","USDT approval complete. Tap Buy MIYA again to complete your purchase.","good");
-   await refresh();return;
+   say("MetaMask'ta USDT harcama iznini onayla. İzin ağda kesinleşince satın alma onayı otomatik açılacak.","Approve USDT spending in MetaMask. Once the approval is confirmed on-chain, the purchase confirmation will open automatically.");
+   const approval=await payment.approve(SALE,a);
+   say("USDT izni gönderildi. Ağ onayı bekleniyor…","USDT approval submitted. Waiting for network confirmation…");
+   await approval.wait();
+   say("USDT izni tamamlandı. Şimdi MIYA satın alma işlemini MetaMask'ta onayla.","USDT approval confirmed. Now confirm the MIYA purchase in MetaMask.","good");
+   const [freshBalance,freshAllowance]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
+   if(freshBalance<a)throw new Error("USDT bakiyesi işlem sırasında yetersiz kaldı.");
+   if(freshAllowance<a)throw new Error("USDT harcama izni henüz ağda görünmüyor. Lütfen tekrar dene.");
   }
   const remaining=await verifyContracts(),quote=await sale.quoteMiyaOut(a);
   if(quote>remaining)throw new Error("Satış bakiyesi yetersiz.");
