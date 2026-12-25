@@ -145,7 +145,7 @@ async function refresh(){
   $("network-status").textContent="BNB Smart Chain ✓";
   const remaining=await verifyContracts();
   const [bal,allow]=await Promise.all([payment.balanceOf(account),payment.allowance(account,SALE)]);
-  $("payment-balance").textContent=ethers.formatUnits(bal,18)+" USDT";
+  
   const a=amount(),quote=await sale.quoteMiyaOut(a);
   $("quote-output").textContent=ethers.formatUnits(quote,8)+" MIYA";
   if(quote>remaining)throw new Error("Bu alım için satış bakiyesi yetersiz.");
