@@ -251,7 +251,7 @@ The security-branch `early-access.html` was inspected to map the currently visib
 - Dapp icon: same-site `https://mtaskentt.github.io/MIYA/favicon.svg`.
 - ethers.js browser bundle: same-origin local file `vendor/ethers-6.18.0.umd.min.js`; no ethers CDN import remains in the inspected page.
 - Transaction explorer: `https://bscscan.com` is used as a user-clicked transaction link, not as a script source.
-- No external font provider or third-party image host was identified in the inspected purchase-page source. The mascot and other page assets are local site files.
+- One third-party image host **was identified** in the current purchase-page source: the MetaMask fox icon is loaded from `https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg` (line 116 of `early-access.html`). Add `https://commons.wikimedia.org` to the CSP image-origin inventory or, preferably, review the icon's license and move an appropriately licensed copy into the repository. The MIYA mascot and other inspected local assets are served from the site origin. No external font provider was identified.
 
 **CSP next step:** capture a successful desktop-extension and MetaMask-mobile connection in browser network logs, enumerate every transitive `esm.sh` module and relay/RPC endpoint, then build and test a report-only policy first. Do not add a guessed restrictive CSP or self-host the MetaMask SDK until its package-specific license and redistribution terms are clarified in writing.
 
