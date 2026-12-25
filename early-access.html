@@ -114,7 +114,7 @@ async function initMetaMaskConnect(){
  return evmClient;
 }
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
-const formatMiya=raw=>new Intl.NumberFormat("tr-TR",{maximumFractionDigits:8}).format(Number(ethers.formatUnits(raw,8)))+" adet MIYA";
+const formatMiya=raw=>{const [whole,frac]=ethers.formatUnits(raw,8).split(".");const grouped=whole.replace(/\B(?=(\d{3})+(?!\d))/g,".");const decimals=(frac||"").replace(/0+$/,"");return grouped+(decimals?","+decimals:"")+" adet MIYA";};
 const failText=e=>e&&e.code===4001?(lang==="tr"?"İşlem cüzdanda iptal edildi.":"The wallet request was cancelled."):((e&& (e.shortMessage||e.reason||e.message))|| (lang==="tr"?"İşlem tamamlanamadı.":"The transaction could not be completed."));
 const amount=()=>{const v=$("purchase-amount").value.trim();if(!v||!Number.isFinite(Number(v))||Number(v)<=0)throw new Error(lang==="tr"?"Harcamak istediğin USDT tutarını gir.":"Enter the USDT amount you want to spend.");return ethers.parseUnits(v,18);};
 const disable=(b)=>{$("buy-miya").disabled=b;};
