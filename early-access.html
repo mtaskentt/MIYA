@@ -62,10 +62,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <section class="panel wrap" aria-label="MIYA satın alma">
 <h2 style="display:none">MIYA</h2>
 <div class="small" id="wallet-status" style="text-align:center;margin-bottom:10px">Cüzdan bağlı değil</div><span id="network-status" hidden></span><span id="inventory-status" hidden></span>
-<label class="field-label" for="purchase-amount" data-en="USDT amount to spend" data-tr="Harcamak istediğin USDT tutarı">Harcamak istediğin USDT tutarı</label>
-<input id="purchase-amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Örn. 10">
+<input id="purchase-amount" aria-label="USDT tutarı" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="10 USDT">
 <div class="details">
-<div class="detail"><strong id="quote-output">— MIYA</strong><span data-en="Estimated MIYA you receive" data-tr="Alacağın tahmini MIYA miktarı">Alacağın tahmini MIYA miktarı</span></div>
+<div class="detail"><strong id="quote-output">— adet MIYA</strong><span data-en="MIYA you will receive" data-tr="Cüzdanına geçecek net MIYA adedi">Cüzdanına geçecek net MIYA adedi</span></div>
 <div class="detail"><strong>0.00001 USDT</strong><span data-en="Price per MIYA" data-tr="1 MIYA sabit fiyatı">1 MIYA sabit fiyatı</span></div>
 </div>
 <div class="actions">
