@@ -50,7 +50,7 @@ A separate Hardhat fork test now targets the deployed BSC addresses above and is
 - Use a funded BSC-USD liquidity-pair address as the simulated buyer, approve 20 BSC-USD, and execute a 20 BSC-USD purchase.
 - Verify 2,000,000 MIYA reaches the buyer, 20 BSC-USD reaches the treasury, the purchase allowance falls by the exact MIYA amount, and at least 15B MIYA remains in the treasury.
 
-The test is deliberately skipped in ordinary local runs unless `BSC_RPC_URL` is configured. GitHub Actions has a separate fork-test job; add a repository Actions secret named `BSC_RPC_URL` containing a BSC mainnet read RPC endpoint to enable it. The fork test has been added to source, but it has **not yet run** against live BSC state. The simulated impersonation and approvals occur only on the local fork and do not send mainnet transactions.
+The test is deliberately skipped in ordinary local runs unless `BSC_RPC_URL` is configured. GitHub Actions has a separate fork-test job that uses the official public BNB Chain endpoint `https://bsc-dataseed.bnbchain.org` by default; an optional repository Actions secret named `BSC_RPC_URL` can override it with a preferred BSC mainnet read RPC endpoint. The fork test has been added to source, but it has **not yet run** against live BSC state. The simulated impersonation and approvals occur only on the local fork and do not send mainnet transactions.
 
 ## Release decision
 
