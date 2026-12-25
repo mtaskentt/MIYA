@@ -10,6 +10,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
+      - "early-access.html"
+      - "scripts/**"
       - ".github/workflows/contract-compile.yml"
   pull_request:
     paths:
@@ -18,6 +20,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "hardhat.config.js"
+      - "early-access.html"
+      - "scripts/**"
       - ".github/workflows/contract-compile.yml"
   workflow_dispatch:
 
@@ -44,3 +48,35 @@ jobs:
 
       - name: Run local contract tests
         run: npm test
+
+      - name: Check MIYA purchase page safety and JavaScript syntax
+        run: npm run test:ui
+
+      - name: Upload direct-purchase deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: miya-direct-purchase-artifact
+          path: artifacts/contracts/MIYADirectPurchase.sol/MIYADirectPurchase.json
+          if-no-files-found: error
+          retention-days: 7
+
+  bsc-fork-integration:
+    runs-on: ubuntu-latest
+    env:
+      # Mainnet-fork testing is opt-in and requires a dedicated archive RPC secret.
+      RUN_BSC_FORK_TEST: ${{ secrets.BSC_ARCHIVE_RPC_URL != '' && 'true' || 'false' }}
+      BSC_RPC_URL: ${{ secrets.BSC_ARCHIVE_RPC_URL }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run deployed-contract BSC fork integration test
+        run: npm run test:bsc-fork
