@@ -107,6 +107,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </div>
 <div class="actions">
 <button class="action secondary connect-wallet-btn" id="connect-wallet" type="button"><img class="metamask-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg" alt="" aria-hidden="true"><span id="connect-label" data-en="Connect with MetaMask" data-tr="MetaMask ile Bağla">MetaMask ile Bağla</span></button>
+<button class="action secondary" id="disconnect-wallet" type="button" hidden data-en="Disconnect wallet" data-tr="Bağlantıyı Kes">Bağlantıyı Kes</button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
 
 </div>
@@ -276,6 +277,7 @@ async function connect(){
    miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
    $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
    $("connect-label").textContent=lang==="tr"?"Cüzdan bağlı ✓":"Wallet connected ✓";
+   $("disconnect-wallet").hidden=false;
    walletProvider.removeListener?.("chainChanged",handleWalletChain);
    walletProvider.removeListener?.("accountsChanged",handleWalletAccounts);
    walletProvider.on?.("chainChanged",handleWalletChain);
@@ -285,12 +287,48 @@ async function connect(){
  })().finally(()=>{connectPromise=null;walletDiag("connect-finished");});
  return connectPromise;
 }
+function clearWalletSession(){
+ if(walletProvider){
+  walletProvider.removeListener?.("chainChanged",handleWalletChain);
+  walletProvider.removeListener?.("accountsChanged",handleWalletAccounts);
+ }
+ verified=false;account=null;provider=null;signer=null;sale=null;payment=null;miya=null;walletProvider=null;
+ disable(true);
+ $("wallet-status").textContent="Cüzdan bağlı değil";
+ $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
+ $("disconnect-wallet").hidden=true;
+ $("network-status").textContent="";
+ $("quote-output").textContent="0 adet";
+}
+async function disconnectWallet(){
+ const button=$("disconnect-wallet");
+ button.disabled=true;
+ try{
+  if(!walletProvider)throw new Error("Aktif MetaMask bağlantısı bulunamadı.");
+  await walletProvider.request({method:"wallet_revokePermissions",params:[{eth_accounts:{}}]});
+  const remaining=await walletProvider.request({method:"eth_accounts"});
+  if(remaining&&remaining.length)throw new Error("MetaMask bağlantıyı kaldırmadı. MetaMask içindeki İzinler bölümünden MIYA bağlantısını kes.");
+  clearWalletSession();
+  say("MIYA cüzdan bağlantısı kesildi. Bu işlem token harcama izinlerini kaldırmaz.","MIYA wallet connection disconnected. This does not revoke token spending approvals.","good");
+  walletDiag("disconnect-success");
+ }catch(e){
+  const msg=String(e&&(e.message||e.code)||"");
+  if(e&&e.code===4001){
+   say("Bağlantıyı kesme isteği MetaMask'ta iptal edildi.","The disconnect request was cancelled in MetaMask.","bad");
+  }else{
+   say("Bu MetaMask sürümü bağlantıyı sayfa içinden kesemedi. MetaMask menüsü → İzinler → MIYA → Bağlantıyı Kes yolunu kullan.","This MetaMask version could not disconnect from the page. Use MetaMask menu → Permissions → MIYA → Disconnect.","bad");
+  }
+  walletDiag("disconnect-error",msg.slice(0,120));
+ }finally{
+  button.disabled=false;
+ }
+}
 function handleWalletChain(){verified=false;disable(true);say("Ağ değişti. Bağlantı ve sözleşme yeniden kontrol ediliyor…","Network changed. Rechecking wallet and contract…");connectSilently();}
 function handleWalletAccounts(){verified=false;disable(true);connectSilently();}
 async function connectSilently(){
  try{
   const accounts=await walletProvider.request({method:"eth_accounts"});
-  if(!accounts||!accounts.length){account=null;provider=null;signer=null;disable(true);$("wallet-status").textContent="Cüzdan bağlı değil";$("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";return;}
+  if(!accounts||!accounts.length){clearWalletSession();return;}
   provider=new ethers.BrowserProvider(walletProvider);
   signer=await provider.getSigner();
   account=await signer.getAddress();
@@ -348,6 +386,7 @@ async function buy(){
  }catch(e){say(failText(e),failText(e),"bad");}
 }
 $("connect-wallet").addEventListener("click",connect);
+$("disconnect-wallet").addEventListener("click",disconnectWallet);
 $("buy-miya").addEventListener("click",buy);
 $("purchase-amount").addEventListener("input",()=>{if(!$("purchase-amount").value.trim()||Number($("purchase-amount").value)<=0){$("quote-output").textContent="0 adet";disable(true);return;}if(account)refresh();});
 $("langToggle").addEventListener("click",()=>{
