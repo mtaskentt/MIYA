@@ -214,14 +214,27 @@ function clearWalletUI(){
  $("transaction-link").hidden=true;
 }
 async function disconnect(){
- try{
-  $("connect-wallet").disabled=true;
-  say("Cüzdan bağlantısı kapatılıyor…","Disconnecting wallet…");
-  if(evmClient)await evmClient.disconnect();
-  clearWalletUI();
-  say("Cüzdan bağlantısı kapatıldı.","Wallet disconnected.","good");
- }catch(e){say(failText(e),failText(e),"bad");}
- finally{$("connect-wallet").disabled=false;}
+ $("connect-wallet").disabled=true;
+ clearWalletUI();
+ say("Cüzdan bağlantısı bu sayfada kapatıldı.","Wallet disconnected on this page.","good");
+ $("connect-wallet").disabled=false;
+}
+async function useAccounts(accounts){
+ if(!accounts||!accounts.length){clearWalletUI();return;}
+ const chain=await walletProvider.request({method:"eth_chainId"});
+ if(chain!==CHAIN){
+  try{await walletProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
+  catch(e){throw new Error("MetaMask ağını BNB Smart Chain (56) olarak değiştir.");}
+ }
+ provider=new ethers.BrowserProvider(walletProvider);
+ signer=await provider.getSigner(accounts[0]);
+ account=await signer.getAddress();
+ sale=new ethers.Contract(SALE,SALE_ABI,signer);
+ payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
+ miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
+ $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
+ $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
+ await refresh();
 }
 async function connect(){
  if(connectRequest)return;
@@ -248,20 +261,7 @@ async function connect(){
    return;
   }
   if(!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
-  const chain=await walletProvider.request({method:"eth_chainId"});
-  if(chain!==CHAIN){
-   try{await walletProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
-   catch(e){throw new Error("MetaMask ağını BNB Smart Chain (56) olarak değiştir.");}
-  }
-  provider=new ethers.BrowserProvider(walletProvider);
-  signer=await provider.getSigner(accounts[0]);
-  account=await signer.getAddress();
-  sale=new ethers.Contract(SALE,SALE_ABI,signer);
-  payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
-  miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
-  $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-  $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
-  await refresh();
+  await useAccounts(accounts);
  }catch(e){say(failText(e),failText(e),"bad");}
  finally{connectRequest=false;$("connect-wallet").disabled=false;}
 }
@@ -323,12 +323,17 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
- // Only MetaMask's in-app browser provides the injected wallet provider.
- // No external wallet SDK or redirect is used.
+ // MetaMask's in-app browser injects the provider. Restore an already-authorized
+ // session quietly; request permission only after the user taps Connect.
  const eth=window.ethereum;
- const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:null);
+ walletProvider=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:eth||null);
  $("connect-wallet").disabled=false;
  $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
+ if(walletProvider){
+  walletProvider.request({method:"eth_accounts"}).then(accounts=>useAccounts(accounts)).catch(()=>{});
+  walletProvider.on?.("chainChanged",chainId=>{if(account){provider=new ethers.BrowserProvider(walletProvider);refresh();}});
+  walletProvider.on?.("accountsChanged",accounts=>{if(!accounts.length){clearWalletUI();}else{useAccounts(accounts).catch(e=>say(failText(e),failText(e),"bad"));}});
+ }
 ;;
 })();
 </script>
