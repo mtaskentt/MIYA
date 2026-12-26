@@ -87,6 +87,7 @@ Henüz MetaMask bağlantısı istenmedi.</pre>
    report("AŞAMA 2/4 — Kütüphane yüklendi. MetaMask istemcisi oluşturuluyor…","gold");
    const client=await module.createEVMClient({
     dapp:{name:"MIYA Wallet Diagnostic",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
+    ui:{preferExtension:false},
     mobile:{preferredOpenLink:link=>{
      openLinkCalled=true;
      report("AŞAMA 3/4 — MetaMask uygulamasına geçiş bağlantısı çağrıldı. Yeni sekme açılıyor…","gold");
