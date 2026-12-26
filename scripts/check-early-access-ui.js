@@ -35,8 +35,8 @@ assert.match(html, /window\.location\.href="https:\/\/link\.metamask\.io\/dapp\/
 assert.ok(html.includes('walletProvider.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "MetaMask handoff must mark the return visit to avoid looping");
 assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){'), "The MetaMask app return must automatically request the wallet connection");
-assert.ok(html.includes('window.ethereum.on("chainChanged",()=>window.location.reload())'), "Chain changes must refresh the connected wallet state");
-assert.ok(html.includes('window.ethereum.on("accountsChanged",()=>window.location.reload())'), "Account changes must refresh the connected wallet state");
+assert.ok(html.includes('walletProvider.on?.("chainChanged",handleWalletChain)'), "The selected MetaMask provider must refresh network state without reloading the page");
+assert.ok(html.includes('walletProvider.on?.("accountsChanged",handleWalletAccounts)'), "The selected MetaMask provider must refresh account state without reloading the page");
 assert.ok(html.includes("wallet_switchEthereumChain"), "Wallet flow must offer switching to BNB Smart Chain");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
@@ -59,7 +59,7 @@ assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Bu
 
 
 assert.ok(html.includes('window.location.href="https://link.metamask.io/dapp/'), "Android Chrome must open the official MetaMask app handoff after the user taps Connect");
-assert.ok(html.includes("walletProvider=window.ethereum;"), "The MetaMask app must provide the wallet connection directly");
+assert.match(html, /walletProvider=await waitForMetaMask\(12000\)/, "The connection flow must wait for the injected MetaMask provider");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
 assert.ok(html.includes('history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)'), "The handoff marker must be removed from the visible URL");
 assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))'), "The automatic connection request must only run on a mobile handoff return");
@@ -67,3 +67,20 @@ assert.ok(!html.includes("connectRequest") && !html.includes("toggleWallet") && 
 assert.ok(!html.includes("wallet-connect-v2") && !html.includes("wallet-diagnostic"), "Experimental wallet test pages must not be referenced by the live purchase page");
 
 console.log("MIYA purchase page and clean MetaMask handoff checks passed.");
+
+assert.match(html, /function findMetaMaskProvider\(\)/, "MetaMask provider discovery must select MetaMask when multiple providers are injected");
+assert.match(html, /ethereum#initialized/, "Wallet readiness must listen for late provider injection");
+assert.match(html, /setInterval\(check,250\)/, "Wallet readiness must retry provider detection for delayed injection");
+assert.match(html, /waitForMetaMask\(20000\)/, "Mobile handoff return must wait for MetaMask provider readiness");
+assert.match(html, /let connectPromise=null/, "Duplicate wallet connection requests must be serialized");
+assert.match(html, /connectSilently\(\)/, "Account and network changes must reconcile wallet state without a full page reload");
+assert.match(html, /walletProvider\.on\?\.\("chainChanged",handleWalletChain\)/, "Selected MetaMask provider must own network listeners");
+assert.match(html, /walletProvider\.on\?\.\("accountsChanged",handleWalletAccounts\)/, "Selected MetaMask provider must own account listeners");
+assert.match(html, /if\(connectPromise\)return connectPromise/, "Repeated taps must reuse the active connection request");
+assert.doesNotMatch(html, /window\.ethereum\.on\("chainChanged",\(\)=>window\.location\.reload\(\)\)/, "Wallet changes must not force a full page reload");
+
+const pagesBuild = fs.readFileSync("scripts/prepare-pages.js", "utf8");
+assert.match(pagesBuild, /"wallet-check\.html"/, "The explicit read-only wallet test page may remain public");
+assert.doesNotMatch(pagesBuild, /"wallet-connect-test\.html"|"wallet-legacy-test\.html"/, "Experimental legacy wallet test pages must not be included in the Pages artifact");
+assert.match(pagesBuild, /const publicFiles = \[/, "Pages deployment must use an explicit public-file allowlist");
+assert.match(html, /const walletDiag=\(event,detail=""\)=>/, "Wallet flow must provide diagnostic event logging without exposing wallet addresses");
