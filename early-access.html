@@ -152,6 +152,7 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
+const walletDiag=(event,detail="")=>{try{console.info("[MIYA wallet]",event,detail);}catch(_){}};
 let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider;
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
@@ -207,9 +208,13 @@ function findMetaMaskProvider(){
  const injected=window.ethereum;
  if(!injected)return null;
  if(Array.isArray(injected.providers)){
-  return injected.providers.find(item=>item&&item.isMetaMask&&typeof item.request==="function")||null;
+  const found=injected.providers.find(item=>item&&item.isMetaMask&&typeof item.request==="function")||null;
+  if(found)walletDiag("provider-found","MetaMask selected from multiple injected providers");
+  return found;
  }
- return injected.isMetaMask===false?null:injected;
+ if(injected.isMetaMask===false)return null;
+ walletDiag("provider-found","Single injected provider selected");
+ return injected;
 }
 function waitForMetaMask(timeoutMs=12000){
  const existing=findMetaMaskProvider();
@@ -224,9 +229,9 @@ function waitForMetaMask(timeoutMs=12000){
    window.removeEventListener("ethereum#initialized",check);
    resolve(value);
   };
-  const check=()=>{const found=findMetaMaskProvider();if(found)finish(found);};
+  const check=()=>{const found=findMetaMaskProvider();if(found){walletDiag("provider-ready","MetaMask provider became available");finish(found);}};
   const poll=setInterval(check,250);
-  const timeout=setTimeout(()=>finish(null),timeoutMs);
+  const timeout=setTimeout(()=>{walletDiag("provider-timeout","MetaMask provider was not ready before timeout");finish(null);},timeoutMs);
   window.addEventListener("ethereum#initialized",check,{once:false});
   check();
  });
@@ -235,6 +240,7 @@ let connectPromise=null;
 async function connect(){
  if(connectPromise)return connectPromise;
  connectPromise=(async()=>{
+  walletDiag("connect-start");
   walletProvider=await waitForMetaMask(12000);
   if(!walletProvider){
    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
@@ -248,6 +254,7 @@ async function connect(){
    throw new Error("MetaMask sağlayıcısı bulunamadı. MetaMask'i açıp sayfayı yenile.");
   }
   try{
+   walletDiag("account-permission-requested");
    const accounts=await walletProvider.request({method:"eth_requestAccounts"});
    if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
    let chain=await walletProvider.request({method:"eth_chainId"});
@@ -270,8 +277,8 @@ async function connect(){
    walletProvider.on?.("chainChanged",handleWalletChain);
    walletProvider.on?.("accountsChanged",handleWalletAccounts);
    await refresh();
-  }catch(e){say(failText(e),failText(e),"bad");}
- })().finally(()=>{connectPromise=null;});
+  }catch(e){walletDiag("connect-error",String(e&&(e.code??e.message)||"unknown"));say(failText(e),failText(e),"bad");}
+ })().finally(()=>{connectPromise=null;walletDiag("connect-finished");});
  return connectPromise;
 }
 function handleWalletChain(){verified=false;disable(true);say("Ağ değişti. Bağlantı ve sözleşme yeniden kontrol ediliyor…","Network changed. Rechecking wallet and contract…");connectSilently();}
