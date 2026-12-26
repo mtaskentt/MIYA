@@ -58,12 +58,12 @@ assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purc
 assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Buy button must not be gated by a risk acknowledgement checkbox");
 
 
-assert.match(html, /window\\.location\\.href="https:\\/\\/link\\.metamask\\.io\\/dapp\\//, "Android Chrome must open the official MetaMask app handoff after the user taps Connect");
-assert.match(html, /walletProvider=window\\.ethereum/, "The MetaMask app must provide the wallet connection directly");
-assert.match(html, /handoff\\.searchParams\\.set\\("mm-opened","1"\\)/, "The app handoff must mark the return visit");
-assert.match(html, /history\\.replaceState\\(null,"",cleanUrl\\.pathname\\+cleanUrl\\.search\\+cleanUrl\\.hash\\)/, "The handoff marker must be removed from the visible URL");
-assert.match(html, /if\\(handoff && \\/Android\\|iPhone\\|iPad\\|iPod\\/i\\.test\\(navigator\\.userAgent\\)\\)/, "The automatic connection request must only run on a mobile handoff return");
-assert.doesNotMatch(html, /connectRequest|toggleWallet|useAccounts|@metamask\\/connect-evm|createEVMClient/, "The live page must contain only the direct MetaMask provider flow");
-assert.doesNotMatch(html, /wallet-connect-v2|wallet-diagnostic/, "Experimental wallet test pages must not be referenced by the live purchase page");
+assert.ok(html.includes('window.location.href="https://link.metamask.io/dapp/'), "Android Chrome must open the official MetaMask app handoff after the user taps Connect");
+assert.ok(html.includes("walletProvider=window.ethereum;"), "The MetaMask app must provide the wallet connection directly");
+assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
+assert.ok(html.includes('history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)'), "The handoff marker must be removed from the visible URL");
+assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))'), "The automatic connection request must only run on a mobile handoff return");
+assert.ok(!html.includes("connectRequest") && !html.includes("toggleWallet") && !html.includes("useAccounts") && !html.includes("@metamask/connect-evm") && !html.includes("createEVMClient"), "The live page must contain only the direct MetaMask provider flow");
+assert.ok(!html.includes("wallet-connect-v2") && !html.includes("wallet-diagnostic"), "Experimental wallet test pages must not be referenced by the live purchase page");
 
 console.log("MIYA purchase page and clean MetaMask handoff checks passed.");
