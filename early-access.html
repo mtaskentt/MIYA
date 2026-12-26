@@ -152,7 +152,7 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,connectRequest=false;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,connectRequest=false,walletInitReady=false;
 async function initMetaMaskConnect(){
  if(evmClient)return evmClient;
  if(!evmClientPromise){
@@ -161,6 +161,7 @@ async function initMetaMaskConnect(){
    evmClient=await createEVMClient({
     dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
     mobile:{useDeeplink:true},
+    ui:{preferExtension:false},
     api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
    });
    walletProvider=evmClient.getProvider();
@@ -260,6 +261,8 @@ async function connect(){
  $("connect-wallet").disabled=true;
  try{
   say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
+  // The MetaMask client is initialized before the click. Never await SDK initialization
+  // inside this user gesture, because Android Chrome can lose the app handoff.
   // Prefer the same direct EIP-1193 provider flow used by the working PR #35 test.
   // Only use MetaMask Connect EVM when this browser does not inject a wallet provider.
   const injected=(()=> {
@@ -273,8 +276,8 @@ async function connect(){
    walletProvider=injected;
    accounts=await injected.request({method:"eth_requestAccounts"});
   }else{
-   const client=evmClient||await initMetaMaskConnect();
-   const result=await client.connect({chainIds:[CHAIN]});
+   if(!walletInitReady||!evmClient)throw new Error("MetaMask bağlantısı henüz hazırlanıyor. Birkaç saniye sonra tekrar dene.");
+   const result=await evmClient.connect({chainIds:[CHAIN]});
    accounts=result?.accounts||[];
   }
   if(!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
@@ -353,29 +356,45 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
-// Restore an already-authorized injected wallet without initializing an SDK on page load.
-// If no provider is injected, MetaMask Connect is initialized only after the user taps Connect.
+// Prepare the MetaMask Connect client before the visitor taps Connect.
+// This preserves the real user gesture for client.connect() on Android Chrome.
 (async()=>{
  try{
   const eth=window.ethereum;
   const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:(eth||null));
-  if(!injected)return;
-  walletProvider=injected;
-  const accounts=await walletProvider.request({method:"eth_accounts"});
-  if(accounts&&accounts.length){
-   const chain=await walletProvider.request({method:"eth_chainId"});
-   if(chain!==CHAIN)return;
-   provider=new ethers.BrowserProvider(walletProvider);
-   signer=await provider.getSigner(accounts[0]);
-   account=await signer.getAddress();
-   sale=new ethers.Contract(SALE,SALE_ABI,signer);
-   payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
-   miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
-   $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-   $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
-   await refresh();
+  if(injected){
+   walletProvider=injected;
+   const accounts=await walletProvider.request({method:"eth_accounts"});
+   if(accounts&&accounts.length){
+    const chain=await walletProvider.request({method:"eth_chainId"});
+    if(chain===CHAIN){
+     provider=new ethers.BrowserProvider(walletProvider);
+     signer=await provider.getSigner(accounts[0]);
+     account=await signer.getAddress();
+     sale=new ethers.Contract(SALE,SALE_ABI,signer);
+     payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
+     miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
+     $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
+     $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
+     await refresh();
+    }
+   }
+   walletInitReady=true;
+  }else{
+   $("connect-wallet").disabled=true;
+   $("connect-label").textContent=lang==="tr"?"Cüzdan hazırlanıyor…":"Preparing wallet…";
+   await initMetaMaskConnect();
+   walletInitReady=true;
+   $("connect-wallet").disabled=false;
+   $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
+   say("MetaMask bağlantısı hazır. Cüzdanını bağlayabilirsin.","MetaMask connection is ready. You can connect your wallet.","good");
   }
- }catch(e){/* The user can still start a fresh connection from the button. */}
+ }catch(e){
+  walletInitReady=false;
+  $("connect-wallet").disabled=false;
+  $("connect-label").textContent=lang==="tr"?"Tekrar dene — MetaMask":"Retry — MetaMask";
+  say("MetaMask hazırlanamadı: "+failText(e),"MetaMask could not initialize: "+failText(e),"bad");
+ }
 })();
 })();
 </script>
