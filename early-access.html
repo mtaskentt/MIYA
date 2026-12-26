@@ -161,7 +161,7 @@ function findMetaMaskProvider(){
  return null;
 }
 function openMetaMaskDapp(){
- const dappUrl=location.href.replace(/^https?:\\/\\//,"");
+ const dappUrl=location.href.replace(/^https?:\/\//,"");
  location.href="https://link.metamask.io/dapp/"+dappUrl;
 }
 function attachProviderListeners(){
