@@ -152,39 +152,7 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,evmClient,evmClientPromise,walletProvider,connectRequest=false,walletInitReady=false;
-async function initMetaMaskConnect(){
- if(evmClient)return evmClient;
- if(!evmClientPromise){
-  evmClientPromise=(async()=>{
-   const {createEVMClient}=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
-   evmClient=await createEVMClient({
-    dapp:{name:"MIYA",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
-    mobile:{useDeeplink:true},
-    ui:{preferExtension:false},
-    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
-   });
-   walletProvider=evmClient.getProvider();
-   walletProvider.on?.("chainChanged",chainId=>{
-    if(chainId!==CHAIN){
-     $("network-status").textContent="Yanlış ağ";
-     disable(true);
-     if(account)say("Ağ değişti. İşlem yapmadan önce BNB Smart Chain ağına dön.","Network changed. Switch back to BNB Smart Chain before continuing.","bad");
-    }else if(account){refresh();}
-   });
-   walletProvider.on?.("accountsChanged",accounts=>{
-    if(!accounts||!accounts.length){clearWalletUI();}
-    else if(account&&accounts[0].toLowerCase()!==account.toLowerCase()){
-     clearWalletUI();
-     say("Cüzdan hesabı değişti. Yeni hesabı bağlamak için düğmeye tekrar bas.","Wallet account changed. Tap Connect to use the new account.");
-    }
-   });
-   return evmClient;
-  })();
-  evmClientPromise.catch(()=>{evmClientPromise=null;evmClient=null;walletProvider=null;});
- }
- return evmClientPromise;
-}
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider,connectRequest=false;
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
 const failText=e=>{
@@ -276,8 +244,7 @@ async function connect(){
    walletProvider=injected;
    accounts=await injected.request({method:"eth_requestAccounts"});
   }else{
-   // Open this same sale page inside MetaMask's built-in browser.
-   window.location.href="https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/early-access.html";
+   say("Bu sayfayı MetaMask uygulamasının Tarayıcı bölümünde açıp yeniden MetaMask ile Bağla düğmesine bas.","Open this page in MetaMask's Browser tab, then tap Connect with MetaMask again.","bad");
    return;
   }
   if(!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
@@ -356,38 +323,13 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
- // MetaMask in-app browser injects the wallet provider. In Chrome,
- // keep the button ready; its click opens this page inside MetaMask.
- (async()=>{
-  try{
-   const eth=window.ethereum;
-   const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:null);
-   if(injected){
-    walletProvider=injected;
-    const accounts=await walletProvider.request({method:"eth_accounts"});
-    if(accounts&&accounts.length){
-     const chain=await walletProvider.request({method:"eth_chainId"});
-     if(chain===CHAIN){
-      provider=new ethers.BrowserProvider(walletProvider);
-      signer=await provider.getSigner(accounts[0]);
-      account=await signer.getAddress();
-      sale=new ethers.Contract(SALE,SALE_ABI,signer);
-      payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
-      miya=new ethers.Contract(MIYA,TOKEN_ABI,provider);
-      $("wallet-status").textContent=account.slice(0,6)+"…"+account.slice(-4);
-      $("connect-label").textContent=lang==="tr"?"Bağlantıyı Kes":"Disconnect wallet";
-      await refresh();
-     }
-    }
-   }
-   $("connect-wallet").disabled=false;
-   if(!account)$("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
-  }catch(e){
-   $("connect-wallet").disabled=false;
-   $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
-   say(failText(e),failText(e),"bad");
-  }
- })();;
+ // Only MetaMask's in-app browser provides the injected wallet provider.
+ // No external wallet SDK or redirect is used.
+ const eth=window.ethereum;
+ const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:null);
+ $("connect-wallet").disabled=false;
+ $("connect-label").textContent=injected?(lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask"):(lang==="tr"?"MetaMask Tarayıcısında Aç":"Open in MetaMask Browser");
+;;
 })();
 </script>
 </body>
