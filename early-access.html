@@ -118,7 +118,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </main>
 <footer><div class="wrap foot"><span>© 2026 MIYA</span><a href="index.html" data-en="MIYA homepage" data-tr="MIYA ana sayfası">MIYA ana sayfası</a></div></footer>
 <script src="vendor/ethers-6.18.0.umd.min.js"></script>
-<script>
+<script type="module">
+import { createEVMClient } from "https://cdn.jsdelivr.net/npm/@metamask/connect-evm@2.1.1/+esm";
 (()=>{
 "use strict";
 const SALE="0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e";
@@ -154,7 +155,7 @@ const TOKEN_ABI=[
 ];
 const $=id=>document.getElementById(id);
 const walletDiag=(event,detail="")=>{try{console.info("[MIYA wallet]",event,detail);}catch(_){}};
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider,evmClient,evmClientPromise;
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
 const failText=e=>{
@@ -205,66 +206,33 @@ async function refresh(){
   else{disable(false);say("Sözleşme ve bakiye kontrolleri başarılı. Satın almaya hazırsın.","Contract and balance checks passed. You are ready to buy.","good");}
  }catch(e){say(failText(e),failText(e),"bad");}
 }
-function findMetaMaskProvider(){
- const injected=window.ethereum;
- if(!injected)return null;
- if(Array.isArray(injected.providers)){
-  const found=injected.providers.find(item=>item&&item.isMetaMask&&typeof item.request==="function")||null;
-  if(found)walletDiag("provider-found","MetaMask selected from multiple injected providers");
-  return found;
+async function getEvmClient(){
+ if(!evmClientPromise){
+  evmClientPromise=createEVMClient({
+   dapp:{
+    name:"MIYA",
+    url:"https://mtaskentt.github.io/MIYA/early-access.html",
+    iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"
+   },
+   api:{supportedNetworks:{"0x38":"https://bsc-dataseed.bnbchain.org"}},
+   analytics:{enabled:false}
+  }).then(client=>{evmClient=client;return client;}).catch(error=>{evmClientPromise=null;throw error;});
  }
- if(injected.isMetaMask===false)return null;
- walletDiag("provider-found","Single injected provider selected");
- return injected;
-}
-function waitForMetaMask(timeoutMs=12000){
- const existing=findMetaMaskProvider();
- if(existing)return Promise.resolve(existing);
- return new Promise(resolve=>{
-  let settled=false;
-  const finish=value=>{
-   if(settled)return;
-   settled=true;
-   clearInterval(poll);
-   clearTimeout(timeout);
-   window.removeEventListener("ethereum#initialized",check);
-   resolve(value);
-  };
-  const check=()=>{const found=findMetaMaskProvider();if(found){walletDiag("provider-ready","MetaMask provider became available");finish(found);}};
-  const poll=setInterval(check,250);
-  const timeout=setTimeout(()=>{walletDiag("provider-timeout","MetaMask provider was not ready before timeout");finish(null);},timeoutMs);
-  window.addEventListener("ethereum#initialized",check,{once:false});
-  check();
- });
+ return evmClientPromise;
 }
 let connectPromise=null;
 async function connect(){
  if(connectPromise)return connectPromise;
  say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
- walletDiag("connect-button-clicked","Connect button handler reached");
+ walletDiag("connect-button-clicked","MetaMask Connect EVM flow started");
  connectPromise=(async()=>{
-  walletDiag("connect-start");
-  const isMobileBrowser=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isMobileBrowser){
-   walletProvider=findMetaMaskProvider();
-   if(!walletProvider){
-    say("MetaMask uygulaması açılıyor. Uygulamada MIYA sayfasını açıp bağlantıyı onayla.","Opening MetaMask. Open the MIYA page in the app and approve the connection.");
-    const handoff=new URL(location.href);
-    handoff.searchParams.set("mm-opened","1");
-    const target=handoff.host+handoff.pathname+handoff.search+handoff.hash;
-    walletDiag("mobile-handoff-start","No injected provider; opening the official MetaMask app link immediately");
-    window.location.href="https://link.metamask.io/dapp/"+target;
-    return;
-   }
-  }else{
-   walletProvider=await waitForMetaMask(12000);
-  }
-  if(!walletProvider)throw new Error("MetaMask sağlayıcısı bulunamadı. MetaMask'i açıp sayfayı yenile.");
   try{
-   walletDiag("account-permission-requested");
-   const accounts=await walletProvider.request({method:"eth_requestAccounts"});
-   if(!accounts||!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
-   let chain=await walletProvider.request({method:"eth_chainId"});
+   const client=await getEvmClient();
+   walletDiag("connect-requested","Requesting BNB Smart Chain wallet session");
+   const connection=await client.connect({chainIds:[CHAIN]});
+   if(!connection.accounts||!connection.accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
+   walletProvider=client.getProvider();
+   let chain=connection.chainId||await walletProvider.request({method:"eth_chainId"});
    if(chain!==CHAIN){
     try{await walletProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
     catch(e){throw new Error("MetaMask ağını BNB Smart Chain (56) olarak değiştir.");}
@@ -285,7 +253,10 @@ async function connect(){
    walletProvider.on?.("chainChanged",handleWalletChain);
    walletProvider.on?.("accountsChanged",handleWalletAccounts);
    await refresh();
-  }catch(e){walletDiag("connect-error",String(e&&(e.code??e.message)||"unknown"));say(failText(e),failText(e),"bad");}
+  }catch(e){
+   walletDiag("connect-error",String(e&&(e.code??e.message)||"unknown"));
+   say(failText(e),failText(e),"bad");
+  }
  })().finally(()=>{connectPromise=null;walletDiag("connect-finished");});
  return connectPromise;
 }
@@ -306,21 +277,14 @@ async function disconnectWallet(){
  const button=$("disconnect-wallet");
  button.disabled=true;
  try{
-  if(!walletProvider)throw new Error("Aktif MetaMask bağlantısı bulunamadı.");
-  await walletProvider.request({method:"wallet_revokePermissions",params:[{eth_accounts:{}}]});
-  const remaining=await walletProvider.request({method:"eth_accounts"});
-  if(remaining&&remaining.length)throw new Error("MetaMask bağlantıyı kaldırmadı. MetaMask içindeki İzinler bölümünden MIYA bağlantısını kes.");
+  if(!evmClient)throw new Error("Aktif MetaMask bağlantısı bulunamadı.");
+  await evmClient.disconnect();
   clearWalletSession();
   say("MIYA cüzdan bağlantısı kesildi. Bu işlem token harcama izinlerini kaldırmaz.","MIYA wallet connection disconnected. This does not revoke token spending approvals.","good");
   walletDiag("disconnect-success");
  }catch(e){
-  const msg=String(e&&(e.message||e.code)||"");
-  if(e&&e.code===4001){
-   say("Bağlantıyı kesme isteği MetaMask'ta iptal edildi.","The disconnect request was cancelled in MetaMask.","bad");
-  }else{
-   say("Bu MetaMask sürümü bağlantıyı sayfa içinden kesemedi. MetaMask menüsü → İzinler → MIYA → Bağlantıyı Kes yolunu kullan.","This MetaMask version could not disconnect from the page. Use MetaMask menu → Permissions → MIYA → Disconnect.","bad");
-  }
-  walletDiag("disconnect-error",msg.slice(0,120));
+  say(failText(e),failText(e),"bad");
+  walletDiag("disconnect-error",String(e&&(e.message||e.code)||"").slice(0,120));
  }finally{
   button.disabled=false;
  }
@@ -397,16 +361,8 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
-const handoff=new URLSearchParams(location.search).get("mm-opened")==="1";
-if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
- waitForMetaMask(20000).then(found=>{
-  if(!found){say("MetaMask uygulamasına dönüş algılandı ancak sağlayıcı hazır değil. MIYA sayfasını MetaMask içinde yenile.","Returned from MetaMask, but the wallet provider is not ready. Reload MIYA inside MetaMask.","bad");return;}
-  const cleanUrl=new URL(location.href);
-  cleanUrl.searchParams.delete("mm-opened");
-  history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
-  connect();
- });
-}
+// MetaMask Connect manages mobile app handoff and session restoration.
+
 })();
 </script>
 </body>
