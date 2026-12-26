@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>MIYA — Cüzdan Bağlantı Testi</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1420;--panel:#172536;--line:#ffffff20;--text:#f4f6f8;--muted:#b2bdc8;--gold:#f4d2a8;--orange:#e8a66b;--green:#8bc7a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 5%,#d99b6320,transparent 34%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(680px,calc(100% - 28px));margin:40px auto}.brand{font-weight:950;letter-spacing:.2em;color:var(--gold)}h1{font-size:clamp(27px,6vw,40px);line-height:1.1;margin:18px 0 10px}.intro{color:var(--muted);margin:0 0 24px}
+.panel{padding:20px;border:1px solid #e8a66b55;border-radius:12px;background:linear-gradient(145deg,#1b2a3a,#111d2b 72%);box-shadow:0 18px 55px #0005}
+.status{padding:12px;border:1px solid var(--line);border-radius:7px;color:var(--muted);overflow-wrap:anywhere;margin:10px 0}
+button{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--orange);border-radius:7px;background:linear-gradient(135deg,#f0c18e,#d99556);color:#171d25;font-weight:900;font-size:15px;margin:7px 0;cursor:pointer}
+button.secondary{background:#ffffff08;color:var(--gold);border-color:#e8a66b77}
+button:disabled{opacity:.5;cursor:wait}
+small{color:var(--muted)}a{color:var(--gold)}.log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;font:12px/1.5 ui-monospace,monospace;background:#080e16;padding:12px;border-radius:7px;color:#cbd5df}
+.good{color:var(--green)}.bad{color:#f1a5a5}.foot{margin-top:18px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">MIYA</div>
+<h1>Cüzdan bağlantı testi</h1>
+<p class="intro">Bu sayfa yalnızca MetaMask bağlantısını ve BNB Smart Chain ağını test eder. Token satın almaz, işlem imzalamaz ve hiçbir varlık göndermez.</p>
+<section class="panel">
+<strong>Bağlantı durumu</strong>
+<div id="status" class="status" role="status" aria-live="polite">Cüzdan kontrol ediliyor…</div>
+<div id="account" class="status">Cüzdan: bağlı değil</div>
+<div id="network" class="status">Ağ: henüz kontrol edilmedi</div>
+<button id="connect" type="button">MetaMask cüzdanını bağla</button>
+<button id="open" class="secondary" type="button">MetaMask uygulamasında aç</button>
+<button id="disconnect" class="secondary" type="button" hidden>Bağlantıyı bu sayfadan kaldır</button>
+<p><small>Chrome'da MetaMask açılamazsa ikinci düğme MIYA test sayfasını MetaMask'in kendi tarayıcısında açar. Orada tekrar “Cüzdanını bağla” düğmesine bas.</small></p>
+</section>
+<h2>Teknik kayıt</h2>
+<div id="log" class="log">Test başlatıldı.</div>
+<p class="foot"><a href="early-access.html">Satın alma sayfasına dön</a> · Bu test sayfası satın alma işlemi yapmaz.</p>
+</main>
+<script>
+(() => {
+"use strict";
+const CHAIN_ID = "0x38";
+const DAPP_URL = "https://mtaskentt.github.io/MIYA/wallet-connect-test.html";
+const DEEPLINK = "https://link.metamask.io/dapp/" + DAPP_URL.replace(/^https?:\/\//, "");
+const $ = id => document.getElementById(id);
+let provider = null;
+let account = null;
+function log(message) {
+  const line = new Date().toLocaleTimeString() + "  " + message;
+  $("log").textContent = line + "\n" + $("log").textContent;
+}
+function status(message, kind) {
+  $("status").textContent = message;
+  $("status").className = "status" + (kind ? " " + kind : "");
+}
+function shortAddress(address) {
+  return address.slice(0, 6) + "…" + address.slice(-4);
+}
+function findProvider() {
+  if (window.ethereum && window.ethereum.isMetaMask) return window.ethereum;
+  if (window.ethereum && !window.ethereum.providers) return window.ethereum;
+  if (window.ethereum && Array.isArray(window.ethereum.providers)) {
+    return window.ethereum.providers.find(item => item.isMetaMask) || null;
+  }
+  return null;
+}
+async function updateNetwork() {
+  if (!provider) return;
+  const chainId = await provider.request({method:"eth_chainId"});
+  $("network").textContent = "Ağ: " + chainId + (chainId === CHAIN_ID ? " · BNB Smart Chain ✓" : " · BNB Smart Chain gerekli");
+  if (chainId !== CHAIN_ID) {
+    try {
+      await provider.request({method:"wallet_switchEthereumChain", params:[{chainId:CHAIN_ID}]});
+      const updated = await provider.request({method:"eth_chainId"});
+      $("network").textContent = "Ağ: " + updated + (updated === CHAIN_ID ? " · BNB Smart Chain ✓" : " · Ağ değiştirilemedi");
+      log("Ağ değiştirme isteği tamamlandı: " + updated);
+    } catch (error) {
+      log("Ağ değiştirme reddedildi veya başarısız: " + (error.message || error.code || "bilinmeyen hata"));
+      status("Cüzdan bağlandı. Devam etmek için MetaMask'te BNB Smart Chain ağını seç.", "bad");
+    }
+  }
+}
+async function connect() {
+  provider = findProvider();
+  if (!provider) {
+    status("Bu tarayıcı sekmesinde MetaMask sağlayıcısı bulunamadı. MetaMask uygulamasında açılıyor…");
+    log("Enjekte edilmiş MetaMask sağlayıcısı bulunamadı; resmî MetaMask dapp bağlantısı açılıyor.");
+    window.location.href = DEEPLINK;
+    return;
+  }
+  $("connect").disabled = true;
+  try {
+    status("MetaMask bağlantı izni bekleniyor…");
+    log("eth_requestAccounts çağrıldı.");
+    const accounts = await provider.request({method:"eth_requestAccounts"});
+    if (!accounts || !accounts.length) throw new Error("Hesap izni verilmedi.");
+    account = accounts[0];
+    $("account").textContent = "Cüzdan: " + shortAddress(account);
+    log("Cüzdan bağlandı: " + account);
+    await updateNetwork();
+    status("MetaMask bağlantısı başarılı.", "good");
+    $("disconnect").hidden = false;
+    provider.on?.("accountsChanged", handleAccounts);
+    provider.on?.("chainChanged", handleChain);
+  } catch (error) {
+    const message = error && (error.message || error.code) ? (error.message || String(error.code)) : "Bağlantı başarısız.";
+    status("Bağlantı tamamlanamadı: " + message, "bad");
+    log("Bağlantı hatası: " + message);
+  } finally {
+    $("connect").disabled = false;
+  }
+}
+function handleAccounts(accounts) {
+  account = accounts && accounts.length ? accounts[0] : null;
+  $("account").textContent = account ? "Cüzdan: " + shortAddress(account) : "Cüzdan: bağlı değil";
+  status(account ? "Cüzdan hesabı güncellendi." : "Cüzdan bağlantısı kapatıldı.");
+  log(account ? "Hesap değişti: " + account : "Hesap bağlantısı kaldırıldı.");
+}
+function handleChain(chainId) {
+  $("network").textContent = "Ağ: " + chainId + (chainId === CHAIN_ID ? " · BNB Smart Chain ✓" : " · BNB Smart Chain gerekli");
+  log("Ağ değişti: " + chainId);
+}
+$("connect").addEventListener("click", connect);
+$("open").addEventListener("click", () => {
+  log("MetaMask deeplink açılıyor: " + DEEPLINK);
+  window.location.href = DEEPLINK;
+});
+$("disconnect").addEventListener("click", () => {
+  account = null;
+  $("account").textContent = "Cüzdan: bağlı değil";
+  $("disconnect").hidden = true;
+  status("Bu sayfanın cüzdan görünümü sıfırlandı. MetaMask uygulama izni ayrıca devam edebilir.");
+  log("Yerel sayfa durumu sıfırlandı; uygulama içindeki site izinleri değiştirilmedi.");
+});
+provider = findProvider();
+if (provider) {
+  status("MetaMask bulundu. Bağlan düğmesine basarak izin ver.");
+  log("MetaMask sağlayıcısı sayfada algılandı.");
+  provider.request({method:"eth_accounts"}).then(accounts => {
+    if (accounts && accounts.length) {
+      account = accounts[0];
+      $("account").textContent = "Cüzdan: " + shortAddress(account);
+      log("Önceden izin verilmiş hesap algılandı.");
+      updateNetwork().catch(error => log("Ağ kontrolü hatası: " + error.message));
+    }
+  }).catch(error => log("Ön hesap kontrolü: " + (error.message || error.code)));
+} else {
+  status("Chrome sekmesinde MetaMask sağlayıcısı yok. MetaMask uygulamasında aç düğmesini kullan.");
+  log("MetaMask sağlayıcısı bu tarayıcı sekmesinde bulunamadı.");
+}
+})();
+</script>
+</body>
+</html>
