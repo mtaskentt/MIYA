@@ -32,9 +32,8 @@ assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI mus
 assert.ok(html.includes("async function initMetaMaskConnect()"), "Wallet flow must initialize the official MetaMask Connect EVM client");
 assert.ok(html.includes("@metamask/connect-evm@2.1.1"), "Wallet flow must use the pinned MetaMask Connect EVM package");
 assert.ok(html.includes("createEVMClient"), "Wallet flow must create a MetaMask Connect client");
-assert.ok(html.includes("mobile:{preferredOpenLink:link=>"), "Mobile deeplinks must use the configured MetaMask handoff callback");
-assert.ok(html.includes('window.open("about:blank","_blank")'), "Android Chrome must reserve a tab synchronously during the user tap");
-assert.ok(html.includes("pendingOpenWindow=null"), "The reserved handoff tab must be consumed once the deeplink is opened");
+assert.ok(html.includes('mobile:{preferredOpenLink:link=>{window.open(link,"_blank");}},'), "Mobile deeplinks must use the documented MetaMask Connect browser handoff");
+assert.ok(!html.includes("pendingOpenWindow"), "The handoff must not redirect a reserved about:blank tab");
 assert.ok(html.includes("evmClient.getProvider()"), "Wallet flow must use the provider supplied by MetaMask Connect");
 assert.ok(html.includes('client.connect({chainIds:[CHAIN]})'), "Wallet connection must request the BNB Smart Chain session");
 assert.ok(html.includes("evmClient.disconnect()"), "Wallet flow must support disconnecting the MetaMask Connect session");
