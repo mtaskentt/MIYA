@@ -3,8 +3,8 @@ const fs = require("node:fs");
 const allocation = require("../miya-allocation.json");
 
 const html = fs.readFileSync("early-access.html", "utf8");
-const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
-  .map((match) => match[1].replace(/^import\\s+\\{[^}]+\\}\\s+from\\s+["'][^"']+["'];?\\s*/m, ""))
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map((match) => match[1].replace(/^import\s+\{[^}]+\}\s+from\s+["'][^"']+["'];?\s*/m, ""))
   .filter((source) => source.trim().length > 0);
 
 assert.ok(scripts.length >= 1, "Expected the purchase wallet script");
