@@ -65,6 +65,20 @@ assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purc
 assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Buy button must not be gated by a risk acknowledgement checkbox");
 
 
+const connectV2 = fs.readFileSync("wallet-connect-v2.html", "utf8");
+const connectV2Scripts = [...connectV2.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+  .map((match) => match[1])
+  .filter((source) => source.trim().length > 0);
+assert.equal(connectV2Scripts.length, 1, "Expected one isolated clean MetaMask Connect script");
+for (const [index, source] of connectV2Scripts.entries()) {
+  assert.doesNotThrow(() => new Function(source), "MetaMask Connect v2 script " + (index + 1) + " must parse");
+}
+assert.match(connectV2, /@metamask\/connect-evm@2\.1\.1/, "Clean test must use the pinned official MetaMask Connect EVM package");
+assert.match(connectV2, /client\.connect\(\{ chainIds: \[CHAIN_ID\] \}\)/, "Connect must request BNB Smart Chain");
+assert.match(connectV2, /wallet-connect-v2\.html/, "Dapp metadata must use the isolated test URL");
+assert.doesNotMatch(connectV2, /eth_sendTransaction|personal_sign|approve\(|sale\.buy|const SALE/i, "Isolated test must not contain transaction, signature, approval, or sale logic");
+assert.match(fs.readFileSync("scripts/prepare-pages.js", "utf8"), /"wallet-connect-v2\.html"/, "The clean connection test must be included in the Pages allow-list");
+
 const diagnostic = fs.readFileSync("wallet-diagnostic.html", "utf8");
 const diagnosticScripts = [...diagnostic.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
