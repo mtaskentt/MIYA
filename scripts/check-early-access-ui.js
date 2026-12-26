@@ -38,7 +38,7 @@ assert.ok(html.includes("function attachProviderListeners()"), "Wallet flow must
 assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
 assert.ok(html.includes('walletProvider.on?.("accountsChanged",accounts=>{'), "Account changes and disconnects must be handled");
 assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
-assert.doesNotMatch(html, /@metamask\\/connect-evm/, "The old SDK runtime must not remain in the updated wallet flow");
+assert.ok(!html.includes("@metamask/connect-evm"), "The old SDK runtime must not remain in the updated wallet flow");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
