@@ -15,8 +15,7 @@ button{width:100%;min-height:48px;border:1px solid #e8a66b;background:#e8a66b;co
 button:disabled{opacity:.5}
 #stage{margin:16px 0 8px;padding:12px;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
 #log{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1420;border:1px solid var(--line);border-radius:6px;padding:12px;min-height:160px;font:12px/1.6 ui-monospace,monospace;color:#dbe2e9}
-.note{font-size:12px}
-.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
+.note{font-size:12px}.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -37,8 +36,29 @@ Henüz MetaMask bağlantısı istenmedi.</pre>
  const button=document.getElementById("start");
  const stage=document.getElementById("stage");
  const log=document.getElementById("log");
- let started=false,client=null,openLinkCalled=false;
+ let started=false,openLinkCalled=false,debugCaptureInstalled=false;
  const lines=["1. Sayfa hazır.","Henüz MetaMask bağlantısı istenmedi."];
+ function safeDebugValue(value){
+  let valueText;
+  try{valueText=typeof value==="string"?value:JSON.stringify(value);}catch(_){valueText=String(value);}
+  return String(valueText||"").replace(/https?:\/\/[^\s"'<>]+/gi,"[URL gizlendi]").replace(/wss?:\/\/[^\s"'<>]+/gi,"[WEBSOCKET URL gizlendi]").replace(/0x[a-f0-9]{40,}/gi,"[adres/veri gizlendi]").slice(0,500);
+ }
+ function installDebugCapture(){
+  if(debugCaptureInstalled)return;
+  debugCaptureInstalled=true;
+  for(const level of ["debug","info","warn","error"]){
+   const original=console[level]?.bind(console);
+   if(!original)continue;
+   console[level]=(...args)=>{
+    original(...args);
+    const message=args.map(safeDebugValue).join(" ");
+    if(/relay|transport|websocket|socket|timeout|timed out|connect|mwp|error|failed/i.test(message)){
+     lines.push(new Date().toLocaleTimeString()+" — SDK "+level.toUpperCase()+" — "+message);
+     log.textContent=lines.join("\n");
+    }
+   };
+  }
+ }
  function report(message,kind=""){
   lines.push(new Date().toLocaleTimeString()+" — "+message);
   log.textContent=lines.join("\n");
@@ -46,17 +66,26 @@ Henüz MetaMask bağlantısı istenmedi.</pre>
   stage.className=kind;
  }
  function errorText(error){
-  return "Hata: "+String(error?.name||"Error")+" | kod: "+String(error?.code??"yok")+" | "+String(error?.shortMessage||error?.message||error);
+  const details=[
+   "Hata: "+String(error?.name||"Error"),
+   "kod: "+String(error?.code??"yok"),
+   "rpcCode: "+String(error?.rpcCode??"yok"),
+   "mesaj: "+String(error?.shortMessage||error?.message||error),
+   "neden: "+String(error?.cause?.message||"yok")
+  ];
+  if(error?.stack)details.push("iz: "+String(error.stack).split("\n").slice(0,3).join(" | "));
+  return details.join(" | ");
  }
  button.addEventListener("click",async()=>{
   if(started)return;
   started=true;button.disabled=true;
+  installDebugCapture();
   try{
    report("AŞAMA 1/4 — MetaMask Connect kütüphanesi yükleniyor…","gold");
    const module=await import("https://esm.sh/@metamask/connect-evm@2.1.1");
    if(typeof module.createEVMClient!=="function")throw new Error("createEVMClient dışa aktarımı bulunamadı.");
    report("AŞAMA 2/4 — Kütüphane yüklendi. MetaMask istemcisi oluşturuluyor…","gold");
-   client=await module.createEVMClient({
+   const client=await module.createEVMClient({
     dapp:{name:"MIYA Wallet Diagnostic",url:location.href,iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"},
     mobile:{preferredOpenLink:link=>{
      openLinkCalled=true;
@@ -65,7 +94,8 @@ Henüz MetaMask bağlantısı istenmedi.</pre>
      lines.push("Tarayıcı window.open sonucu: "+(opened?"sekme nesnesi döndü":"null / engellenmiş olabilir"));
      log.textContent=lines.join("\n");
     }},
-    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}}
+    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.binance.org/"}},
+    debug:true
    });
    report("AŞAMA 3/4 — İstemci oluşturuldu. Bağlantı isteği gönderiliyor…","gold");
    const timer=setTimeout(()=>{
