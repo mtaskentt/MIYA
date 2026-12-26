@@ -29,22 +29,15 @@ assert.match(html, /chainId/, "Wallet flow must enforce the BNB Smart Chain netw
 assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
-assert.ok(html.includes("async function initMetaMaskConnect()"), "Wallet flow must initialize the official MetaMask Connect EVM client");
-assert.ok(html.includes("@metamask/connect-evm@2.1.1"), "Wallet flow must use the pinned MetaMask Connect EVM package");
-assert.ok(html.includes("createEVMClient"), "Wallet flow must create a MetaMask Connect client");
-assert.ok(html.includes("mobile:{useDeeplink:true}"), "Mobile browsers must use MetaMask Connect native deeplink transport");
-assert.ok(!html.includes("preferredOpenLink"), "Mobile browser deeplinks must not be overridden by a custom popup handoff");
-assert.ok(!html.includes("pendingOpenWindow"), "The handoff must not redirect a reserved about:blank tab");
-assert.ok(html.includes("evmClient.getProvider()"), "Wallet flow must use the provider supplied by MetaMask Connect");
-assert.ok(html.includes("evmClient.connect({chainIds:[CHAIN]})"), "Wallet connection must request the BNB Smart Chain session");
-assert.ok(html.includes("walletInitReady") && html.includes("if(!walletInitReady||!evmClient)"), "A pre-initialized client must be ready before the user gesture");
-assert.ok(html.includes("evmClient.disconnect()"), "Wallet flow must support disconnecting the MetaMask Connect session");
+assert.ok(!html.includes("@metamask/connect-evm"), "Live purchase page must not depend on an external MetaMask connection SDK");
+assert.ok(!html.includes("createEVMClient"), "Live purchase page must use MetaMask's injected provider directly");
+assert.ok(!html.includes("https://link.metamask.io/dapp/"), "The live page must not force a redirect into MetaMask's browser");
+assert.ok(html.includes('injected.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
+assert.ok(html.includes("MetaMask uygulamasının Tarayıcı bölümünde aç"), "Non-MetaMask browsers must be guided to open the page in MetaMask's built-in browser");
 assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
 assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
 assert.ok(html.includes('walletProvider.on?.("accountsChanged",accounts=>{'), "Account changes and disconnects must be handled");
 assert.ok(html.includes("wallet_switchEthereumChain"), "Wallet flow must offer switching to BNB Smart Chain");
-assert.ok(!html.includes("function findMetaMaskProvider()"), "Legacy injected-provider-only detection must not remain");
-assert.ok(!html.includes("https://link.metamask.io/dapp/"), "Legacy forced MetaMask in-app browser redirect must not remain");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
 assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/ethers/, "Browser ethers must not be loaded from a third-party CDN");
