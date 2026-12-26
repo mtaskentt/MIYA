@@ -59,7 +59,9 @@ assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Bu
 
 
 assert.ok(html.includes('window.location.href="https://link.metamask.io/dapp/'), "Android Chrome must open the official MetaMask app handoff after the user taps Connect");
-assert.match(html, /walletProvider=await waitForMetaMask\(12000\)/, "The connection flow must wait for the injected MetaMask provider");
+assert.match(html, /if\(isMobileBrowser\)\{\s*walletProvider=findMetaMaskProvider\(\);\s*if\(!walletProvider\)\{/, "Mobile browsers must hand off to MetaMask immediately when no provider is injected");
+assert.match(html, /else\{\s*walletProvider=await waitForMetaMask\(12000\);\s*\}/, "Desktop browsers may wait for a delayed injected MetaMask provider");
+assert.match(html, /mobile-handoff-start/, "The immediate mobile MetaMask handoff must be diagnosable");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
 assert.ok(html.includes('history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)'), "The handoff marker must be removed from the visible URL");
 assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))'), "The automatic connection request must only run on a mobile handoff return");
