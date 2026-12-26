@@ -29,15 +29,15 @@ assert.match(html, /chainId/, "Wallet flow must enforce the BNB Smart Chain netw
 assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");
 assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI must be used");
-assert.match(html, /function findMetaMaskProvider\\(\\)/, "Wallet flow must detect the injected MetaMask provider");
-assert.match(html, /window\\.ethereum/, "Wallet flow must use the browser-injected provider");
-assert.match(html, /location\\.href="https:\\/\\/link\\.metamask\\.io\\/dapp\\/"\\+dappUrl/, "Chrome fallback must use the official MetaMask dapp deeplink");
-assert.match(html, /eth_requestAccounts/, "Wallet connection must request explicit account permission");
-assert.match(html, /wallet_switchEthereumChain/, "Wallet flow must offer switching to BNB Smart Chain");
-assert.match(html, /function attachProviderListeners\\(\\)/, "Wallet flow must attach provider event listeners");
-assert.match(html, /walletProvider\\.on\\?\\.\\("chainChanged",chainId=>\\{/, "Chain changes must be handled without interrupting the connection flow");
-assert.match(html, /walletProvider\\.on\\?\\.\\("accountsChanged",accounts=>\\{/, "Account changes and disconnects must be handled");
-assert.match(html, /walletProvider\\.request\\(\\{method:"eth_accounts"\\}\\)/, "Previously authorized wallet sessions must be restored when available");
+assert.ok(html.includes("function findMetaMaskProvider()"), "Wallet flow must detect the injected MetaMask provider");
+assert.ok(html.includes("window.ethereum"), "Wallet flow must use the browser-injected provider");
+assert.ok(html.includes('location.href="https://link.metamask.io/dapp/"+dappUrl'), "Chrome fallback must use the official MetaMask dapp deeplink");
+assert.ok(html.includes("eth_requestAccounts"), "Wallet connection must request explicit account permission");
+assert.ok(html.includes("wallet_switchEthereumChain"), "Wallet flow must offer switching to BNB Smart Chain");
+assert.ok(html.includes("function attachProviderListeners()"), "Wallet flow must attach provider event listeners");
+assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
+assert.ok(html.includes('walletProvider.on?.("accountsChanged",accounts=>{'), "Account changes and disconnects must be handled");
+assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
 assert.doesNotMatch(html, /@metamask\\/connect-evm/, "The old SDK runtime must not remain in the updated wallet flow");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
