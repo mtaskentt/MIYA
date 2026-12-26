@@ -257,7 +257,15 @@ async function connect(){
    walletProvider=injected;
    accounts=await injected.request({method:"eth_requestAccounts"});
   }else{
-   say("Bu sayfayı MetaMask uygulamasının Tarayıcı bölümünde açıp yeniden MetaMask ile Bağla düğmesine bas.","Open this page in MetaMask's Browser tab, then tap Connect with MetaMask again.","bad");
+   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    say("MetaMask açılıyor. Bağlantıyı MetaMask uygulamasında onayla; MIYA satın alma ekranı otomatik açılacak.","Opening MetaMask. Approve the connection in the MetaMask app; the MIYA purchase screen will open automatically.");
+    const handoff=new URL(location.href);
+    handoff.searchParams.set("mm-opened","1");
+    const dappUrl=handoff.host+handoff.pathname+handoff.search;
+    window.location.href="https://link.metamask.io/dapp/"+dappUrl;
+    return;
+   }
+   say("MetaMask bulunamadı. Telefonunda MetaMask uygulamasını açarak tekrar dene.","MetaMask was not found. Open the MetaMask app on your phone and try again.","bad");
    return;
   }
   if(!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
@@ -333,6 +341,15 @@ $("langToggle").addEventListener("click",()=>{
   walletProvider.request({method:"eth_accounts"}).then(accounts=>useAccounts(accounts)).catch(()=>{});
   walletProvider.on?.("chainChanged",chainId=>{if(account){provider=new ethers.BrowserProvider(walletProvider);refresh();}});
   walletProvider.on?.("accountsChanged",accounts=>{if(!accounts.length){clearWalletUI();}else{useAccounts(accounts).catch(e=>say(failText(e),failText(e),"bad"));}});
+ }
+ // Restore the original Android Chrome -> MetaMask app handoff.
+ // The handoff marker is removed before requesting wallet permission.
+ const handoff=new URLSearchParams(location.search).get("mm-opened")==="1";
+ if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && walletProvider){
+  const cleanUrl=new URL(location.href);
+  cleanUrl.searchParams.delete("mm-opened");
+  history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+  connect();
  }
 ;;
 })();
