@@ -241,18 +241,22 @@ async function connect(){
  if(connectPromise)return connectPromise;
  connectPromise=(async()=>{
   walletDiag("connect-start");
-  walletProvider=await waitForMetaMask(12000);
-  if(!walletProvider){
-   if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+  const isMobileBrowser=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(isMobileBrowser){
+   walletProvider=findMetaMaskProvider();
+   if(!walletProvider){
     say("MetaMask uygulaması açılıyor. Uygulamada MIYA sayfasını açıp bağlantıyı onayla.","Opening MetaMask. Open the MIYA page in the app and approve the connection.");
     const handoff=new URL(location.href);
     handoff.searchParams.set("mm-opened","1");
     const target=handoff.host+handoff.pathname+handoff.search+handoff.hash;
+    walletDiag("mobile-handoff-start","No injected provider; opening the official MetaMask app link immediately");
     window.location.href="https://link.metamask.io/dapp/"+target;
     return;
    }
-   throw new Error("MetaMask sağlayıcısı bulunamadı. MetaMask'i açıp sayfayı yenile.");
+  }else{
+   walletProvider=await waitForMetaMask(12000);
   }
+  if(!walletProvider)throw new Error("MetaMask sağlayıcısı bulunamadı. MetaMask'i açıp sayfayı yenile.");
   try{
    walletDiag("account-permission-requested");
    const accounts=await walletProvider.request({method:"eth_requestAccounts"});
