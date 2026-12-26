@@ -61,3 +61,21 @@ console.log("MIYA live purchase UI checks passed.");
 
 assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purchase page must not show a risk notice or mandatory acknowledgement");
 assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Buy button must not be gated by a risk acknowledgement checkbox");
+
+
+const diagnostic = fs.readFileSync("wallet-diagnostic.html", "utf8");
+const diagnosticScripts = [...diagnostic.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+  .map((match) => match[1])
+  .filter((source) => source.trim().length > 0);
+assert.ok(diagnosticScripts.length === 1, "Expected one isolated diagnostic script");
+for (const [index, source] of diagnosticScripts.entries()) {
+  assert.doesNotThrow(() => new Function(source), "Diagnostic script " + (index + 1) + " must parse");
+}
+assert.match(diagnostic, /@metamask\\/connect-evm@2\\.1\\.1/, "Diagnostic must test the same pinned MetaMask Connect SDK");
+assert.match(diagnostic, /AŞAMA 1\\/4/, "Diagnostic must expose SDK loading stage");
+assert.match(diagnostic, /AŞAMA 2\\/4/, "Diagnostic must expose client creation stage");
+assert.match(diagnostic, /AŞAMA 3\\/4/, "Diagnostic must expose wallet connection stage");
+assert.match(diagnostic, /20 saniyedir sonuçlanmadı/, "Diagnostic must detect a stalled connection request");
+assert.doesNotMatch(diagnostic, /eth_sendTransaction|personal_sign|eth_sign|approve\\(|sale\\.buy|paymentToken|const SALE/i, "Diagnostic must not contain transaction, signature, approval or sale logic");
+assert.match(fs.readFileSync("scripts/prepare-pages.js", "utf8"), /"wallet-diagnostic\\.html"/, "The isolated diagnostic page must be included in the Pages allow-list");
+console.log("MIYA wallet diagnostic checks passed.");
