@@ -34,9 +34,9 @@ assert.ok(!html.includes("createEVMClient"), "Live purchase page must use MetaMa
 assert.match(html, /window\.location\.href="https:\/\/link\.metamask\.io\/dapp\//, "Mobile handoff must open MetaMask only after the user presses Connect");
 assert.ok(html.includes('walletProvider.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "MetaMask handoff must mark the return visit to avoid looping");
-assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
-assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
-assert.ok(html.includes('walletProvider.on?.("accountsChanged",accounts=>{'), "Account changes and disconnects must be handled");
+assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){'), "The MetaMask app return must automatically request the wallet connection");
+assert.ok(html.includes('window.ethereum.on("chainChanged",()=>window.location.reload())'), "Chain changes must refresh the connected wallet state");
+assert.ok(html.includes('window.ethereum.on("accountsChanged",()=>window.location.reload())'), "Account changes must refresh the connected wallet state");
 assert.ok(html.includes("wallet_switchEthereumChain"), "Wallet flow must offer switching to BNB Smart Chain");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
