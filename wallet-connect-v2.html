@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>MIYA — MetaMask bağlantı testi v2</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1420;--panel:#172536;--line:#ffffff20;--text:#f4f6f8;--muted:#b2bdc8;--gold:#f4d2a8;--orange:#e8a66b;--green:#8bc7a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+main{width:min(680px,calc(100% - 28px));margin:36px auto}.brand{font-weight:950;letter-spacing:.2em;color:var(--gold)}
+.panel{margin-top:20px;padding:20px;border:1px solid #e8a66b55;border-radius:12px;background:var(--panel)}
+.status{padding:12px;border:1px solid var(--line);border-radius:7px;color:var(--muted);overflow-wrap:anywhere;margin:10px 0}
+button{width:100%;min-height:48px;padding:12px;border:1px solid var(--orange);border-radius:7px;background:linear-gradient(135deg,#f0c18e,#d99556);color:#171d25;font-weight:900;font-size:15px;margin:7px 0;cursor:pointer}
+button:disabled{opacity:.45;cursor:wait}.good{color:var(--green)}.bad{color:#f1a5a5}
+small{color:var(--muted)}a{color:var(--gold)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#080e16;padding:12px;border-radius:7px;color:#cbd5df;font:12px/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body><main>
+<div class="brand">MIYA</div>
+<h1>Temiz MetaMask bağlantı testi</h1>
+<p>Bu sayfa yalnızca cüzdan bağlantısını ve BNB Smart Chain ağını test eder. Satın alma, imza veya transfer işlemi yapmaz.</p>
+<section class="panel">
+<div id="status" class="status" role="status" aria-live="polite">MetaMask bağlantı sistemi hazırlanıyor…</div>
+<div id="account" class="status">Cüzdan: bağlı değil</div>
+<div id="network" class="status">Ağ: kontrol edilmedi</div>
+<button id="connect" disabled>MetaMask ile bağlan</button>
+<button id="disconnect" disabled>Bağlantıyı kes</button>
+</section>
+<h2>Teknik kayıt</h2><pre id="log">Sayfa açıldı.</pre>
+<p><a href="early-access.html">Satın alma sayfasına dön</a></p>
+</main>
+<script type="module">
+const CHAIN_ID = "0x38";
+const $ = (id) => document.getElementById(id);
+let client = null;
+let provider = null;
+let busy = false;
+let connected = false;
+
+function log(message) {
+  $("log").textContent = new Date().toLocaleTimeString() + "  " + message + "\n" + $("log").textContent;
+}
+function status(message, kind = "") {
+  $("status").textContent = message;
+  $("status").className = "status" + (kind ? " " + kind : "");
+}
+function shortAddress(address) {
+  return address.slice(0, 6) + "…" + address.slice(-4);
+}
+function setBusy(value) {
+  busy = value;
+  $("connect").disabled = value || !client;
+  $("disconnect").disabled = value || !connected;
+}
+
+async function initialize() {
+  try {
+    // Initialize before the user taps Connect. The click handler therefore
+    // calls client.connect() directly, without awaiting SDK initialization.
+    const { createEVMClient } = await import("https://esm.sh/@metamask/connect-evm@2.1.1");
+    client = await createEVMClient({
+      dapp: {
+        name: "MIYA",
+        url: "https://mtaskentt.github.io/MIYA/wallet-connect-v2.html",
+        iconUrl: "https://mtaskentt.github.io/MIYA/favicon.svg"
+      },
+      api: {
+        supportedNetworks: {
+          "0x38": "https://bsc-dataseed.binance.org/"
+        }
+      },
+      analytics: { enabled: false }
+    });
+    provider = client.getProvider();
+    provider.on?.("accountsChanged", (accounts) => {
+      if (!accounts?.length) {
+        connected = false;
+        $("account").textContent = "Cüzdan: bağlı değil";
+        status("Cüzdan bağlantısı kapatıldı.");
+      } else {
+        $("account").textContent = "Cüzdan: " + shortAddress(accounts[0]);
+        connected = true;
+        status("Cüzdan hesabı güncellendi.", "good");
+      }
+      setBusy(false);
+    });
+    provider.on?.("chainChanged", (chainId) => {
+      $("network").textContent = "Ağ: " + chainId + (chainId === CHAIN_ID ? " · BNB Smart Chain ✓" : " · BNB Smart Chain gerekli");
+    });
+    const existing = await provider.request({ method: "eth_accounts" });
+    if (existing?.length) {
+      const chainId = await provider.request({ method: "eth_chainId" });
+      connected = true;
+      $("account").textContent = "Cüzdan: " + shortAddress(existing[0]);
+      $("network").textContent = "Ağ: " + chainId + (chainId === CHAIN_ID ? " · BNB Smart Chain ✓" : " · BNB Smart Chain gerekli");
+      status("Önceden onaylanmış MetaMask oturumu bulundu.", "good");
+    } else {
+      status("Bağlantı sistemi hazır. MetaMask'a bağlanabilirsin.", "good");
+    }
+    $("connect").disabled = false;
+    $("disconnect").disabled = !connected;
+    log("MetaMask Connect EVM hazır; SDK sayfa açılışında başlatıldı.");
+  } catch (error) {
+    status("Bağlantı sistemi başlatılamadı: " + (error?.message || String(error)), "bad");
+    log("Başlatma hatası: " + (error?.stack || error));
+    $("connect").disabled = true;
+  }
+}
+
+async function connect() {
+  if (busy || !client) return;
+  setBusy(true);
+  status("MetaMask bağlantı isteği gönderiliyor…");
+  log("client.connect({ chainIds: ['0x38'] }) çağrılıyor.");
+  try {
+    // No SDK initialization, dynamic import, or other awaited work before this call.
+    const result = await client.connect({ chainIds: [CHAIN_ID] });
+    const accounts = result?.accounts || [];
+    const chainId = result?.chainId || await provider.request({ method: "eth_chainId" });
+    if (!accounts.length) throw new Error("MetaMask hesap izni döndürmedi.");
+    connected = true;
+    $("account").textContent = "Cüzdan: " + shortAddress(accounts[0]);
+    $("network").textContent = "Ağ: " + chainId + (chainId === CHAIN_ID ? " · BNB Smart Chain ✓" : " · BNB Smart Chain gerekli");
+    status("MetaMask bağlantısı başarılı.", "good");
+    log("Bağlantı başarılı. Hesap: " + accounts[0] + " | Ağ: " + chainId);
+  } catch (error) {
+    const code = error?.rpcCode ?? error?.code;
+    const message = code === -32002
+      ? "MetaMask'ta bekleyen bir bağlantı isteği var. MetaMask'ı açıp bu isteği sonuçlandır."
+      : code === 4001
+        ? "Bağlantı isteği MetaMask'ta reddedildi."
+        : (error?.shortMessage || error?.message || String(error));
+    status("Bağlantı tamamlanamadı: " + message, "bad");
+    log("Bağlantı hatası. Kod: " + code + " | Mesaj: " + (error?.stack || message));
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function disconnect() {
+  if (busy || !client) return;
+  setBusy(true);
+  try {
+    await client.disconnect();
+    connected = false;
+    $("account").textContent = "Cüzdan: bağlı değil";
+    status("Bu sayfanın MetaMask oturumu kapatıldı.", "good");
+    log("client.disconnect() tamamlandı.");
+  } catch (error) {
+    status("Bağlantı kapatılamadı: " + (error?.message || String(error)), "bad");
+    log("Bağlantıyı kesme hatası: " + (error?.stack || error));
+  } finally {
+    setBusy(false);
+  }
+}
+
+$("connect").addEventListener("click", connect);
+$("disconnect").addEventListener("click", disconnect);
+initialize();
+</script>
+</body></html>
