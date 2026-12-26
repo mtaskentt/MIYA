@@ -62,6 +62,13 @@ assert.ok(html.includes('window.location.href="https://link.metamask.io/dapp/'),
 assert.match(html, /if\(isMobileBrowser\)\{\s*walletProvider=findMetaMaskProvider\(\);\s*if\(!walletProvider\)\{/, "Mobile browsers must hand off to MetaMask immediately when no provider is injected");
 assert.match(html, /else\{\s*walletProvider=await waitForMetaMask\(12000\);\s*\}/, "Desktop browsers may wait for a delayed injected MetaMask provider");
 assert.match(html, /mobile-handoff-start/, "The immediate mobile MetaMask handoff must be diagnosable");
+assert.match(html, /id="disconnect-wallet"[^>]*hidden/, "A disconnect control must exist and start hidden until a wallet is connected");
+assert.match(html, /wallet_revokePermissions/, "Disconnect must request MetaMask account-permission revocation");
+assert.match(html, /async function disconnectWallet\(\)/, "The disconnect control must have a dedicated handler");
+assert.match(html, /disconnect-wallet\)\.addEventListener\("click",disconnectWallet\)/, "The disconnect control must be wired to its handler");
+assert.match(html, /$("disconnect-wallet")\.hidden=false/, "The disconnect control must become visible after successful connection");
+assert.match(html, /clearWalletSession\(\)/, "Disconnected account state must be cleared from the purchase page");
+
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
 assert.ok(html.includes('history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)'), "The handoff marker must be removed from the visible URL");
 assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))'), "The automatic connection request must only run on a mobile handoff return");
