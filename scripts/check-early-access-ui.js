@@ -67,3 +67,14 @@ assert.ok(!html.includes("connectRequest") && !html.includes("toggleWallet") && 
 assert.ok(!html.includes("wallet-connect-v2") && !html.includes("wallet-diagnostic"), "Experimental wallet test pages must not be referenced by the live purchase page");
 
 console.log("MIYA purchase page and clean MetaMask handoff checks passed.");
+
+assert.match(html, /function findMetaMaskProvider\(\)/, "MetaMask provider discovery must select MetaMask when multiple providers are injected");
+assert.match(html, /ethereum#initialized/, "Wallet readiness must listen for late provider injection");
+assert.match(html, /setInterval\(check,250\)/, "Wallet readiness must retry provider detection for delayed injection");
+assert.match(html, /waitForMetaMask\(20000\)/, "Mobile handoff return must wait for MetaMask provider readiness");
+assert.match(html, /let connectPromise=null/, "Duplicate wallet connection requests must be serialized");
+assert.match(html, /connectSilently\(\)/, "Account and network changes must reconcile wallet state without a full page reload");
+assert.match(html, /walletProvider\.on\?\.\("chainChanged",handleWalletChain\)/, "Selected MetaMask provider must own network listeners");
+assert.match(html, /walletProvider\.on\?\.\("accountsChanged",handleWalletAccounts\)/, "Selected MetaMask provider must own account listeners");
+assert.match(html, /if\(connectPromise\)return connectPromise/, "Repeated taps must reuse the active connection request");
+assert.doesNotMatch(html, /window\.ethereum\.on\("chainChanged",\(\)=>window\.location\.reload\(\)\)/, "Wallet changes must not force a full page reload");
