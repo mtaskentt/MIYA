@@ -246,7 +246,7 @@ async function disconnect(){
  try{
   $("connect-wallet").disabled=true;
   say("Cüzdan bağlantısı kapatılıyor…","Disconnecting wallet…");
-  if(evmClient)await evmClient.disconnect();
+  // Injected wallet providers do not expose a standard disconnect method; clear the local session UI.
   clearWalletUI();
   say("Cüzdan bağlantısı kapatıldı.","Wallet disconnected.","good");
  }catch(e){say(failText(e),failText(e),"bad");}
