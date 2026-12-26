@@ -152,7 +152,7 @@ const TOKEN_ABI=[
 "function allowance(address,address) view returns(uint256)","function approve(address,uint256) returns(bool)"
 ];
 const $=id=>document.getElementById(id);
-let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider,connectRequest=false;
+let provider,signer,account,sale,payment,miya,lang="tr",verified=false,walletProvider;
 const say=(tr,en,kind="")=>{const el=$("purchase-message");el.textContent=lang==="tr"?tr:en;el.className="message"+(kind?" "+kind:"");};
 const formatMiya=raw=>{const whole=raw/100000000n;const grouped=whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");return grouped+" adet";};
 const failText=e=>{
