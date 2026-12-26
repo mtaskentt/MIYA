@@ -260,16 +260,31 @@ async function connect(){
  $("connect-wallet").disabled=true;
  try{
   say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
-  const client=evmClient||await initMetaMaskConnect();
-  const result=await client.connect({chainIds:[CHAIN]});
-  if(!result.accounts||!result.accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
+  // Prefer the same direct EIP-1193 provider flow used by the working PR #35 test.
+  // Only use MetaMask Connect EVM when this browser does not inject a wallet provider.
+  const injected=(()=> {
+   const eth=window.ethereum;
+   if(eth?.isMetaMask)return eth;
+   if(Array.isArray(eth?.providers))return eth.providers.find(item=>item?.isMetaMask)||null;
+   return eth||null;
+  })();
+  let accounts=[];
+  if(injected){
+   walletProvider=injected;
+   accounts=await injected.request({method:"eth_requestAccounts"});
+  }else{
+   const client=evmClient||await initMetaMaskConnect();
+   const result=await client.connect({chainIds:[CHAIN]});
+   accounts=result?.accounts||[];
+  }
+  if(!accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
   const chain=await walletProvider.request({method:"eth_chainId"});
   if(chain!==CHAIN){
    try{await walletProvider.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN}]});}
    catch(e){throw new Error("MetaMask ağını BNB Smart Chain (56) olarak değiştir.");}
   }
   provider=new ethers.BrowserProvider(walletProvider);
-  signer=await provider.getSigner(result.accounts[0]);
+  signer=await provider.getSigner(accounts[0]);
   account=await signer.getAddress();
   sale=new ethers.Contract(SALE,SALE_ABI,signer);
   payment=new ethers.Contract(PAYMENT,TOKEN_ABI,signer);
@@ -338,10 +353,14 @@ $("langToggle").addEventListener("click",()=>{
  $("langToggle").textContent=lang==="tr"?"EN":"TR";
  if(account)refresh();
 });
-// Initialize MetaMask Connect once at page load. It selects the mobile app deeplink
-// or browser extension automatically and keeps the session available to this sale page.
-initMetaMaskConnect().then(async()=>{
+// Restore an already-authorized injected wallet without initializing an SDK on page load.
+// If no provider is injected, MetaMask Connect is initialized only after the user taps Connect.
+(async()=>{
  try{
+  const eth=window.ethereum;
+  const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:(eth||null));
+  if(!injected)return;
+  walletProvider=injected;
   const accounts=await walletProvider.request({method:"eth_accounts"});
   if(accounts&&accounts.length){
    const chain=await walletProvider.request({method:"eth_chainId"});
@@ -357,9 +376,7 @@ initMetaMaskConnect().then(async()=>{
    await refresh();
   }
  }catch(e){/* The user can still start a fresh connection from the button. */}
-}).catch(()=>{
- say("MetaMask bağlantı bileşeni yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.","MetaMask connection could not be initialized. Check your internet connection and try again.","bad");
-});
+})();
 })();
 </script>
 </body>
