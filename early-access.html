@@ -240,6 +240,8 @@ function waitForMetaMask(timeoutMs=12000){
 let connectPromise=null;
 async function connect(){
  if(connectPromise)return connectPromise;
+ say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
+ walletDiag("connect-button-clicked","Connect button handler reached");
  connectPromise=(async()=>{
   walletDiag("connect-start");
   const isMobileBrowser=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
