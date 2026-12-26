@@ -32,11 +32,11 @@ assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI mus
 assert.ok(!html.includes("@metamask/connect-evm"), "Live purchase page must not depend on an external MetaMask connection SDK");
 assert.ok(!html.includes("createEVMClient"), "Live purchase page must use MetaMask's injected provider directly");
 assert.match(html, /window\.location\.href="https:\/\/link\.metamask\.io\/dapp\//, "Mobile handoff must open MetaMask only after the user presses Connect");
-assert.ok(html.includes('injected.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
+assert.ok(html.includes('walletProvider.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "MetaMask handoff must mark the return visit to avoid looping");
-assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
-assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
-assert.ok(html.includes('walletProvider.on?.("accountsChanged",accounts=>{'), "Account changes and disconnects must be handled");
+assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){'), "The MetaMask app return must automatically request the wallet connection");
+assert.ok(html.includes('window.ethereum.on("chainChanged",()=>window.location.reload())'), "Chain changes must refresh the connected wallet state");
+assert.ok(html.includes('window.ethereum.on("accountsChanged",()=>window.location.reload())'), "Account changes must refresh the connected wallet state");
 assert.ok(html.includes("wallet_switchEthereumChain"), "Wallet flow must offer switching to BNB Smart Chain");
 
 assert.match(html, /src="vendor\/ethers-6\.18\.0\.umd\.min\.js"/, "Browser ethers runtime must be served from the MIYA origin");
@@ -58,33 +58,12 @@ assert.doesNotMatch(html, /risk-ack|risk-box|Important risk information/i, "Purc
 assert.match(html, /const disable=\(b\)=>\{\$\("buy-miya"\)\.disabled=b;\}/, "Buy button must not be gated by a risk acknowledgement checkbox");
 
 
-const connectV2 = fs.readFileSync("wallet-connect-v2.html", "utf8");
-const connectV2Scripts = [...connectV2.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  .map((match) => match[1])
-  .filter((source) => source.trim().length > 0);
-assert.equal(connectV2Scripts.length, 1, "Expected one isolated clean MetaMask Connect script");
-for (const [index, source] of connectV2Scripts.entries()) {
-  assert.doesNotThrow(() => new Function(source), "MetaMask Connect v2 script " + (index + 1) + " must parse");
-}
-assert.match(connectV2, /@metamask\/connect-evm@2\.1\.1/, "Clean test must use the pinned official MetaMask Connect EVM package");
-assert.match(connectV2, /client\.connect\(\{ chainIds: \[CHAIN_ID\] \}\)/, "Connect must request BNB Smart Chain");
-assert.match(connectV2, /wallet-connect-v2\.html/, "Dapp metadata must use the isolated test URL");
-assert.doesNotMatch(connectV2, /eth_sendTransaction|personal_sign|approve\(|sale\.buy|const SALE/i, "Isolated test must not contain transaction, signature, approval, or sale logic");
-assert.match(fs.readFileSync("scripts/prepare-pages.js", "utf8"), /"wallet-connect-v2\.html"/, "The clean connection test must be included in the Pages allow-list");
+assert.ok(html.includes('window.location.href="https://link.metamask.io/dapp/'), "Android Chrome must open the official MetaMask app handoff after the user taps Connect");
+assert.ok(html.includes("walletProvider=window.ethereum;"), "The MetaMask app must provide the wallet connection directly");
+assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
+assert.ok(html.includes('history.replaceState(null,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)'), "The handoff marker must be removed from the visible URL");
+assert.ok(html.includes('if(handoff && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))'), "The automatic connection request must only run on a mobile handoff return");
+assert.ok(!html.includes("connectRequest") && !html.includes("toggleWallet") && !html.includes("useAccounts") && !html.includes("@metamask/connect-evm") && !html.includes("createEVMClient"), "The live page must contain only the direct MetaMask provider flow");
+assert.ok(!html.includes("wallet-connect-v2") && !html.includes("wallet-diagnostic"), "Experimental wallet test pages must not be referenced by the live purchase page");
 
-const diagnostic = fs.readFileSync("wallet-diagnostic.html", "utf8");
-const diagnosticScripts = [...diagnostic.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  .map((match) => match[1])
-  .filter((source) => source.trim().length > 0);
-assert.ok(diagnosticScripts.length === 1, "Expected one isolated diagnostic script");
-for (const [index, source] of diagnosticScripts.entries()) {
-  assert.doesNotThrow(() => new Function(source), "Diagnostic script " + (index + 1) + " must parse");
-}
-assert.match(diagnostic, /@metamask\/connect-evm@2\.1\.1/, "Diagnostic must test the same pinned MetaMask Connect SDK");
-assert.match(diagnostic, /AŞAMA 1\/4/, "Diagnostic must expose SDK loading stage");
-assert.match(diagnostic, /AŞAMA 2\/4/, "Diagnostic must expose client creation stage");
-assert.match(diagnostic, /AŞAMA 3\/4/, "Diagnostic must expose wallet connection stage");
-assert.match(diagnostic, /20 saniyedir sonuçlanmadı/, "Diagnostic must detect a stalled connection request");
-assert.doesNotMatch(diagnostic, /eth_sendTransaction|personal_sign|eth_sign|approve\(|sale\.buy|paymentToken|const SALE/i, "Diagnostic must not contain transaction, signature, approval or sale logic");
-assert.match(fs.readFileSync("scripts/prepare-pages.js", "utf8"), /"wallet-diagnostic\.html"/, "The isolated diagnostic page must be included in the Pages allow-list");
-console.log("MIYA wallet diagnostic checks passed.");
+console.log("MIYA purchase page and clean MetaMask handoff checks passed.");
