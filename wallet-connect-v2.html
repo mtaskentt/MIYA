@@ -70,9 +70,15 @@ async function initialize() {
           "0x38": "https://bsc-dataseed.binance.org/"
         }
       },
+      ui: { preferExtension: false },
+      debug: true,
       analytics: { enabled: false }
     });
     provider = client.getProvider();
+    provider.on?.("display_uri", (uri) => {
+      log("MetaMask bağlantı URI olayı alındı: " + String(uri).slice(0, 90));
+      status("MetaMask bağlantı bağlantısı oluşturuldu; uygulama açılması bekleniyor.");
+    });
     provider.on?.("accountsChanged", (accounts) => {
       if (!accounts?.length) {
         connected = false;
@@ -100,7 +106,7 @@ async function initialize() {
     }
     $("connect").disabled = false;
     $("disconnect").disabled = !connected;
-    log("MetaMask Connect EVM hazır; SDK sayfa açılışında başlatıldı.");
+    log("MetaMask Connect EVM hazır; mobil MWP akışı zorlandı (preferExtension:false), debug açık.");
   } catch (error) {
     status("Bağlantı sistemi başlatılamadı: " + (error?.message || String(error)), "bad");
     log("Başlatma hatası: " + (error?.stack || error));
