@@ -260,7 +260,7 @@ async function connect(){
  $("connect-wallet").disabled=true;
  try{
   say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
-  const client=await initMetaMaskConnect();
+  const client=evmClient||await initMetaMaskConnect();
   const result=await client.connect({chainIds:[CHAIN]});
   if(!result.accounts||!result.accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
   const chain=await walletProvider.request({method:"eth_chainId"});

@@ -37,6 +37,7 @@ assert.ok(!html.includes("preferredOpenLink"), "Mobile browser deeplinks must no
 assert.ok(!html.includes("pendingOpenWindow"), "The handoff must not redirect a reserved about:blank tab");
 assert.ok(html.includes("evmClient.getProvider()"), "Wallet flow must use the provider supplied by MetaMask Connect");
 assert.ok(html.includes('client.connect({chainIds:[CHAIN]})'), "Wallet connection must request the BNB Smart Chain session");
+assert.ok(html.includes("const client=evmClient||await initMetaMaskConnect();"), "A pre-initialized client must connect synchronously from the user gesture without an unnecessary await");
 assert.ok(html.includes("evmClient.disconnect()"), "Wallet flow must support disconnecting the MetaMask Connect session");
 assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
 assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
