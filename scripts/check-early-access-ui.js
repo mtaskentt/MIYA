@@ -80,7 +80,7 @@ assert.match(html, /if\(connectPromise\)return connectPromise/, "Repeated taps m
 assert.doesNotMatch(html, /window\.ethereum\.on\("chainChanged",\(\)=>window\.location\.reload\(\)\)/, "Wallet changes must not force a full page reload");
 
 const pagesBuild = fs.readFileSync("scripts/prepare-pages.js", "utf8");
-assert.match(pagesBuild, /"wallet-check\\.html"/, "The explicit read-only wallet test page may remain public");
-assert.doesNotMatch(pagesBuild, /"wallet-connect-test\\.html"|"wallet-legacy-test\\.html"/, "Experimental legacy wallet test pages must not be included in the Pages artifact");
+assert.match(pagesBuild, /"wallet-check\.html"/, "The explicit read-only wallet test page may remain public");
+assert.doesNotMatch(pagesBuild, /"wallet-connect-test\.html"|"wallet-legacy-test\.html"/, "Experimental legacy wallet test pages must not be included in the Pages artifact");
 assert.match(pagesBuild, /const publicFiles = \[/, "Pages deployment must use an explicit public-file allowlist");
 assert.match(html, /const walletDiag=\(event,detail=""\)=>/, "Wallet flow must provide diagnostic event logging without exposing wallet addresses");
