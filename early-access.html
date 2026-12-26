@@ -328,7 +328,7 @@ $("langToggle").addEventListener("click",()=>{
  const eth=window.ethereum;
  const injected=eth?.isMetaMask?eth:(Array.isArray(eth?.providers)?eth.providers.find(item=>item?.isMetaMask)||null:null);
  $("connect-wallet").disabled=false;
- $("connect-label").textContent=injected?(lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask"):(lang==="tr"?"MetaMask Tarayıcısında Aç":"Open in MetaMask Browser");
+ $("connect-label").textContent=lang==="tr"?"MetaMask ile Bağla":"Connect with MetaMask";
 ;;
 })();
 </script>
