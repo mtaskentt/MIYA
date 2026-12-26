@@ -13,6 +13,7 @@ const publicFiles = [
   "add-to-metamask.html",
   "wallet-check.html",
   "wallet-diagnostic.html",
+  "wallet-connect-v2.html",
   "favicon.svg",
   "a_close_up_studio_style_highly_detailed_realist.png",
   "file_00000000a67c81f49ade29f87597103f.png",
