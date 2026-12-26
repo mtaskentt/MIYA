@@ -32,7 +32,7 @@ assert.match(html, /function buy\(uint256,uint256\)/, "Deployed purchase ABI mus
 assert.ok(!html.includes("@metamask/connect-evm"), "Live purchase page must not depend on an external MetaMask connection SDK");
 assert.ok(!html.includes("createEVMClient"), "Live purchase page must use MetaMask's injected provider directly");
 assert.match(html, /window\.location\.href="https:\/\/link\.metamask\.io\/dapp\//, "Mobile handoff must open MetaMask only after the user presses Connect");
-assert.ok(html.includes('injected.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
+assert.ok(html.includes('walletProvider.request({method:"eth_requestAccounts"})'), "Connect must request wallet permission directly from MetaMask's injected provider");
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "MetaMask handoff must mark the return visit to avoid looping");
 assert.ok(html.includes('walletProvider.request({method:"eth_accounts"})'), "Previously authorized wallet sessions must be restored when available");
 assert.ok(html.includes('walletProvider.on?.("chainChanged",chainId=>{'), "Chain changes must be handled without interrupting the connection flow");
