@@ -102,14 +102,11 @@ async function initialize() {
       $("openWallet").hidden = false;
       log("MetaMask bağlantı URI olayı alındı: " + latestWalletUri.slice(0, 90));
       status("MetaMask uygulamasına geçiş deneniyor…");
-      // Launch the wallet URI and retain a manual fallback if Chrome blocks it.
-      try {
-        window.location.href = latestWalletUri;
-        log("MetaMask uygulaması için deeplink açma denemesi yapıldı.");
-      } catch (launchError) {
-        log("Otomatik uygulama geçişi engellendi: " + (launchError?.message || launchError));
-        status("Otomatik geçiş engellendi. Aşağıdaki MetaMask bağlantısına dokun.", "bad");
-      }
+      // Do not navigate automatically: Android Chrome may block a custom
+      // scheme launched from an asynchronous SDK event. Keep the URI visible
+      // and let the user open it with a direct tap on the link.
+      status("Bağlantı hazır. MetaMask uygulamasını açmak için aşağıdaki düğmeye dokun.", "good");
+      log("MetaMask bağlantısı hazır; uygulamayı açmak için kullanıcı dokunuşu bekleniyor.");
     });
     provider.on?.("accountsChanged", (accounts) => {
       if (!accounts?.length) {
