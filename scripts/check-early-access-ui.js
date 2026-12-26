@@ -66,7 +66,7 @@ assert.match(html, /id="disconnect-wallet"[^>]*hidden/, "A disconnect control mu
 assert.match(html, /wallet_revokePermissions/, "Disconnect must request MetaMask account-permission revocation");
 assert.match(html, /async function disconnectWallet\(\)/, "The disconnect control must have a dedicated handler");
 assert.match(html, /disconnect-wallet\)\.addEventListener\("click",disconnectWallet\)/, "The disconnect control must be wired to its handler");
-assert.match(html, /$("disconnect-wallet")\.hidden=false/, "The disconnect control must become visible after successful connection");
+assert.match(html, /\$\("disconnect-wallet"\)\.hidden=false/, "The disconnect control must become visible after successful connection");
 assert.match(html, /clearWalletSession\(\)/, "Disconnected account state must be cleared from the purchase page");
 
 assert.ok(html.includes('handoff.searchParams.set("mm-opened","1")'), "The app handoff must mark the return visit");
