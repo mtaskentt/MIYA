@@ -1,72 +1,72 @@
 # MIYA — Teknik Token Bilgi Belgesi
 
-**Durum:** BNB Smart Chain üzerinde dağıtıldı; BscScan kaynak kodu doğrulaması tamamlandı.  
-**Ağ:** BNB Smart Chain (BSC)  
+**Durum:** BNB Smart Chain ana ağında dağıtıldı; BscScan kaynak kodu doğrulaması tamamlandı.  
+**Ağ:** BNB Smart Chain (BSC), Chain ID 56  
 **Standart:** BEP-20  
 **Token adı / sembolü:** MIYA / MIYA  
-**Sözleşme adresi:** `0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC`  
+**Sözleşme adresi:** 0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC  
 **Toplam arz:** 100.000.000.000 MIYA (sabit)  
 **Ondalık basamak:** 8  
 **Mint:** Dağıtım sonrası yeni token basma fonksiyonu bulunmuyor.  
 **Kaynak kodu:** BscScan üzerinde doğrulanmış / tam eşleşme.  
-**Bağımsız güvenlik denetimi:** Tamamlanmış olarak beyan edilmemiştir; ayrıca yapılmalıdır.
+**Bağımsız güvenlik denetimi:** Tamamlanmamıştır.
 
-> Bu belge canlı sözleşme durumunu açıklar. Sözleşme kurucusu dağıtım sırasında ilk 25 milyar MIYA kurucu tahsisini ve 75 milyar MIYA genel proje tahsisini iki cüzdana basmıştır. Bu ilk tahsis, sonradan yapılacak halka açık token dağıtımı veya satış değildir. Kaynak kodunun BscScan’de doğrulanması bağımsız güvenlik denetimi anlamına gelmez. Cüzdanların güncel bakiyeleri, ilgili adreslerin `balanceOf` okumalarıyla ayrıca doğrulanmalıdır.
+> Kaynak kodunun BscScan üzerinde doğrulanması, bağımsız güvenlik denetimi anlamına gelmez. Cüzdan bakiyeleri ve sözleşme izinleri gerektiğinde zincir üzerinden ayrıca kontrol edilmelidir.
 
-## 1. Canlı sözleşme bilgileri
+## 1. Canlı token bilgileri
 
-- BscScan sözleşme sayfası: https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC
-- Kaynak kodu: https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC#code
-- Ağ: BNB Smart Chain.
+- BscScan token sayfası: https://bscscan.com/token/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC
+- Sözleşme ve kaynak kodu: https://bscscan.com/address/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC#code
+- Ağ: BNB Smart Chain ana ağı (Chain ID 56).
 - Token standardı: BEP-20.
 - Ondalık basamak: 8.
 - Toplam arz: 100.000.000.000 MIYA.
-- Sözleşme kaynak kodu BscScan’de doğrulanmıştır.
-- Sözleşme ABI’sinde mint fonksiyonu bulunmamaktadır; dağıtım sonrası yeni arz oluşturma işlevi yoktur.
+- Kaynak kodu BscScan üzerinde Exact Match olarak doğrulanmıştır.
+- Sözleşmede dağıtım sonrası yeni token basma fonksiyonu bulunmamaktadır.
 
-## 2. Onaylanan tahsis yapısı
+## 2. Token tahsisi
 
-Proje için belirlenen tahsis yapısı iki ana cüzdandan oluşur:
+Toplam 100 milyar MIYA'nın proje tarafından açıklanan tahsisi:
 
-- Kurucu tahsisi: 25.000.000.000 MIYA (%25).
-- Genel proje tahsisi: 75.000.000.000 MIYA (%75).
-
-Genel proje tahsisinin planlanan kullanım dağılımı:
-
-| Kullanım | MIYA | Toplam arz payı |
+| Tahsis | MIYA | Toplam arz |
 |---|---:|---:|
-| Ödül, tanıtım ve kampanyalar | 10.000.000.000 | %10 |
-| Erken satış tahsisi | 15.000.000.000 | %15 |
-| Kademeli kamuya açık satış / piyasa tahsisi | 50.000.000.000 | %50 |
-| **Genel proje tahsisi toplamı** | **75.000.000.000** | **%75** |
+| Kurucu tahsisi | 25.000.000.000 | %25 |
+| Doğrudan halka açık alım tahsisi | 60.000.000.000 | %60 |
+| Ödül rezervi | 15.000.000.000 | %15 |
+| **Toplam** | **100.000.000.000** | **%100** |
 
-Açıklamalar:
-- 10B / 15B / 50B kalemleri, 75B genel proje tahsisinin kullanım alt dağılımıdır; ilave arz veya üç ayrı cüzdan değildir.
-- Plan iki ana cüzdandır: kurucu ve genel proje cüzdanı.
-- Bu dokümandaki tahsis tablosu proje tarafından onaylanan tahsis planını gösterir. Zincirdeki gerçek bakiyeler, cüzdan adresleri üzerinden ayrıca kontrol edilmeden kesinleşmiş bakiye olarak sunulmamalıdır.
+Cüzdan yapısı:
+- Kurucu cüzdanı: 25 milyar MIYA tahsisi.
+- Genel proje cüzdanı: 75 milyar MIYA; bunun 60 milyarı doğrudan halka açık alım için, 15 milyarı ödül rezervi için ayrılmıştır.
+- Bu dağılım iki ana cüzdan üzerinden yürütülür. Ödül rezervi ve halka açık alım tahsisi aynı genel proje cüzdanındadır.
 
-## 3. Satış ve işlem durumu
+## 3. Doğrudan satın alma sözleşmesi
 
-- Şu anda erken satış / ön satış açık değildir.
-- Kamuya açık satış başlamamıştır.
-- DEX likidite havuzu veya swap işlemi aktif olarak duyurulmamıştır.
-- Token dağıtımı, satış, ödeme toplama, likidite ve alım-satım süreçleri ayrı karar ve onay gerektirir.
-- Satış veya fiyat artışı garantisi verilmez.
+- Satın alma sözleşmesi: https://bscscan.com/address/0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e
+- Ağ: BNB Smart Chain ana ağı.
+- Ödeme varlığı: BNB Smart Chain üzerindeki Binance-Peg BSC-USD (BEP-20).
+- Satın alma envanteri: 60 milyar MIYA.
+- Genel proje cüzdanında ayrıca 15 milyar MIYA ödül rezervi tutulur; bu miktar satın alma sözleşmesinin 60 milyarlık harcama izninin parçası değildir.
+- Projenin teknik raporunda kurucu cüzdanıyla bir satın alma akışı öz testi başarıyla tamamlanmış olarak kaydedilmiştir. Bu test, tüm kullanıcı cihazlarında uyumluluk veya bağımsız denetim kanıtı değildir.
 
-## 4. Güvenlik ve kullanıcı koruması
+## 4. Piyasa ve risk açıklaması
 
-- BscScan kaynak kodu doğrulaması, bağımsız güvenlik denetiminin yerine geçmez.
-- Bağımsız güvenlik incelemesi tamamlanmadan sözleşmenin denetlendiği iddia edilmemelidir.
-- Özel anahtar, kurtarma kelimesi veya cüzdan şifresi web sitesine, depoya ya da sohbet mesajlarına yazılmamalıdır.
-- Token adresi ve ağ bilgisi yalnızca resmî kaynaklardan doğrulanmalıdır.
-- Hiçbir fiyat, kazanç veya değer artışı garanti edilmemelidir.
+- MIYA için şu anda aktif bir DEX likidite havuzu bulunmamaktadır.
+- Bu nedenle token sahipleri açık piyasada MIYA'yı yeniden satamayabilir.
+- Gelecekte likidite, piyasa fiyatı, fiyat artışı veya kazanç garantisi verilmez.
+- Satın alma sözleşmesinin bağımsız güvenlik denetimi tamamlanmamıştır.
+- BscScan kaynak kodu doğrulaması bağımsız güvenlik denetimi değildir.
+- Kullanıcılar işlem yapmadan önce ağ, token ve sözleşme adreslerini resmî kaynaklardan kontrol etmelidir.
+- BSC-USD hiçbir zaman bir cüzdan adresine elle gönderilmemelidir; yalnızca resmî web sitesindeki işlem arayüzü kullanılmalıdır.
 
-## 5. Sonraki kontrol listesi
+## 5. Resmî proje bağlantıları
 
-1. `TOTAL_SUPPLY`, `decimals`, tahsis getter'ları ve ilgili cüzdanların `balanceOf` değerlerini BscScan / zincir üzerinden tekrar kontrol etmek.
-2. Kaynak kodu ve derleme ayarlarıyla dağıtılmış bytecode eşleşmesini kayıt altına almak.
-3. Bağımsız güvenlik denetimi yaptırmak ve bulguları belgelemek.
-4. Erken satış, ödeme toplama, likidite veya swap açılmadan önce her biri için ayrı teknik inceleme ve açık kurucu onayı almak.
-5. BscScan token bilgi güncelleme başvurusunun sonucunu beklemek; aynı token için mükerrer başvuru oluşturmamak.
+- Web sitesi: https://mtaskentt.github.io/MIYA/
+- Kurucu profili: https://mtaskentt.github.io/MIYA/founder.html
+- X: https://x.com/MIYAOfficialll
+- Telegram kanal: https://t.me/miyaofficiall
+- Telegram topluluk grubu: https://t.me/MIYACommunity
+- YouTube: https://youtube.com/@MIYAOfficialll
+- İletişim: miya.contactt@gmail.com
 
-**Bu belge bağımsız denetim raporu, yatırım tavsiyesi veya satış teklifi değildir.**
+**Bu belge bağımsız denetim raporu, yatırım tavsiyesi veya satış garantisi değildir.**
