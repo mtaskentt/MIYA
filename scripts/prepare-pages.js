@@ -10,6 +10,7 @@ const publicFiles = [
   "early-access.html",
   "miya-allocation.json",
   "roadmap.html",
+  "founder.html",
   "add-to-metamask.html",
   "wallet-check.html",
   "favicon.svg",
