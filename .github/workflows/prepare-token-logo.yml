@@ -35,7 +35,7 @@ jobs:
           assert check.format == "PNG"
           print("Created verified 64x64 PNG")
           PY
-      - name: Commit generated logo
+      - name: Commit generated logo on automation branch
         run: |
           git add miya-token-logo.png
           if git diff --cached --quiet -- miya-token-logo.png; then
@@ -45,4 +45,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add BscScan-ready 64x64 MIYA token logo"
-          git push
+          git push origin HEAD:refs/heads/automation/miya-token-logo
