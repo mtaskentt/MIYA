@@ -37,12 +37,12 @@ jobs:
           PY
       - name: Commit generated logo
         run: |
-          if git diff --quiet -- miya-token-logo.png; then
+          git add miya-token-logo.png
+          if git diff --cached --quiet -- miya-token-logo.png; then
             echo "Logo is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add miya-token-logo.png
           git commit -m "Add BscScan-ready 64x64 MIYA token logo"
           git push
