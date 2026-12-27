@@ -3,6 +3,9 @@
 Official website and source repository for MIYA.
 
 - **Website:** https://mtaskentt.github.io/MIYA/
+- **Founder profile:** https://mtaskentt.github.io/MIYA/founder.html
+- **Roadmap:** https://mtaskentt.github.io/MIYA/roadmap.html
+- **Technical token document:** [TOKEN-TECHNICAL-SPEC.md](TOKEN-TECHNICAL-SPEC.md)
 - **X:** https://x.com/MIYAOfficialll
 - **Telegram channel:** https://t.me/miyaofficiall
 - **YouTube:** https://youtube.com/@MIYAOfficialll
@@ -60,7 +63,9 @@ The internal review is not an independent security audit. Do not describe MIYA a
 
 - `index.html` — official landing page
 - `early-access.html` — direct-purchase interface
-- `roadmap.html` — project roadmap
+- `roadmap.html` — project roadmap and transparency status
+- `founder.html` — founder profile
+- `TOKEN-TECHNICAL-SPEC.md` — public technical token document
 - `favicon.svg` — site icon
 
 Never ask anyone for seed phrases or private keys. Never ask buyers to send BSC-USD manually to a wallet address. Use only the official website and verify the contract addresses before signing transactions.
