@@ -46,13 +46,19 @@ input{width:100%;padding:12px 72px 12px 12px;border:1px solid #e8a66b55;border-r
 .detail strong{display:block;color:var(--gold);font-size:14px}
 .detail span{font-size:11px;color:var(--muted)}
 .contract-box{max-width:700px;margin:0 auto 16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#ffffff05}.contract-box strong{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.contract-address{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#e9edf2;overflow-wrap:anywhere}.contract-address a{font:700 11px system-ui,sans-serif;white-space:nowrap}.trust-line{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:10px}.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #8bc7a177}
-.market-option{max-width:700px;margin:0 auto 16px;padding:17px 18px;border:1px solid #e8a66b38;border-radius:9px;background:linear-gradient(145deg,#172638,#111d2b 72%);display:flex;align-items:center;justify-content:space-between;gap:18px}
-.market-option-copy{min-width:0}
-.market-option h2{margin:0 0 5px;color:var(--text);font-size:15px;letter-spacing:.01em}
-.market-option p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
-.market-option-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:39px;padding:9px 14px;border:1px solid #e8a66b88;border-radius:6px;background:#ffffff08;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.02em;text-align:center}
+.market-option{max-width:700px;margin:0 auto 16px;padding:19px;border:1px solid #e8a66b45;border-radius:10px;background:linear-gradient(145deg,#172638,#111d2b 72%);display:flex;flex-direction:column;gap:13px}
+.market-option-heading{min-width:0}
+.marketme-kicker{margin-bottom:6px;color:var(--gold);font-size:9px;font-weight:850;letter-spacing:.12em}
+.market-option h2{margin:0 0 7px;color:var(--text);font-size:17px;letter-spacing:.01em}
+.market-option-heading>p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.marketme-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.marketme-step{display:flex;align-items:flex-start;gap:9px;padding:11px 10px;border:1px solid #ffffff12;border-radius:7px;background:#ffffff06}
+.marketme-number{flex:0 0 auto;color:var(--gold);font:800 10px/1.5 ui-monospace,SFMono-Regular,monospace}
+.marketme-step p{margin:0;color:var(--text);font-size:11px;line-height:1.55}
+.market-option .marketme-note{margin:0;padding-top:10px;border-top:1px solid #ffffff12;color:var(--muted);font-size:10px;line-height:1.55}
+.market-option-link{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:40px;padding:10px 15px;border:1px solid #e8a66b88;border-radius:6px;background:#ffffff08;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.02em;text-align:center}
 .market-option-link:hover{background:#e8a66b16;text-decoration:none;border-color:var(--orange)}
-@media(max-width:620px){.market-option{align-items:stretch;flex-direction:column;gap:12px;padding:13px}.market-option-link{width:100%;min-height:40px}}
+@media(max-width:620px){.market-option{padding:14px}.marketme-process{grid-template-columns:1fr}.market-option-link{width:100%;min-height:42px}}
 .notice strong{color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
@@ -121,12 +127,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
 <a id="transaction-link" class="small" hidden target="_blank" rel="noopener noreferrer"></a>
 </section>
-<section class="market-option wrap" aria-label="MintMe MIYA market">
-<div class="market-option-copy">
-<h2 data-en="Another way to buy MIYA: MintMe" data-tr="Bir diğer alım seçeneği: MintMe">Bir diğer alım seçeneği: MintMe</h2>
-<p data-en="You can also buy MIYA through its MIYA/BNB market on MintMe. Choose the marketplace that works best for you." data-tr="MIYA’yı MintMe üzerindeki MIYA/BNB pazarından da satın alabilirsin. Sana uygun olan alım platformunu tercih edebilirsin.">MIYA’yı MintMe üzerindeki MIYA/BNB pazarından da satın alabilirsin. Sana uygun olan alım platformunu tercih edebilirsin.</p>
+<section class="market-option wrap" aria-label="MintMe MIYA marketplace">
+<div class="market-option-heading">
+<div class="marketme-kicker" data-en="ALTERNATIVE MARKETPLACE · MIYA/BNB" data-tr="ALTERNATİF ALIM SATIM PLATFORMU · MIYA/BNB">ALTERNATİF ALIM SATIM PLATFORMU · MIYA/BNB</div>
+<h2 data-en="Buy MIYA on MintMe" data-tr="MintMe Üzerinden MIYA Satın Al">MintMe Üzerinden MIYA Satın Al</h2>
+<p data-en="MintMe is a cryptocurrency trading platform where users can buy and sell listed digital assets. MIYA is available there in the MIYA/BNB market, so purchases are made with BNB." data-tr="MintMe, listelenen dijital varlıkların alınıp satılabildiği bir kripto para alım satım platformudur. MIYA burada MIYA/BNB işlem çiftinde yer alır; yani MIYA alımı BNB kullanılarak gerçekleştirilir.">MintMe, listelenen dijital varlıkların alınıp satılabildiği bir kripto para alım satım platformudur. MIYA burada MIYA/BNB işlem çiftinde yer alır; yani MIYA alımı BNB kullanılarak gerçekleştirilir.</p>
 </div>
-<a class="market-option-link" href="https://www.mintme.com/token/MIYA/BNB/trade" target="_blank" rel="noopener noreferrer" data-en="Buy MIYA on MintMe ↗" data-tr="MintMe Üzerinden MIYA Satın Al ↗">MintMe Üzerinden MIYA Satın Al ↗</a>
+<div class="marketme-process">
+<div class="marketme-step"><span class="marketme-number">01</span><p data-en="Open the MIYA/BNB market on MintMe and use your available BNB balance to place a MIYA buy order." data-tr="MintMe üzerindeki MIYA/BNB pazarını aç ve mevcut BNB bakiyenle MIYA satın alma emri oluştur.">MintMe üzerindeki MIYA/BNB pazarını aç ve mevcut BNB bakiyenle MIYA satın alma emri oluştur.</p></div>
+<div class="marketme-step"><span class="marketme-number">02</span><p data-en="Once your order is filled, you can withdraw your MIYA from MintMe to your personal MetaMask wallet." data-tr="Alım emrin gerçekleştiğinde MIYA tokenlerini MintMe hesabından kendi MetaMask cüzdanına çekebilirsin.">Alım emrin gerçekleştiğinde MIYA tokenlerini MintMe hesabından kendi MetaMask cüzdanına çekebilirsin.</p></div>
+<div class="marketme-step"><span class="marketme-number">03</span><p data-en="Select BNB Smart Chain (BEP-20) for the withdrawal, verify the official MIYA token contract, and hold your tokens in your wallet." data-tr="Çekim sırasında BNB Smart Chain (BEP-20) ağını seç, resmî MIYA token sözleşmesini kontrol et ve tokenlerini kendi cüzdanında tut (hold).">Çekim sırasında BNB Smart Chain (BEP-20) ağını seç, resmî MIYA token sözleşmesini kontrol et ve tokenlerini kendi cüzdanında tut (hold).</p></div>
+</div>
+<p class="marketme-note" data-en="Network and token details must match when withdrawing. BNB may also be needed in your MetaMask wallet for BNB Smart Chain network fees. MintMe trading and withdrawal fees or conditions are subject to MintMe's current terms." data-tr="Çekim yaparken ağ ve token bilgileri birbiriyle aynı olmalıdır. MetaMask cüzdanında BNB Smart Chain ağ işlem ücretleri için ayrıca BNB bulundurman gerekebilir. MintMe alım satım ve çekim ücretleri ile koşulları platformun güncel kurallarına tabidir.">Çekim yaparken ağ ve token bilgileri birbiriyle aynı olmalıdır. MetaMask cüzdanında BNB Smart Chain ağ işlem ücretleri için ayrıca BNB bulundurman gerekebilir. MintMe alım satım ve çekim ücretleri ile koşulları platformun güncel kurallarına tabidir.</p>
+<a class="market-option-link" href="https://www.mintme.com/token/MIYA/BNB/trade" target="_blank" rel="noopener noreferrer" data-en="Open MIYA/BNB Market on MintMe ↗" data-tr="MintMe MIYA/BNB Pazarını Aç ↗">MintMe MIYA/BNB Pazarını Aç ↗</a>
 </section>
 <section class="contract-box"><strong data-en="Official MIYA token contract" data-tr="Resmî MIYA token sözleşmesi">Resmî MIYA token sözleşmesi</strong><div class="contract-address"><span>0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</span><a href="https://bscscan.com/token/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC" target="_blank" rel="noopener noreferrer" data-en="View on BscScan ↗" data-tr="BscScan’de görüntüle ↗">BscScan’de görüntüle ↗</a></div><div class="trust-line"><span class="trust-dot"></span><span data-en="BSC mainnet · Source code verified on BscScan" data-tr="BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı">BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı</span></div></section>
 </main>
