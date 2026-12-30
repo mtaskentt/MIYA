@@ -46,6 +46,13 @@ input{width:100%;padding:12px 72px 12px 12px;border:1px solid #e8a66b55;border-r
 .detail strong{display:block;color:var(--gold);font-size:14px}
 .detail span{font-size:11px;color:var(--muted)}
 .contract-box{max-width:700px;margin:0 auto 16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#ffffff05}.contract-box strong{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.contract-address{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#e9edf2;overflow-wrap:anywhere}.contract-address a{font:700 11px system-ui,sans-serif;white-space:nowrap}.trust-line{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:10px}.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #8bc7a177}
+.market-option{max-width:700px;margin:0 auto 16px;padding:17px 18px;border:1px solid #e8a66b38;border-radius:9px;background:linear-gradient(145deg,#172638,#111d2b 72%);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.market-option-copy{min-width:0}
+.market-option h2{margin:0 0 5px;color:var(--text);font-size:15px;letter-spacing:.01em}
+.market-option p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.market-option-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:39px;padding:9px 14px;border:1px solid #e8a66b88;border-radius:6px;background:#ffffff08;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.02em;text-align:center}
+.market-option-link:hover{background:#e8a66b16;text-decoration:none;border-color:var(--orange)}
+@media(max-width:620px){.market-option{align-items:stretch;flex-direction:column;gap:12px;padding:13px}.market-option-link{width:100%;min-height:40px}}
 .notice strong{color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
@@ -113,6 +120,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </div>
 <p class="message" id="purchase-message" role="status" aria-live="polite" data-en="Connect your wallet to check the live contract and purchase availability. Never send tokens manually to a wallet address." data-tr="Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.">Canlı sözleşmeyi ve satın alma durumunu kontrol etmek için cüzdanını bağla. Tokenleri hiçbir cüzdan adresine elle gönderme.</p>
 <a id="transaction-link" class="small" hidden target="_blank" rel="noopener noreferrer"></a>
+</section>
+<section class="market-option wrap" aria-label="MintMe MIYA market">
+<div class="market-option-copy">
+<h2 data-en="Prefer the MintMe market?" data-tr="MintMe pazarını mı tercih edersin?">MintMe pazarını mı tercih edersin?</h2>
+<p data-en="View the MIYA/BNB market on MintMe. This is a separate marketplace and does not change the direct USDT purchase above." data-tr="MintMe üzerindeki MIYA/BNB pazarını görüntüle. Bu, yukarıdaki doğrudan USDT satın alma işleminden bağımsız ayrı bir pazardır.">MintMe üzerindeki MIYA/BNB pazarını görüntüle. Bu, yukarıdaki doğrudan USDT satın alma işleminden bağımsız ayrı bir pazardır.</p>
+</div>
+<a class="market-option-link" href="https://www.mintme.com/token/MIYA/BNB/trade" target="_blank" rel="noopener noreferrer" data-en="View MIYA on MintMe ↗" data-tr="MintMe'de MIYA'yı Görüntüle ↗">MintMe'de MIYA'yı Görüntüle ↗</a>
 </section>
 <section class="contract-box"><strong data-en="Official MIYA token contract" data-tr="Resmî MIYA token sözleşmesi">Resmî MIYA token sözleşmesi</strong><div class="contract-address"><span>0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC</span><a href="https://bscscan.com/token/0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC" target="_blank" rel="noopener noreferrer" data-en="View on BscScan ↗" data-tr="BscScan’de görüntüle ↗">BscScan’de görüntüle ↗</a></div><div class="trust-line"><span class="trust-dot"></span><span data-en="BSC mainnet · Source code verified on BscScan" data-tr="BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı">BNB Chain ana ağı · Kaynak kodu BscScan’de doğrulandı</span></div></section>
 </main>
