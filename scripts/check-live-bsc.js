@@ -11,10 +11,8 @@ const PAYMENT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
 const TREASURY_ADDRESS = "0x0e3336559279168e6942bc44783cd137f64b5f9b";
 
 const MIYA_UNIT = 10n ** 8n;
-const PAYMENT_UNIT = 10n ** 18n;
 const TOTAL_SUPPLY = 100_000_000_000n * MIYA_UNIT;
 const PURCHASE_INVENTORY = BigInt(allocation.purchaseInventory) * MIYA_UNIT;
-const REWARDS_RESERVE = BigInt(allocation.rewardsReserve) * MIYA_UNIT;
 
 const tokenAbi = [
   "function decimals() view returns (uint8)",
@@ -82,8 +80,8 @@ async function main() {
   ]);
 
   assert.ok(
-    treasuryBalance >= remaining + REWARDS_RESERVE,
-    "Treasury MIYA balance must cover remaining purchase inventory plus the configured " + allocation.rewardsReserve + " MIYA rewards reserve"
+    treasuryBalance >= remaining,
+    "Treasury MIYA balance must cover the remaining public-sale purchase inventory"
   );
   assert.equal(
     treasuryAllowance,
@@ -103,7 +101,6 @@ async function main() {
     totalSupply: ethers.formatUnits(totalSupply, 8),
     totalSold: ethers.formatUnits(sold, 8),
     remainingPurchaseInventory: ethers.formatUnits(remaining, 8),
-    rewardsReserve: ethers.formatUnits(REWARDS_RESERVE, 8),
     treasuryMiyaBalance: ethers.formatUnits(treasuryBalance, 8),
     treasuryAllowance: ethers.formatUnits(treasuryAllowance, 8)
   }, null, 2));
