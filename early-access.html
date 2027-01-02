@@ -227,7 +227,6 @@ async function getEvmClient(){
     iconUrl:"https://mtaskentt.github.io/MIYA/favicon.svg"
    },
    api:{supportedNetworks:{"0x38":"https://bsc-dataseed.bnbchain.org"}},
-   ui:{preferExtension:false},
    analytics:{enabled:false}
   }).then(client=>{evmClient=client;return client;}).catch(error=>{evmClientPromise=null;throw error;});
  }
