@@ -120,7 +120,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </div>
 <div class="actions">
 <button class="action secondary connect-wallet-btn" id="connect-wallet" type="button"><img class="metamask-icon" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/MetaMask_Fox.svg" alt="" aria-hidden="true"><span id="connect-label" data-en="Connect with MetaMask" data-tr="MetaMask ile Bağla">MetaMask ile Bağla</span></button>
-<a class="action secondary" id="open-metamask-app" href="https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/early-access.html" hidden data-en="Open in MetaMask app" data-tr="MetaMask uygulamasında aç">MetaMask uygulamasında aç</a>
 <button class="action secondary" id="disconnect-wallet" type="button" hidden data-en="Disconnect wallet" data-tr="Bağlantıyı Kes">Bağlantıyı Kes</button>
 <button class="action" id="buy-miya" type="button" disabled data-en="Buy MIYA" data-tr="MIYA satın al">MIYA satın al</button>
 
@@ -242,9 +241,8 @@ function isAndroidDesktopSite(){
 async function connect(){
  if(connectPromise)return connectPromise;
  if(isAndroidDesktopSite()){
-  $("open-metamask-app").hidden=false;
-  say("Chrome masaüstü görünümünde MetaMask bağlantısı için 'MetaMask uygulamasında aç' düğmesine dokun. Normal mobil görünüm değişmedi.","In Chrome desktop mode, tap 'Open in MetaMask app' to connect. Normal mobile mode is unchanged.");
-  walletDiag("android-desktop-site-link-shown","User-initiated MetaMask mobile app link displayed");
+  walletDiag("android-desktop-site-handoff","Opening this page in the MetaMask app from the connect-button tap");
+  window.location.assign("https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/early-access.html");
   return;
  }
  say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
