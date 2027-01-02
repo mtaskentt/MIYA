@@ -32,6 +32,8 @@ assert.match(html, /client\.connect\(\{chainIds:\[CHAIN\]\}\)/, "Wallet flow mus
 assert.match(html, /client\.getProvider\(\)/, "Contract calls must use MetaMask Connect's EIP-1193 provider");
 assert.match(html, /id="open-metamask-app"[^>]*href="https:\/\/link\.metamask\.io\/dapp\/mtaskentt\.github\.io\/MIYA\/early-access\.html"[^>]*hidden/, "Android desktop-site mode must offer an explicit user-initiated MetaMask app link");
 assert.match(html, /function isAndroidDesktopSite\(\)/, "Desktop-site fallback must be limited to small touch screens using a wide viewport");
+assert.match(html, /if\(isAndroidDesktopSite\(\)\)\{[\s\S]*?window\.location\.assign\("https:\/\/link\.metamask\.io\/dapp\/mtaskentt\.github\.io\/MIYA\/early-access\.html"\)/, "The existing connect button must open the MetaMask app directly on Android desktop-site mode");
+assert.doesNotMatch(html, /id="open-metamask-app"/, "No second MetaMask app button may be added");
 assert.match(html, /if\(isAndroidDesktopSite\(\)\)\{\s*\$\("open-metamask-app"\)\.hidden=false/, "The MetaMask app link must only be revealed after the connect button is tapped");
 assert.doesNotMatch(html, /window\.location\.href\s*=\s*["']https:\/\/link\.metamask\.io/, "MetaMask app handoff must never happen automatically");
 assert.doesNotMatch(html, /mm-opened|eth_requestAccounts/, "Manual injected permission flow must remain removed");
