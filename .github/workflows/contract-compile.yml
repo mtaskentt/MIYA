@@ -36,8 +36,9 @@ jobs:
       - name: Install exact locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-fund
 
-      - name: Check dependency advisories
-        run: npm audit --audit-level=high
+      - name: Check shipped production dependency advisories
+        # Hardhat/ethers are build-only devDependencies and are not deployed to GitHub Pages.
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Compile MIYA contracts
         run: npm run compile

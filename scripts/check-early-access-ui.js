@@ -1,6 +1,5 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const allocation = require("../miya-allocation.json");
 
 const html = fs.readFileSync("early-access.html", "utf8");
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
@@ -16,15 +15,11 @@ assert.match(html, /const SALE="0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e"/, "D
 assert.match(html, /const MIYA="0xeb02D114DED45F5e8C1d46A3041F6b693Da890EC"/, "Official MIYA token must be configured");
 assert.match(html, /const PAYMENT="0x55d398326f99059fF775485246999027B3197955"/, "BSC-USD payment token must be configured");
 assert.match(html, /const TREASURY="0x0e3336559279168e6942bc44783cd137f64b5f9b"/, "Project treasury must be configured");
-assert.equal(allocation.rewardsReserve, "14000000000", "Rewards reserve must remain exactly 14B MIYA");
-assert.equal(allocation.purchaseInventory, "60000000000", "Purchase inventory must remain exactly 60B MIYA");
-assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve), 74_000_000_000n, "Treasury purchase inventory plus rewards reserve must equal 74B MIYA");
-assert.equal(allocation.rewardsDistributed, "1000000000", "The 1B rewards gift must be tracked outside the treasury allocation");
-assert.equal(BigInt(allocation.purchaseInventory) + BigInt(allocation.rewardsReserve) + BigInt(allocation.rewardsDistributed), 75_000_000_000n, "Project allocation must reconcile to the original 75B");
-assert.match(html, /fetch\("\.\/miya-allocation\.json"/, "Purchase page must load the central allocation configuration");
-assert.match(html, /MAX=BigInt\(config\.purchaseInventory\)\*SCALE/, "Sale inventory must use central configuration");
-assert.match(html, /REWARDS=BigInt\(config\.rewardsReserve\)\*SCALE/, "Rewards reserve must use central configuration");
-assert.doesNotMatch(html, /15\s*milyar|15B rewards reserve/i, "Stale 15B reserve must not remain");
+assert.match(html, /const MAX=60000000000n\*SCALE/, "Sale inventory must be fixed at 60B MIYA");
+assert.doesNotMatch(html, /miya-allocation\.json|rewardsReserve|rewardsDistributed|REWARDS|loadAllocationConfig/i, "Purchase page must not track reward allocations or distributions");
+assert.match(html, /treasuryBalance<remaining/, "Treasury balance must cover only remaining sale inventory");
+assert.doesNotMatch(html, /remaining\+REWARDS|reward reserve|ödül rezerv/i, "Purchase verification must not include a reward reserve");
+assert.match(html, /Satın alma güvenlik için kapatıldı/, "Insufficient inventory warning must remain generic");
 assert.match(html, /chainId/, "Wallet flow must enforce BNB Smart Chain");
 assert.match(html, /allowance\(TREASURY,SALE\)/, "Treasury MIYA allowance must be checked");
 assert.match(html, /allowance\(account,SALE\)/, "Buyer payment allowance must be checked");

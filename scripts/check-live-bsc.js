@@ -2,7 +2,6 @@
 
 const assert = require("node:assert/strict");
 const { ethers } = require("ethers");
-const allocation = require("../miya-allocation.json");
 
 const RPC_URL = process.env.BSC_RPC_URL || "https://bsc-dataseed.bnbchain.org";
 const SALE_ADDRESS = "0x8d53FE0318C7266B67b6026e7c8b45FDE5F5da7e";
@@ -12,7 +11,7 @@ const TREASURY_ADDRESS = "0x0e3336559279168e6942bc44783cd137f64b5f9b";
 
 const MIYA_UNIT = 10n ** 8n;
 const TOTAL_SUPPLY = 100_000_000_000n * MIYA_UNIT;
-const PURCHASE_INVENTORY = BigInt(allocation.purchaseInventory) * MIYA_UNIT;
+const PURCHASE_INVENTORY = 60_000_000_000n * MIYA_UNIT;
 
 const tokenAbi = [
   "function decimals() view returns (uint8)",
