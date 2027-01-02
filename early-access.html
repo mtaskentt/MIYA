@@ -235,6 +235,17 @@ async function getEvmClient(){
 let connectPromise=null;
 async function connect(){
  if(connectPromise)return connectPromise;
+ // Android Chrome desktop-site mode can be detected by its wide layout viewport
+ // combined with a small touch screen. Open the same page in MetaMask's in-app browser.
+ const smallTouchScreen = navigator.maxTouchPoints > 0 &&
+  Math.min(screen.width,screen.height) <= 700 &&
+  window.innerWidth > Math.min(screen.width,screen.height) + 100;
+ if(smallTouchScreen){
+  walletDiag("android-desktop-site-fallback","Opening MIYA inside the MetaMask mobile app");
+  say("MetaMask uygulamasında açılıyor…","Opening in the MetaMask app…");
+  window.location.href="https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/early-access.html";
+  return;
+ }
  say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
  walletDiag("connect-button-clicked","MetaMask Connect EVM flow started");
  connectPromise=(async()=>{
