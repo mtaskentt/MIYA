@@ -29,6 +29,8 @@ assert.match(html, /@metamask\/connect-evm@2\.1\.1\/\+esm/, "Official MetaMask C
 assert.match(html, /createEVMClient\(/, "Wallet flow must initialize MetaMask Connect EVM");
 assert.match(html, /supportedNetworks:\{\s*"0x38":"https:\/\/bsc-dataseed\.bnbchain\.org"/, "BSC RPC must be explicitly configured");
 assert.match(html, /client\.connect\(\{chainIds:\[CHAIN\]\}\)/, "Wallet flow must use MetaMask Connect's cross-platform connect API");
+assert.match(html, /getEvmClient\(\)\.catch\(error=>\{[\s\S]*?client-init-error/, "MetaMask Connect must initialize before the user taps the connect button");
+assert.match(html, /const client=evmClient \|\| await getEvmClient\(\);[\s\S]*?const connectionRequest=client\.connect\(\{chainIds:\[CHAIN\]\}\)/, "When preloaded, wallet connect must be invoked directly inside the original click task");
 assert.match(html, /client\.getProvider\(\)/, "Contract calls must use MetaMask Connect's EIP-1193 provider");
 assert.doesNotMatch(html, /isAndroidDesktopSite|link\.metamask\.io\/dapp/, "The existing MetaMask connect button must not open a second browser tab via an Android handoff");
 assert.match(html, /\$\("connect-wallet"\)\.addEventListener\("click",connect\)/, "The single original MetaMask connect button must use the MetaMask Connect EVM flow");
