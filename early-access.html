@@ -233,18 +233,8 @@ async function getEvmClient(){
  return evmClientPromise;
 }
 let connectPromise=null;
-function isAndroidDesktopSite(){
- return navigator.maxTouchPoints > 0 &&
-  Math.min(screen.width,screen.height) <= 700 &&
-  window.innerWidth > Math.min(screen.width,screen.height) + 100;
-}
 async function connect(){
  if(connectPromise)return connectPromise;
- if(isAndroidDesktopSite()){
-  walletDiag("android-desktop-site-handoff","Opening this page in the MetaMask app from the connect-button tap");
-  window.location.assign("https://link.metamask.io/dapp/mtaskentt.github.io/MIYA/early-access.html");
-  return;
- }
  say("MetaMask bağlantısı başlatılıyor…","Starting MetaMask connection…");
  walletDiag("connect-button-clicked","MetaMask Connect EVM flow started");
  connectPromise=(async()=>{

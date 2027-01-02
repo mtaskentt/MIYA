@@ -30,8 +30,8 @@ assert.match(html, /createEVMClient\(/, "Wallet flow must initialize MetaMask Co
 assert.match(html, /supportedNetworks:\{\s*"0x38":"https:\/\/bsc-dataseed\.bnbchain\.org"/, "BSC RPC must be explicitly configured");
 assert.match(html, /client\.connect\(\{chainIds:\[CHAIN\]\}\)/, "Wallet flow must use MetaMask Connect's cross-platform connect API");
 assert.match(html, /client\.getProvider\(\)/, "Contract calls must use MetaMask Connect's EIP-1193 provider");
-assert.match(html, /function isAndroidDesktopSite\(\)/, "Desktop-site fallback must be limited to small touch screens using a wide viewport");
-assert.match(html, /if\(isAndroidDesktopSite\(\)\)\{[\s\S]*?window\.location\.assign\("https:\/\/link\.metamask\.io\/dapp\/mtaskentt\.github\.io\/MIYA\/early-access\.html"\)/, "The existing connect button must open the MetaMask app directly on Android desktop-site mode");
+assert.doesNotMatch(html, /isAndroidDesktopSite|link\.metamask\.io\/dapp/, "The existing MetaMask connect button must not open a second browser tab via an Android handoff");
+assert.match(html, /\$\("connect-wallet"\)\.addEventListener\("click",connect\)/, "The single original MetaMask connect button must use the MetaMask Connect EVM flow");
 assert.doesNotMatch(html, /id="open-metamask-app"/, "No second MetaMask app button may be added");
 assert.doesNotMatch(html, /mm-opened|eth_requestAccounts/, "Manual injected permission flow must remain removed");
 assert.match(html, /walletProvider\.on\?\.\("chainChanged",handleWalletChain\)/, "Network changes must refresh wallet state");
