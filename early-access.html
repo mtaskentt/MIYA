@@ -232,6 +232,11 @@ async function getEvmClient(){
  }
  return evmClientPromise;
 }
+// Initialize MetaMask Connect before the user taps, so the wallet request
+// starts inside the original click gesture (important for mobile deeplinks).
+getEvmClient().catch(error=>{
+ walletDiag("client-init-error",String(error&&(error.code??error.message)||"unknown"));
+});
 let connectPromise=null;
 async function connect(){
  if(connectPromise)return connectPromise;
@@ -239,9 +244,12 @@ async function connect(){
  walletDiag("connect-button-clicked","MetaMask Connect EVM flow started");
  connectPromise=(async()=>{
   try{
-   const client=await getEvmClient();
+   // When preloaded, call connect synchronously from the button's click task.
+   // Await initialization only as a fallback if the user taps before preload completes.
+   const client=evmClient || await getEvmClient();
    walletDiag("connect-requested","Requesting BNB Smart Chain wallet session");
-   const connection=await client.connect({chainIds:[CHAIN]});
+   const connectionRequest=client.connect({chainIds:[CHAIN]});
+   const connection=await connectionRequest;
    if(!connection.accounts||!connection.accounts.length)throw new Error("Cüzdan bağlantısı verilmedi.");
    walletProvider=client.getProvider();
    let chain=connection.chainId||await walletProvider.request({method:"eth_chainId"});
